@@ -1,0 +1,2704 @@
+<!DOCTYPE html>
+<!--
+Video Editing Lead Hunter
+Copyright © 2026 Dabasmita Karmakar. All rights reserved.
+
+This project is source-available for transparency and public hosting, but it is not open-source.
+Users may use the hosted tool for personal lead research, but may not copy, modify, redistribute, resell, rebrand, or publish this code or a derivative version without written permission.
+-->
+
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Video Editing Lead Hunter v1.7</title>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #d9dee8;
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --danger: #dc2626;
+      --danger-dark: #b91c1c;
+      --success: #16a34a;
+      --soft-blue: #eff6ff;
+      --soft-green: #ecfdf5;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1d4ed8, #2563eb);
+      color: white;
+      padding: 38px 18px;
+      text-align: center;
+    }
+
+    .header-inner {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    header h1 {
+      margin: 10px 0 10px;
+      font-size: clamp(32px, 6vw, 52px);
+      line-height: 1.05;
+    }
+
+    header p {
+      margin: 0 auto;
+      max-width: 820px;
+      color: #dbeafe;
+      font-size: clamp(16px, 2.4vw, 19px);
+    }
+
+    .trust-badge,
+    .version-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 999px;
+      font-weight: 800;
+      line-height: 1.3;
+    }
+
+    .trust-badge {
+      margin-top: 18px;
+      padding: 9px 13px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: white;
+      font-size: 14px;
+    }
+
+    .version-pill {
+      padding: 6px 10px;
+      background: #dbeafe;
+      color: #1e40af;
+      font-size: 13px;
+    }
+
+    main {
+      max-width: 1180px;
+      margin: 24px auto 48px;
+      padding: 0 16px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    @media (min-width: 900px) {
+      .grid-2 {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .card h2 {
+      margin: 0 0 6px;
+      font-size: 21px;
+    }
+
+    .card p.help {
+      margin: 0 0 16px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    label {
+      display: block;
+      font-weight: 700;
+      margin: 12px 0 6px;
+      font-size: 14px;
+    }
+
+    input,
+    textarea,
+    select {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 15px;
+      background: white;
+      color: var(--text);
+    }
+
+    textarea {
+      min-height: 82px;
+      resize: vertical;
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 700px) {
+      .row-2 {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .row-3 {
+        grid-template-columns: 1fr 1fr 1fr;
+      }
+    }
+
+    .button-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    button,
+    .button-link {
+      border: none;
+      border-radius: 10px;
+      padding: 11px 14px;
+      background: var(--primary);
+      color: white;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 42px;
+    }
+
+    button:hover,
+    .button-link:hover {
+      background: var(--primary-dark);
+    }
+
+    button.secondary {
+      background: #e5e7eb;
+      color: #111827;
+    }
+
+    button.secondary:hover {
+      background: #d1d5db;
+    }
+
+    button.danger {
+      background: var(--danger);
+    }
+
+    button.danger:hover {
+      background: var(--danger-dark);
+    }
+
+    .summary-card {
+      display: none;
+      margin-top: 16px;
+      padding: 14px;
+      border: 1px solid #bfdbfe;
+      border-radius: 12px;
+      background: var(--soft-blue);
+    }
+
+    .summary-card h3 {
+      margin: 0 0 10px;
+      font-size: 17px;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    @media (min-width: 700px) {
+      .summary-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .summary-item {
+      background: white;
+      border: 1px solid #dbeafe;
+      border-radius: 10px;
+      padding: 10px;
+      font-size: 14px;
+    }
+
+    .summary-item strong {
+      display: block;
+      margin-bottom: 3px;
+      font-size: 12px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .summary-wide {
+      grid-column: 1 / -1;
+    }
+
+    .search-results {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-top: 16px;
+      max-height: 560px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .search-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      background: #f9fafb;
+    }
+
+    .search-item strong {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .search-item span {
+      display: block;
+      color: var(--muted);
+      font-size: 13px;
+      margin-bottom: 10px;
+      overflow-wrap: anywhere;
+    }
+
+    .status-message {
+      margin-top: 12px;
+      font-size: 14px;
+      color: var(--success);
+      font-weight: 700;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-top: 16px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 1780px;
+      background: white;
+    }
+
+    th,
+    td {
+      border-bottom: 1px solid var(--border);
+      padding: 10px;
+      text-align: left;
+      vertical-align: top;
+      font-size: 14px;
+    }
+
+    th {
+      background: #f3f4f6;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .table-link {
+      color: var(--primary);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .table-link:hover {
+      text-decoration: underline;
+    }
+
+    .empty-state {
+      padding: 20px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    @media (min-width: 700px) {
+      .stats-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .stat-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #f9fafb;
+      padding: 14px;
+    }
+
+    .stat-label {
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .stat-value {
+      display: block;
+      margin-top: 5px;
+      font-size: 26px;
+      font-weight: 800;
+    }
+
+    .score-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 62px;
+      padding: 6px 9px;
+      border-radius: 999px;
+      background: #eef2ff;
+      color: #3730a3;
+      font-weight: 800;
+      font-size: 13px;
+      white-space: nowrap;
+    }
+
+    .temp-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 58px;
+      padding: 6px 9px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 13px;
+      white-space: nowrap;
+    }
+
+    .temp-hot {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    .temp-warm {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .temp-cold {
+      background: #dbeafe;
+      color: #1e40af;
+    }
+
+    .offer-preview {
+      max-width: 260px;
+      color: var(--text);
+      font-size: 13px;
+    }
+
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.62);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 1000;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .modal {
+      width: min(720px, 100%);
+      max-height: 90vh;
+      overflow-y: auto;
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 24px 80px rgba(15, 23, 42, 0.35);
+      padding: 20px;
+      border: 1px solid var(--border);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .modal-header h2 {
+      margin: 0;
+      font-size: 22px;
+    }
+
+    .modal-close {
+      background: #e5e7eb;
+      color: #111827;
+      min-height: auto;
+      padding: 8px 11px;
+      border-radius: 999px;
+    }
+
+    .modal-close:hover {
+      background: #d1d5db;
+    }
+
+    .offer-detail-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    @media (min-width: 700px) {
+      .offer-detail-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .offer-detail-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #f9fafb;
+      padding: 12px;
+    }
+
+    .offer-detail-card strong {
+      display: block;
+      margin-bottom: 5px;
+      color: var(--muted);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .offer-detail-wide {
+      grid-column: 1 / -1;
+    }
+
+    .message-block {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #f9fafb;
+      padding: 12px;
+      margin-top: 12px;
+    }
+
+    .message-block-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .message-block-header strong {
+      color: var(--text);
+      font-size: 14px;
+      text-transform: none;
+      letter-spacing: normal;
+      margin: 0;
+    }
+
+    .message-text {
+      white-space: pre-wrap;
+      color: var(--text);
+      font-size: 14px;
+      line-height: 1.55;
+      background: white;
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      padding: 10px;
+    }
+
+    .copy-feedback {
+      display: inline-block;
+      margin-left: 8px;
+      color: var(--success);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .small-button {
+      padding: 8px 10px;
+      min-height: auto;
+      font-size: 13px;
+    }
+
+    .how-it-works {
+      margin-bottom: 18px;
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    @media (min-width: 700px) {
+      .steps-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .step-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #f9fafb;
+      padding: 13px;
+    }
+
+    .step-number {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      margin-bottom: 8px;
+      border-radius: 999px;
+      background: var(--primary);
+      color: white;
+      font-weight: 800;
+      font-size: 14px;
+    }
+
+    .step-card strong {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .step-card span {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .privacy-note {
+      margin-top: 18px;
+      padding: 14px;
+      border: 1px solid #bfdbfe;
+      border-radius: 12px;
+      background: var(--soft-blue);
+      color: #1e40af;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .release-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+
+    @media (min-width: 900px) {
+      .release-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .clean-list {
+      margin: 12px 0 0;
+      padding-left: 20px;
+      color: var(--text);
+    }
+
+    .clean-list li {
+      margin-bottom: 8px;
+    }
+
+    .does-not-do-note {
+      margin-top: 14px;
+      padding: 12px;
+      border: 1px solid #fecaca;
+      border-radius: 12px;
+      background: #fef2f2;
+      color: #991b1b;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .export-reminder {
+      margin-top: 14px;
+      padding: 12px;
+      border: 1px solid #fde68a;
+      border-radius: 12px;
+      background: #fffbeb;
+      color: #92400e;
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    @media (max-width: 620px) {
+      main {
+        margin-top: 16px;
+        padding: 0 12px;
+      }
+
+      .card {
+        padding: 14px;
+        border-radius: 12px;
+      }
+
+      .button-row {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      button,
+      .button-link {
+        width: 100%;
+      }
+
+      .search-results {
+        max-height: none;
+      }
+
+      .modal {
+        max-height: 92vh;
+        padding: 15px;
+      }
+
+      .modal-header {
+        flex-direction: column;
+      }
+
+      .modal-close {
+        width: 100%;
+      }
+
+      .trust-badge {
+        border-radius: 14px;
+      }
+
+      th,
+      td {
+        padding: 9px;
+        font-size: 13px;
+      }
+    }
+
+    .backup-section {
+      border: 2px solid #bfdbfe;
+    }
+
+    .backup-file-label {
+      margin: 0;
+    }
+
+    .backup-file-input {
+      display: block;
+      margin-top: 10px;
+      max-width: 420px;
+    }
+
+    .backup-note {
+      margin-top: 14px;
+      padding: 12px;
+      border: 1px solid #bfdbfe;
+      border-radius: 12px;
+      background: var(--soft-blue);
+      color: #1e40af;
+      font-size: 14px;
+    }
+
+    .backup-warning {
+      margin-top: 12px;
+      color: #991b1b;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    footer {
+      max-width: 1180px;
+      margin: 0 auto 28px;
+      padding: 0 16px;
+      color: var(--muted);
+      font-size: 13px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="version-pill">Version v1.7</div>
+      <h1>Video Editing Lead Hunter</h1>
+      <p>Find better video editing clients faster. Generate ICP ideas, Google Maps research links, score leads, create offer angles, write outreach, and export your prospect list.</p>
+      <div class="trust-badge">No login · No backend · No scraping · Data stays in your browser</div>
+    </div>
+  </header>
+
+  <main>
+    <section id="howItWorks" class="card how-it-works">
+      <h2>How it works</h2>
+      <p class="help">Follow this simple manual workflow to find, qualify, and contact better video editing prospects.</p>
+
+      <div class="steps-grid">
+        <div class="step-card">
+          <span class="step-number">1</span>
+          <strong>Choose your ICP</strong>
+          <span>Select a service, client category, location, and budget level.</span>
+        </div>
+
+        <div class="step-card">
+          <span class="step-number">2</span>
+          <strong>Open research links</strong>
+          <span>Use the generated Google Maps links to manually review businesses.</span>
+        </div>
+
+        <div class="step-card">
+          <span class="step-number">3</span>
+          <strong>Save promising businesses</strong>
+          <span>Add good-fit leads manually and keep your notes organized.</span>
+        </div>
+
+        <div class="step-card">
+          <span class="step-number">4</span>
+          <strong>Prioritize Hot leads</strong>
+          <span>Use lead scoring and temperature badges to focus your time.</span>
+        </div>
+
+        <div class="step-card">
+          <span class="step-number">5</span>
+          <strong>Generate offers and outreach</strong>
+          <span>Create offer angles and short outreach messages for each lead.</span>
+        </div>
+
+        <div class="step-card">
+          <span class="step-number">6</span>
+          <strong>Export your data</strong>
+          <span>Download a CSV prospect list or JSON backup anytime.</span>
+        </div>
+      </div>
+
+      <div class="privacy-note">
+        Your data is stored only in your browser using localStorage. This app does not upload your leads to any server. Export a JSON backup regularly if you want to move your data to another browser or device.
+      </div>
+    </section>
+
+    <section class="release-grid">
+      <div id="aboutTool" class="card">
+        <h2>About Video Editing Lead Hunter</h2>
+        <p class="help">
+          Video Editing Lead Hunter is a free browser-based manual lead research tool for freelance video editors. It helps users choose an ICP, generate Google Maps research links, manually save leads, score prospects, generate offer angles, write outreach messages, and export lead data.
+        </p>
+
+        <div class="does-not-do-note">
+          This tool does not scrape Google Maps, use paid APIs, send automated messages, require login, or store user data on a server.
+        </div>
+      </div>
+
+      <div id="recommendedWorkflow" class="card">
+        <h2>Recommended workflow</h2>
+        <p class="help">Use this simple process to keep research focused and avoid wasting time on weak-fit prospects.</p>
+
+        <ol class="clean-list">
+          <li>Choose one niche and one city.</li>
+          <li>Generate Google Maps research links.</li>
+          <li>Open links manually and review businesses.</li>
+          <li>Save only promising leads.</li>
+          <li>Prioritize Hot leads first.</li>
+          <li>Use offer angles and outreach messages.</li>
+          <li>Export CSV or JSON backup regularly.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="grid grid-2">
+      <div class="card">
+        <h2>1. ICP Setup</h2>
+        <p class="help">Choose a focused service, client category, location, and budget level.</p>
+
+        <label for="serviceType">Service Type</label>
+        <select id="serviceType">
+          <option value="Instagram Reels editing">Instagram Reels editing</option>
+          <option value="YouTube video editing">YouTube video editing</option>
+          <option value="YouTube Shorts repurposing">YouTube Shorts repurposing</option>
+          <option value="Talking-head clip editing">Talking-head clip editing</option>
+          <option value="Real estate video editing">Real estate video editing</option>
+          <option value="Restaurant reels">Restaurant reels</option>
+          <option value="Podcast clips">Podcast clips</option>
+          <option value="Ad creatives">Ad creatives</option>
+        </select>
+
+        <label for="clientCategory">Client Category</label>
+        <select id="clientCategory">
+          <option value="Real estate agents">Real estate agents</option>
+          <option value="Restaurants">Restaurants</option>
+          <option value="Cafes">Cafes</option>
+          <option value="Gyms">Gyms</option>
+          <option value="Dental clinics">Dental clinics</option>
+          <option value="Skin clinics">Skin clinics</option>
+          <option value="Beauty salons">Beauty salons</option>
+          <option value="Wedding planners">Wedding planners</option>
+          <option value="Business coaches">Business coaches</option>
+          <option value="Podcasts">Podcasts</option>
+          <option value="Interior designers">Interior designers</option>
+          <option value="Hotels">Hotels</option>
+          <option value="Local ecommerce brands">Local ecommerce brands</option>
+        </select>
+
+        <div class="row row-2">
+          <div>
+            <label for="targetCity">Target City</label>
+            <input id="targetCity" type="text" placeholder="Example: Dallas, London, Toronto" />
+          </div>
+
+          <div>
+            <label for="targetCountry">Target Country</label>
+            <input id="targetCountry" type="text" placeholder="Example: USA, UK, Canada" />
+          </div>
+        </div>
+
+        <label for="budgetLevel">Budget Level</label>
+        <select id="budgetLevel">
+          <option value="Low">Low</option>
+          <option value="Medium" selected>Medium</option>
+          <option value="Premium">Premium</option>
+        </select>
+
+        <div class="button-row">
+          <button id="saveIcpBtn">Save ICP</button>
+          <button id="clearIcpBtn" class="secondary">Clear ICP</button>
+        </div>
+
+        <div id="icpStatus" class="status-message"></div>
+
+        <div id="icpSummary" class="summary-card">
+          <h3>ICP Summary</h3>
+          <div class="summary-grid">
+            <div class="summary-item">
+              <strong>Service Type</strong>
+              <span id="summaryServiceType"></span>
+            </div>
+            <div class="summary-item">
+              <strong>Client Category</strong>
+              <span id="summaryClientCategory"></span>
+            </div>
+            <div class="summary-item">
+              <strong>Target Location</strong>
+              <span id="summaryLocation"></span>
+            </div>
+            <div class="summary-item">
+              <strong>Budget Level</strong>
+              <span id="summaryBudget"></span>
+            </div>
+            <div class="summary-item summary-wide">
+              <strong>Why This Client Type May Need Video Editing</strong>
+              <span id="summaryWhy"></span>
+            </div>
+            <div class="summary-item summary-wide">
+              <strong>Best Offer To Pitch</strong>
+              <span id="summaryOffer"></span>
+            </div>
+            <div class="summary-item summary-wide">
+              <strong>Best Platform To Check First</strong>
+              <span id="summaryPlatform"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>2. Google Maps Search Links</h2>
+        <p class="help">Generate 20 manual research links. Open them, review businesses, then save leads below.</p>
+
+        <div class="button-row">
+          <button id="generateLinksBtn">Generate Research Links</button>
+        </div>
+
+        <div id="searchResults" class="search-results">
+          <div class="search-item">
+            <strong>No research links yet</strong>
+            <span>Save your ICP first, then generate research links.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" style="margin-top: 18px;">
+      <h2>3. Manual Lead Entry</h2>
+      <p class="help">Save leads manually after checking them on Google Maps, websites, or social media.</p>
+
+      <div class="row row-3">
+        <div>
+          <label for="leadName">Business Name</label>
+          <input id="leadName" type="text" placeholder="Example: Apex Realty Group" />
+        </div>
+
+        <div>
+          <label for="leadNiche">Niche / Category</label>
+          <input id="leadNiche" type="text" placeholder="Example: Real estate agents" />
+        </div>
+
+        <div>
+          <label for="leadCity">City</label>
+          <input id="leadCity" type="text" placeholder="Example: Dallas" />
+        </div>
+      </div>
+
+      <div class="row row-3">
+        <div>
+          <label for="leadWebsite">Website</label>
+          <input id="leadWebsite" type="url" placeholder="https://example.com" />
+        </div>
+
+        <div>
+          <label for="leadMapsUrl">Google Maps URL</label>
+          <input id="leadMapsUrl" type="url" placeholder="Paste Google Maps link" />
+        </div>
+
+        <div>
+          <label for="leadContact">Contact Name</label>
+          <input id="leadContact" type="text" placeholder="Owner, manager, or marketing contact" />
+        </div>
+      </div>
+
+      <div class="row row-3">
+        <div>
+          <label for="leadEmail">Email or Social Handle</label>
+          <input id="leadEmail" type="text" placeholder="email@example.com or @handle" />
+        </div>
+
+        <div>
+          <label for="leadPhone">Phone</label>
+          <input id="leadPhone" type="text" placeholder="Optional" />
+        </div>
+
+        <div>
+          <label for="leadStatus">Status</label>
+          <select id="leadStatus">
+            <option value="New">New</option>
+            <option value="Checked">Checked</option>
+            <option value="Contacted">Contacted</option>
+            <option value="Replied">Replied</option>
+            <option value="Won">Won</option>
+            <option value="Not Fit">Not Fit</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="row row-3">
+        <div>
+          <label for="contentQuality">Content Quality</label>
+          <select id="contentQuality">
+            <option value="Poor">Poor</option>
+            <option value="Average" selected>Average</option>
+            <option value="Good">Good</option>
+            <option value="Excellent">Excellent</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="postingFrequency">Posting Frequency</label>
+          <select id="postingFrequency">
+            <option value="Inactive">Inactive</option>
+            <option value="Monthly">Monthly</option>
+            <option value="Weekly">Weekly</option>
+            <option value="Daily">Daily</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="hasVideoContent">Has Video Content</label>
+          <select id="hasVideoContent">
+            <option value="No" selected>No</option>
+            <option value="Yes">Yes</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="row row-3">
+        <div>
+          <label for="premiumLooking">Premium-Looking Business</label>
+          <select id="premiumLooking">
+            <option value="No" selected>No</option>
+            <option value="Yes">Yes</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="easyToContact">Easy to Contact</label>
+          <select id="easyToContact">
+            <option value="No" selected>No</option>
+            <option value="Yes">Yes</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="decisionMakerVisible">Decision Maker Visible</label>
+          <select id="decisionMakerVisible">
+            <option value="No" selected>No</option>
+            <option value="Yes">Yes</option>
+          </select>
+        </div>
+      </div>
+
+      <label for="leadNotes">Notes</label>
+      <textarea id="leadNotes" placeholder="Example: Posts videos rarely. Website looks outdated. Could pitch weekly reels."></textarea>
+
+      <div class="button-row">
+        <button id="addLeadBtn">Add Lead</button>
+        <button id="clearFormBtn" class="secondary">Clear Form</button>
+      </div>
+
+      <div id="leadStatusMessage" class="status-message"></div>
+    </section>
+
+    <section class="card" style="margin-top: 18px;">
+      <h2>4. Dashboard Stats</h2>
+      <p class="help">Quick view of lead volume, quality, pipeline status, and average score.</p>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <span class="stat-label">Total Leads</span>
+          <span id="totalLeadsStat" class="stat-value">0</span>
+        </div>
+
+        <div class="stat-card">
+          <span class="stat-label">Hot Leads</span>
+          <span id="hotLeadsStat" class="stat-value">0</span>
+        </div>
+
+        <div class="stat-card">
+          <span class="stat-label">Warm Leads</span>
+          <span id="warmLeadsStat" class="stat-value">0</span>
+        </div>
+
+        <div class="stat-card">
+          <span class="stat-label">Cold Leads</span>
+          <span id="coldLeadsStat" class="stat-value">0</span>
+        </div>
+
+        <div class="stat-card">
+          <span class="stat-label">Contacted Leads</span>
+          <span id="contactedLeadsStat" class="stat-value">0</span>
+        </div>
+
+        <div class="stat-card">
+          <span class="stat-label">Replied Leads</span>
+          <span id="repliedLeadsStat" class="stat-value">0</span>
+        </div>
+
+        <div class="stat-card">
+          <span class="stat-label">Won Leads</span>
+          <span id="wonLeadsStat" class="stat-value">0</span>
+        </div>
+
+        <div class="stat-card">
+          <span class="stat-label">Average Lead Score</span>
+          <span id="averageScoreStat" class="stat-value">0</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" style="margin-top: 18px;">
+      <h2>5. Saved Leads</h2>
+      <p class="help">Your leads are saved in this browser only. Export CSV before clearing browser data.</p>
+
+      <div class="button-row">
+        <button id="exportCsvBtn">Export CSV Prospect List</button>
+        <button id="deleteAllBtn" class="danger">Delete All Leads</button>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Business</th>
+              <th>Niche</th>
+              <th>City</th>
+              <th>Score</th>
+              <th>Temperature</th>
+              <th>Offer Angle</th>
+              <th>Content Quality</th>
+              <th>Posting Frequency</th>
+              <th>Has Video Content</th>
+              <th>Premium</th>
+              <th>Easy Contact</th>
+              <th>Decision Maker</th>
+              <th>Website</th>
+              <th>Maps</th>
+              <th>Contact</th>
+              <th>Email / Social</th>
+              <th>Phone</th>
+              <th>Status</th>
+              <th>Notes</th>
+              <th>Added</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="leadTableBody">
+            <tr>
+              <td colspan="21" class="empty-state">No leads yet. Choose an ICP, open a search link, then save your first promising business.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="backupRestoreSection" class="card backup-section" style="margin-top: 18px;">
+      <h2>6. Backup &amp; Restore</h2>
+      <p class="help">Back up all saved app data, restore a previous backup, or clear this app's saved browser data.</p>
+
+      <div class="button-row">
+        <button id="exportJsonBackupBtn" type="button">Export JSON Backup</button>
+        <button id="clearAllAppDataBtn" class="danger" type="button">Clear All App Data</button>
+      </div>
+
+      <label for="importJsonBackupInput" class="backup-file-label">Import JSON Backup</label>
+      <input id="importJsonBackupInput" class="backup-file-input" type="file" accept=".json,application/json" />
+
+      <div id="backupRestoreStatus" class="status-message"></div>
+
+      <div class="export-reminder">
+        Before switching browsers, clearing browser data, or moving devices, export a JSON backup.
+      </div>
+
+      <div class="backup-note">
+        Your data is stored only in your browser using localStorage. This app does not upload your leads to any server. Export a JSON backup regularly if you want to move your data to another browser or device.
+      </div>
+
+      <div class="backup-warning">
+        Importing a backup can replace your current saved ICP and leads. Clearing app data cannot be undone.
+      </div>
+    </section>
+
+  </main>
+
+
+  <div id="offerModalOverlay" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="offerModalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <div>
+          <h2 id="offerModalTitle">Offer Angle</h2>
+          <p id="offerModalSubtitle" class="help" style="margin: 4px 0 0;"></p>
+        </div>
+        <button id="closeOfferModalBtn" class="modal-close" type="button">Close</button>
+      </div>
+
+      <div class="offer-detail-grid">
+        <div class="offer-detail-card">
+          <strong>Business Name</strong>
+          <span id="modalBusinessName"></span>
+        </div>
+
+        <div class="offer-detail-card">
+          <strong>Score</strong>
+          <span id="modalScore"></span>
+        </div>
+
+        <div class="offer-detail-card">
+          <strong>Temperature</strong>
+          <span id="modalTemperature"></span>
+        </div>
+
+        <div class="offer-detail-card">
+          <strong>Suggested Package</strong>
+          <span id="modalPackageName"></span>
+        </div>
+
+        <div class="offer-detail-card offer-detail-wide">
+          <strong>Full Offer Angle</strong>
+          <span id="modalOfferAngle"></span>
+        </div>
+
+        <div class="offer-detail-card offer-detail-wide">
+          <strong>Suggested Monthly Deliverables</strong>
+          <span id="modalDeliverables"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <div id="outreachModalOverlay" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="outreachModalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <div>
+          <h2 id="outreachModalTitle">Outreach Messages</h2>
+          <p id="outreachModalSubtitle" class="help" style="margin: 4px 0 0;"></p>
+        </div>
+        <button id="closeOutreachModalBtn" class="modal-close" type="button">Close</button>
+      </div>
+
+      <div class="offer-detail-grid">
+        <div class="offer-detail-card">
+          <strong>Business Name</strong>
+          <span id="outreachBusinessName"></span>
+        </div>
+
+        <div class="offer-detail-card">
+          <strong>Score</strong>
+          <span id="outreachScore"></span>
+        </div>
+
+        <div class="offer-detail-card">
+          <strong>Temperature</strong>
+          <span id="outreachTemperature"></span>
+        </div>
+
+        <div class="offer-detail-card">
+          <strong>Suggested Package</strong>
+          <span id="outreachPackageName"></span>
+        </div>
+
+        <div class="offer-detail-card offer-detail-wide">
+          <strong>Offer Angle</strong>
+          <span id="outreachOfferAngle"></span>
+        </div>
+      </div>
+
+      <div class="message-block">
+        <div class="message-block-header">
+          <strong>Instagram DM</strong>
+          <div>
+            <button class="secondary small-button" type="button" onclick="copyMessage('instagramDmText', 'instagramDmCopied')">Copy</button>
+            <span id="instagramDmCopied" class="copy-feedback"></span>
+          </div>
+        </div>
+        <div id="instagramDmText" class="message-text"></div>
+      </div>
+
+      <div class="message-block">
+        <div class="message-block-header">
+          <strong>Cold Email Subject</strong>
+          <div>
+            <button class="secondary small-button" type="button" onclick="copyMessage('coldEmailSubjectText', 'coldEmailSubjectCopied')">Copy</button>
+            <span id="coldEmailSubjectCopied" class="copy-feedback"></span>
+          </div>
+        </div>
+        <div id="coldEmailSubjectText" class="message-text"></div>
+      </div>
+
+      <div class="message-block">
+        <div class="message-block-header">
+          <strong>Cold Email Body</strong>
+          <div>
+            <button class="secondary small-button" type="button" onclick="copyMessage('coldEmailBodyText', 'coldEmailBodyCopied')">Copy</button>
+            <span id="coldEmailBodyCopied" class="copy-feedback"></span>
+          </div>
+        </div>
+        <div id="coldEmailBodyText" class="message-text"></div>
+      </div>
+
+      <div class="message-block">
+        <div class="message-block-header">
+          <strong>WhatsApp Message</strong>
+          <div>
+            <button class="secondary small-button" type="button" onclick="copyMessage('whatsappMessageText', 'whatsappMessageCopied')">Copy</button>
+            <span id="whatsappMessageCopied" class="copy-feedback"></span>
+          </div>
+        </div>
+        <div id="whatsappMessageText" class="message-text"></div>
+      </div>
+
+      <div class="message-block">
+        <div class="message-block-header">
+          <strong>First Follow-Up</strong>
+          <div>
+            <button class="secondary small-button" type="button" onclick="copyMessage('firstFollowUpText', 'firstFollowUpCopied')">Copy</button>
+            <span id="firstFollowUpCopied" class="copy-feedback"></span>
+          </div>
+        </div>
+        <div id="firstFollowUpText" class="message-text"></div>
+      </div>
+
+      <div class="message-block">
+        <div class="message-block-header">
+          <strong>Second Follow-Up</strong>
+          <div>
+            <button class="secondary small-button" type="button" onclick="copyMessage('secondFollowUpText', 'secondFollowUpCopied')">Copy</button>
+            <span id="secondFollowUpCopied" class="copy-feedback"></span>
+          </div>
+        </div>
+        <div id="secondFollowUpText" class="message-text"></div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+  <strong>Video Editing Lead Hunter</strong>
+  <p>Free manual lead research tool for freelance video editors. No login. No backend. No scraping. Data stays in your browser.</p>
+  <p>This tool does not scrape Google Maps, use paid APIs, require login, or store your data on a server.</p>
+
+  <p><strong>© 2026 Dabasmita Karmakar. All rights reserved.</strong></p>
+  <p>This tool is free to use, but the source code, design, workflow, and written content may not be copied, redistributed, resold, rebranded, or republished without permission.</p>
+
+  <p>Version v1.7</p>
+</footer>
+
+  <script>
+    const STORAGE_KEYS = {
+      icp: "videoEditingLeadHunter_icp_v1",
+      leads: "videoEditingLeadHunter_leads_v1"
+    };
+
+    const serviceTypeInput = document.getElementById("serviceType");
+    const clientCategoryInput = document.getElementById("clientCategory");
+    const targetCityInput = document.getElementById("targetCity");
+    const targetCountryInput = document.getElementById("targetCountry");
+    const budgetLevelInput = document.getElementById("budgetLevel");
+    const saveIcpBtn = document.getElementById("saveIcpBtn");
+    const clearIcpBtn = document.getElementById("clearIcpBtn");
+    const generateLinksBtn = document.getElementById("generateLinksBtn");
+    const searchResults = document.getElementById("searchResults");
+    const icpStatus = document.getElementById("icpStatus");
+
+    const icpSummary = document.getElementById("icpSummary");
+    const summaryServiceType = document.getElementById("summaryServiceType");
+    const summaryClientCategory = document.getElementById("summaryClientCategory");
+    const summaryLocation = document.getElementById("summaryLocation");
+    const summaryBudget = document.getElementById("summaryBudget");
+    const summaryWhy = document.getElementById("summaryWhy");
+    const summaryOffer = document.getElementById("summaryOffer");
+    const summaryPlatform = document.getElementById("summaryPlatform");
+
+    const leadNameInput = document.getElementById("leadName");
+    const leadNicheInput = document.getElementById("leadNiche");
+    const leadCityInput = document.getElementById("leadCity");
+    const leadWebsiteInput = document.getElementById("leadWebsite");
+    const leadMapsUrlInput = document.getElementById("leadMapsUrl");
+    const leadContactInput = document.getElementById("leadContact");
+    const leadEmailInput = document.getElementById("leadEmail");
+    const leadPhoneInput = document.getElementById("leadPhone");
+    const leadStatusInput = document.getElementById("leadStatus");
+    const contentQualityInput = document.getElementById("contentQuality");
+    const postingFrequencyInput = document.getElementById("postingFrequency");
+    const hasVideoContentInput = document.getElementById("hasVideoContent");
+    const premiumLookingInput = document.getElementById("premiumLooking");
+    const easyToContactInput = document.getElementById("easyToContact");
+    const decisionMakerVisibleInput = document.getElementById("decisionMakerVisible");
+    const leadNotesInput = document.getElementById("leadNotes");
+    const addLeadBtn = document.getElementById("addLeadBtn");
+    const clearFormBtn = document.getElementById("clearFormBtn");
+    const leadStatusMessage = document.getElementById("leadStatusMessage");
+    const leadTableBody = document.getElementById("leadTableBody");
+    const exportCsvBtn = document.getElementById("exportCsvBtn");
+    const deleteAllBtn = document.getElementById("deleteAllBtn");
+    const exportJsonBackupBtn = document.getElementById("exportJsonBackupBtn");
+    const importJsonBackupInput = document.getElementById("importJsonBackupInput");
+    const clearAllAppDataBtn = document.getElementById("clearAllAppDataBtn");
+    const backupRestoreStatus = document.getElementById("backupRestoreStatus");
+
+    const totalLeadsStat = document.getElementById("totalLeadsStat");
+    const hotLeadsStat = document.getElementById("hotLeadsStat");
+    const warmLeadsStat = document.getElementById("warmLeadsStat");
+    const coldLeadsStat = document.getElementById("coldLeadsStat");
+    const contactedLeadsStat = document.getElementById("contactedLeadsStat");
+    const repliedLeadsStat = document.getElementById("repliedLeadsStat");
+    const wonLeadsStat = document.getElementById("wonLeadsStat");
+    const averageScoreStat = document.getElementById("averageScoreStat");
+
+    const offerModalOverlay = document.getElementById("offerModalOverlay");
+    const closeOfferModalBtn = document.getElementById("closeOfferModalBtn");
+    const offerModalTitle = document.getElementById("offerModalTitle");
+    const offerModalSubtitle = document.getElementById("offerModalSubtitle");
+    const modalBusinessName = document.getElementById("modalBusinessName");
+    const modalScore = document.getElementById("modalScore");
+    const modalTemperature = document.getElementById("modalTemperature");
+    const modalPackageName = document.getElementById("modalPackageName");
+    const modalOfferAngle = document.getElementById("modalOfferAngle");
+    const modalDeliverables = document.getElementById("modalDeliverables");
+
+    const outreachModalOverlay = document.getElementById("outreachModalOverlay");
+    const closeOutreachModalBtn = document.getElementById("closeOutreachModalBtn");
+    const outreachModalSubtitle = document.getElementById("outreachModalSubtitle");
+    const outreachBusinessName = document.getElementById("outreachBusinessName");
+    const outreachScore = document.getElementById("outreachScore");
+    const outreachTemperature = document.getElementById("outreachTemperature");
+    const outreachPackageName = document.getElementById("outreachPackageName");
+    const outreachOfferAngle = document.getElementById("outreachOfferAngle");
+    const instagramDmText = document.getElementById("instagramDmText");
+    const coldEmailSubjectText = document.getElementById("coldEmailSubjectText");
+    const coldEmailBodyText = document.getElementById("coldEmailBodyText");
+    const whatsappMessageText = document.getElementById("whatsappMessageText");
+    const firstFollowUpText = document.getElementById("firstFollowUpText");
+    const secondFollowUpText = document.getElementById("secondFollowUpText");
+
+    let leads = [];
+
+    const APP_VERSION = "v1.7";
+
+    const serviceOfferMap = {
+      "Instagram Reels editing": "Pitch a monthly package of 8 to 12 polished Instagram Reels designed to build trust and bring in more local inquiries.",
+      "YouTube video editing": "Pitch clean long-form YouTube editing with strong hooks, retention cuts, captions, graphics, and thumbnail direction.",
+      "YouTube Shorts repurposing": "Pitch turning existing long videos into 12 to 20 YouTube Shorts per month for extra reach without extra filming.",
+      "Talking-head clip editing": "Pitch short talking-head clips with captions, jump cuts, B-roll, and simple branded graphics.",
+      "Real estate video editing": "Pitch listing videos, property reels, agent intro clips, and neighborhood highlights.",
+      "Restaurant reels": "Pitch food reels, behind-the-scenes kitchen clips, menu highlights, and weekly short-form content.",
+      "Podcast clips": "Pitch 15 to 30 short clips per month from existing podcast episodes for Instagram, TikTok, YouTube Shorts, and LinkedIn.",
+      "Ad creatives": "Pitch direct-response video ads with hooks, benefits, captions, product shots, and clear calls to action."
+    };
+
+    const clientWhyMap = {
+      "Real estate agents": "They need frequent trust-building content, property videos, local market updates, and listing promotions to stand out in a competitive local market.",
+      "Restaurants": "They rely on visual appeal. Food, atmosphere, reviews, and limited-time offers can be turned into short videos that attract nearby customers.",
+      "Cafes": "They can use cozy atmosphere clips, drink preparation videos, seasonal menu content, and customer-friendly reels to increase visits.",
+      "Gyms": "They need transformation stories, trainer tips, class highlights, and motivational clips to bring in new members.",
+      "Dental clinics": "They need educational clips, patient trust content, service explainers, and friendly brand videos to reduce buyer hesitation.",
+      "Skin clinics": "They need treatment explainers, before-and-after style content, trust-building reels, and premium service promotions.",
+      "Beauty salons": "They depend heavily on visual proof, transformations, trending reels, and service showcase content.",
+      "Wedding planners": "They need emotional highlight videos, venue clips, testimonial content, and premium portfolio pieces to attract high-value clients.",
+      "Business coaches": "They need authority content, talking-head clips, client result stories, and short-form educational posts.",
+      "Podcasts": "They usually have long content that can be repurposed into short clips for discovery and audience growth.",
+      "Interior designers": "They need project reveals, room transformations, design tips, and portfolio videos to show the quality of their work.",
+      "Hotels": "They need room tours, experience reels, amenity highlights, and destination-style videos to increase bookings.",
+      "Local ecommerce brands": "They need product demos, ad creatives, customer proof, and short-form videos to drive sales."
+    };
+
+    const platformMap = {
+      "Real estate agents": "Google Maps first, then Instagram and Facebook.",
+      "Restaurants": "Google Maps first, then Instagram.",
+      "Cafes": "Google Maps first, then Instagram.",
+      "Gyms": "Google Maps first, then Instagram.",
+      "Dental clinics": "Google Maps first, then their website.",
+      "Skin clinics": "Google Maps first, then Instagram.",
+      "Beauty salons": "Instagram first, then Google Maps.",
+      "Wedding planners": "Instagram first, then their website.",
+      "Business coaches": "LinkedIn or Instagram first.",
+      "Podcasts": "YouTube first, then Instagram.",
+      "Interior designers": "Instagram first, then their website.",
+      "Hotels": "Google Maps first, then Instagram.",
+      "Local ecommerce brands": "Instagram first, then their website."
+    };
+
+    function loadIcp() {
+      const savedIcp = localStorage.getItem(STORAGE_KEYS.icp);
+
+      if (!savedIcp) {
+        return;
+      }
+
+      try {
+        const icp = JSON.parse(savedIcp);
+        const migratedIcp = normalizeIcp(icp);
+
+        setSelectValue(serviceTypeInput, migratedIcp.serviceType);
+        setSelectValue(clientCategoryInput, migratedIcp.clientCategory);
+        targetCityInput.value = migratedIcp.targetCity || "";
+        targetCountryInput.value = migratedIcp.targetCountry || "";
+        setSelectValue(budgetLevelInput, migratedIcp.budgetLevel || "Medium");
+
+        renderIcpSummary(migratedIcp);
+      } catch (error) {
+        console.warn("Could not load saved ICP.", error);
+      }
+    }
+
+    function normalizeIcp(icp) {
+      return {
+        serviceType: icp.serviceType || findMatchingOption(serviceTypeInput, icp.serviceAngle) || "Instagram Reels editing",
+        clientCategory: icp.clientCategory || findMatchingOption(clientCategoryInput, icp.businessType) || "Real estate agents",
+        targetCity: icp.targetCity || icp.city || "",
+        targetCountry: icp.targetCountry || "",
+        budgetLevel: icp.budgetLevel || "Medium"
+      };
+    }
+
+    function saveIcp() {
+      const icp = getCurrentIcp();
+
+      localStorage.setItem(STORAGE_KEYS.icp, JSON.stringify(icp));
+      icpStatus.textContent = "ICP saved.";
+      renderIcpSummary(icp);
+      autofillLeadFromIcp(icp);
+    }
+
+    function getCurrentIcp() {
+      const serviceType = serviceTypeInput.value;
+      const clientCategory = clientCategoryInput.value;
+      const targetCity = targetCityInput.value.trim();
+      const targetCountry = targetCountryInput.value.trim();
+      const budgetLevel = budgetLevelInput.value;
+
+      return {
+        serviceType: serviceType,
+        clientCategory: clientCategory,
+        targetCity: targetCity,
+        targetCountry: targetCountry,
+        budgetLevel: budgetLevel,
+
+        // Backward-compatible aliases from v1.
+        serviceAngle: serviceType,
+        businessType: clientCategory,
+        city: targetCity
+      };
+    }
+
+    function clearIcp() {
+      localStorage.removeItem(STORAGE_KEYS.icp);
+      serviceTypeInput.value = "Instagram Reels editing";
+      clientCategoryInput.value = "Real estate agents";
+      targetCityInput.value = "";
+      targetCountryInput.value = "";
+      budgetLevelInput.value = "Medium";
+      renderEmptySearchState();
+      icpSummary.style.display = "none";
+      icpStatus.textContent = "ICP cleared.";
+    }
+
+    function renderIcpSummary(icp) {
+      const location = [icp.targetCity, icp.targetCountry].filter(Boolean).join(", ") || "Not selected yet";
+      const why = clientWhyMap[icp.clientCategory] || "This client type can use video to build trust, show proof, and generate more inquiries.";
+      const offer = serviceOfferMap[icp.serviceType] || "Pitch a simple monthly video package focused on consistent content and better local visibility.";
+      const platform = platformMap[icp.clientCategory] || "Google Maps first, then Instagram and the client website.";
+
+      summaryServiceType.textContent = icp.serviceType;
+      summaryClientCategory.textContent = icp.clientCategory;
+      summaryLocation.textContent = location;
+      summaryBudget.textContent = icp.budgetLevel;
+      summaryWhy.textContent = why;
+      summaryOffer.textContent = offer;
+      summaryPlatform.textContent = platform;
+      icpSummary.style.display = "block";
+    }
+
+    function autofillLeadFromIcp(icp) {
+      leadNicheInput.value = icp.clientCategory || "";
+      leadCityInput.value = icp.targetCity || "";
+    }
+
+    function renderEmptySearchState() {
+      searchResults.innerHTML = `
+        <div class="search-item">
+          <strong>No research links yet</strong>
+          <span>Save your ICP first, then generate research links.</span>
+        </div>
+      `;
+    }
+
+    function generateSearchLinks() {
+      const icp = getCurrentIcp();
+      const clientCategory = icp.clientCategory;
+      const city = icp.targetCity;
+      const country = icp.targetCountry;
+
+      if (!clientCategory || !city) {
+        searchResults.innerHTML = '<div class="search-item"><strong>Missing information</strong><span>Please select a client category and enter a target city first.</span></div>';
+        return;
+      }
+
+      const searches = [
+        `${clientCategory} in ${city}`,
+        `best ${clientCategory} in ${city}`,
+        `top rated ${clientCategory} in ${city}`,
+        `premium ${clientCategory} in ${city}`,
+        `luxury ${clientCategory} in ${city}`,
+        `high end ${clientCategory} in ${city}`,
+        `${clientCategory} near ${city}`,
+        `${clientCategory} in ${city} ${country}`.trim(),
+        `${clientCategory} website ${city}`,
+        `${clientCategory} contact ${city}`,
+        `${clientCategory} Instagram ${city}`,
+        `${clientCategory} Facebook ${city}`,
+        `${clientCategory} owner ${city}`,
+        `${clientCategory} marketing ${city}`,
+        `boutique ${clientCategory} in ${city}`,
+        `popular ${clientCategory} in ${city}`,
+        `local ${clientCategory} in ${city}`,
+        `recommended ${clientCategory} in ${city}`,
+        `${clientCategory} services in ${city}`,
+        `${clientCategory} company in ${city}`
+      ];
+
+      searchResults.innerHTML = "";
+
+      searches.forEach(function(query, index) {
+        const url = `https://www.google.com/maps/search/${encodeURIComponent(query)}`;
+        const item = document.createElement("div");
+        item.className = "search-item";
+
+        item.innerHTML = `
+          <strong>${index + 1}. ${escapeHtml(query)}</strong>
+          <span>${url}</span>
+          <a class="button-link" href="${url}" target="_blank" rel="noopener noreferrer">Open Google Maps</a>
+        `;
+
+        searchResults.appendChild(item);
+      });
+    }
+
+    function loadLeads() {
+      const savedLeads = localStorage.getItem(STORAGE_KEYS.leads);
+
+      try {
+        leads = savedLeads ? JSON.parse(savedLeads) : [];
+      } catch (error) {
+        console.warn("Could not load saved leads.", error);
+        leads = [];
+      }
+
+      renderLeads();
+    }
+
+    function saveLeads() {
+      localStorage.setItem(STORAGE_KEYS.leads, JSON.stringify(leads));
+    }
+
+    function addLead() {
+      const leadName = leadNameInput.value.trim();
+
+      if (!leadName) {
+        leadStatusMessage.textContent = "Please enter a business name.";
+        return;
+      }
+
+      const lead = {
+        id: Date.now().toString(),
+        name: leadName,
+        niche: leadNicheInput.value.trim(),
+        city: leadCityInput.value.trim(),
+        website: leadWebsiteInput.value.trim(),
+        mapsUrl: leadMapsUrlInput.value.trim(),
+        contact: leadContactInput.value.trim(),
+        email: leadEmailInput.value.trim(),
+        phone: leadPhoneInput.value.trim(),
+        status: leadStatusInput.value,
+        contentQuality: contentQualityInput.value,
+        postingFrequency: postingFrequencyInput.value,
+        hasVideoContent: hasVideoContentInput.value,
+        premiumLooking: premiumLookingInput.value,
+        easyToContact: easyToContactInput.value,
+        decisionMakerVisible: decisionMakerVisibleInput.value,
+        notes: leadNotesInput.value.trim(),
+        addedAt: new Date().toLocaleDateString()
+      };
+
+      const scoreData = calculateLeadScore(lead);
+      lead.score = scoreData.score;
+      lead.temperature = scoreData.temperature;
+
+      const offerData = generateOfferData(lead);
+      lead.offerAngle = offerData.offerAngle;
+      lead.suggestedPackage = offerData.packageName;
+      lead.suggestedDeliverables = offerData.deliverables;
+
+      const outreachData = generateOutreachData(lead);
+      lead.instagramDm = outreachData.instagramDm;
+      lead.coldEmailSubject = outreachData.coldEmailSubject;
+      lead.coldEmailBody = outreachData.coldEmailBody;
+      lead.whatsappMessage = outreachData.whatsappMessage;
+      lead.firstFollowUp = outreachData.firstFollowUp;
+      lead.secondFollowUp = outreachData.secondFollowUp;
+
+      leads.unshift(lead);
+      saveLeads();
+      renderLeads();
+      clearLeadForm();
+
+      leadStatusMessage.textContent = `Lead added. Score: ${lead.score}/100 (${lead.temperature}).`;
+    }
+
+    function calculateLeadScore(lead) {
+      let score = 0;
+
+      const niche = String(lead.niche || "").trim();
+      const contentQuality = lead.contentQuality || "Average";
+      const postingFrequency = lead.postingFrequency || "Inactive";
+      const hasVideoContent = lead.hasVideoContent || "Yes";
+      const premiumLooking = lead.premiumLooking || "No";
+      const easyToContact = lead.easyToContact || "No";
+      const decisionMakerVisible = lead.decisionMakerVisible || "No";
+      const contactName = String(lead.contact || "").trim();
+
+      // Visual business fit: 20 points.
+      if (niche) {
+        score += 20;
+      }
+
+      // Premium/money potential: 20 points.
+      score += premiumLooking === "Yes" ? 20 : 10;
+
+      // Weak video content opportunity: 20 points.
+      if (hasVideoContent === "No") {
+        score += 20;
+      } else if (contentQuality === "Poor") {
+        score += 15;
+      } else if (contentQuality === "Average") {
+        score += 10;
+      } else if (contentQuality === "Good") {
+        score += 5;
+      } else if (contentQuality === "Excellent") {
+        score += 0;
+      }
+
+      // Active social media/content activity: 15 points.
+      if (postingFrequency === "Daily") {
+        score += 15;
+      } else if (postingFrequency === "Weekly") {
+        score += 12;
+      } else if (postingFrequency === "Monthly") {
+        score += 7;
+      } else if (postingFrequency === "Inactive") {
+        score += 2;
+      }
+
+      // Easy contact path: 15 points.
+      if (easyToContact === "Yes") {
+        score += 15;
+      }
+
+      // Decision maker/contact person visible: 10 points.
+      if (decisionMakerVisible === "Yes" || contactName) {
+        score += 10;
+      }
+
+      score = Math.max(0, Math.min(100, score));
+
+      return {
+        score: score,
+        temperature: getLeadTemperature(score)
+      };
+    }
+
+    function getLeadTemperature(score) {
+      if (score >= 75) {
+        return "Hot";
+      }
+
+      if (score >= 50) {
+        return "Warm";
+      }
+
+      return "Cold";
+    }
+
+    function getTemperatureClass(temperature) {
+      if (temperature === "Hot") {
+        return "temp-badge temp-hot";
+      }
+
+      if (temperature === "Warm") {
+        return "temp-badge temp-warm";
+      }
+
+      return "temp-badge temp-cold";
+    }
+
+    function getScoredLead(lead) {
+      const scoreData = calculateLeadScore(lead);
+      const scoredLead = {
+        ...lead,
+        score: Number.isFinite(Number(lead.score)) ? Number(lead.score) : scoreData.score,
+        temperature: lead.temperature || scoreData.temperature,
+        contentQuality: lead.contentQuality || "Not set",
+        postingFrequency: lead.postingFrequency || "Not set",
+        hasVideoContent: lead.hasVideoContent || "Not set",
+        premiumLooking: lead.premiumLooking || "Not set",
+        easyToContact: lead.easyToContact || "Not set",
+        decisionMakerVisible: lead.decisionMakerVisible || "Not set"
+      };
+
+      const offerData = generateOfferData(scoredLead);
+
+      return {
+        ...scoredLead,
+        offerAngle: scoredLead.offerAngle || offerData.offerAngle,
+        suggestedPackage: scoredLead.suggestedPackage || offerData.packageName,
+        suggestedDeliverables: scoredLead.suggestedDeliverables || offerData.deliverables
+      };
+    }
+
+    function generateOfferData(lead) {
+      const category = normalizeCategory(lead.niche);
+      const serviceType = getSavedServiceType();
+      const temperature = lead.temperature || getLeadTemperature(Number(lead.score || 0));
+      const contentQuality = lead.contentQuality || "Not set";
+      const postingFrequency = lead.postingFrequency || "Not set";
+      const hasVideoContent = lead.hasVideoContent || "Not set";
+
+      let baseOffer = getBaseOfferAngle(category);
+      const modifiers = [];
+
+      if (hasVideoContent === "No") {
+        modifiers.push("They currently have little or no video content, so the pitch should focus on starting simple with existing phone footage.");
+      }
+
+      if (contentQuality === "Poor" || contentQuality === "Average") {
+        modifiers.push("Their current content can be improved with better pacing, captions, hooks, structure, and cleaner editing.");
+      }
+
+      if (postingFrequency === "Weekly" || postingFrequency === "Daily") {
+        modifiers.push("They are already active, so the pitch should focus on making their existing content look more professional and consistent.");
+      }
+
+      if (temperature === "Hot") {
+        modifiers.push("This is a strong fit. Prioritize outreach.");
+      }
+
+      if (temperature === "Cold") {
+        modifiers.push("Only contact this lead if you have extra time or a very specific idea.");
+      }
+
+      const serviceContext = serviceType
+        ? `Recommended service focus from your ICP: ${serviceType}.`
+        : "";
+
+      const offerAngle = [baseOffer, serviceContext, ...modifiers]
+        .filter(Boolean)
+        .join(" ");
+
+      return {
+        offerAngle: offerAngle,
+        packageName: getSuggestedPackageName(category, serviceType),
+        deliverables: getSuggestedDeliverables(category, serviceType, temperature)
+      };
+    }
+
+    function normalizeCategory(category) {
+      const value = String(category || "").toLowerCase();
+
+      if (value.includes("real estate")) return "Real estate agents";
+      if (value.includes("restaurant")) return "Restaurants";
+      if (value.includes("cafe")) return "Cafes";
+      if (value.includes("gym")) return "Gyms";
+      if (value.includes("dental")) return "Dental clinics";
+      if (value.includes("skin")) return "Skin clinics";
+      if (value.includes("beauty") || value.includes("salon")) return "Beauty salons";
+      if (value.includes("wedding")) return "Wedding planners";
+      if (value.includes("coach")) return "Business coaches";
+      if (value.includes("podcast")) return "Podcasts";
+      if (value.includes("interior")) return "Interior designers";
+      if (value.includes("hotel")) return "Hotels";
+      if (value.includes("ecommerce") || value.includes("e-commerce") || value.includes("product")) return "Local ecommerce brands";
+
+      return category || "Default";
+    }
+
+    function getBaseOfferAngle(category) {
+      const baseOffers = {
+        "Real estate agents": "Property tour reels, listing videos, neighborhood clips, and agent talking-head videos for Instagram, Facebook, and YouTube Shorts.",
+        "Restaurants": "12 short food reels per month using existing phone footage, focused on best dishes, ambience, customer moments, chef process, and weekly offers.",
+        "Cafes": "Aesthetic cafe reels showing drinks, ambience, customer experience, behind-the-scenes preparation, and limited-time offers.",
+        "Gyms": "Workout reels, transformation edits, trainer tips, member testimonials, and weekly motivational clips for Instagram and TikTok.",
+        "Dental clinics": "Educational dental reels, doctor talking-head clips, treatment explainers, patient FAQ videos, and trust-building short clips.",
+        "Skin clinics": "Treatment explainer reels, before/after style educational content, skincare tips, doctor/esthetician talking-head clips, and premium service promos.",
+        "Beauty salons": "Before/after reels, service transformation videos, stylist process clips, customer reaction edits, and weekly offer videos.",
+        "Wedding planners": "Cinematic event reels, wedding highlight clips, venue showcase videos, client testimonial edits, and portfolio reels.",
+        "Business coaches": "Turn one long video, webinar, Zoom call, or podcast into 10 short authority clips for Instagram, TikTok, YouTube Shorts, and LinkedIn.",
+        "Podcasts": "Repurpose each podcast episode into short viral-style clips, quote videos, guest highlight reels, and YouTube Shorts.",
+        "Interior designers": "Before/after project reels, room transformation videos, walkthrough edits, client testimonial clips, and premium portfolio videos.",
+        "Hotels": "Room tour reels, guest experience videos, food and ambience clips, travel-style short videos, and seasonal offer edits.",
+        "Local ecommerce brands": "Product reels, ad creatives, unboxing edits, testimonial videos, and short-form videos for Meta ads and organic social."
+      };
+
+      return baseOffers[category] || "Short-form video editing package focused on improving social media presence, building trust, and turning existing footage into consistent content.";
+    }
+
+    function getSuggestedPackageName(category, serviceType) {
+      if (category === "Real estate agents") return "Premium Property Video Pack";
+      if (category === "Restaurants" || category === "Cafes") return "Restaurant Reels Monthly";
+      if (category === "Dental clinics" || category === "Skin clinics" || category === "Beauty salons") return "Clinic Trust Builder";
+      if (category === "Podcasts") return "Podcast Repurposing Pack";
+      if (category === "Local ecommerce brands" || serviceType === "Ad creatives") return "Product Video Ads Pack";
+      if (category === "Business coaches" || serviceType === "Talking-head clip editing" || serviceType === "YouTube Shorts repurposing") return "Authority Clips Package";
+
+      return "Local Reels Starter";
+    }
+
+    function getSuggestedDeliverables(category, serviceType, temperature) {
+      if (category === "Real estate agents") {
+        return "8 property or neighborhood reels, 2 agent talking-head clips, 2 listing edits, captions, simple hooks, and vertical formatting.";
+      }
+
+      if (category === "Restaurants" || category === "Cafes") {
+        return "12 short reels per month, captions, hooks, music timing, menu or offer text overlays, and vertical exports for Instagram and TikTok.";
+      }
+
+      if (category === "Podcasts") {
+        return "12 to 20 podcast clips per month, captions, hook titles, speaker framing, quote graphics, and exports for Shorts, Reels, TikTok, and LinkedIn.";
+      }
+
+      if (category === "Local ecommerce brands" || serviceType === "Ad creatives") {
+        return "6 to 10 product videos, 3 ad creative variations, captions, hooks, benefit text overlays, and square plus vertical exports.";
+      }
+
+      if (category === "Dental clinics" || category === "Skin clinics" || category === "Beauty salons") {
+        return "8 trust-building reels, 4 educational or FAQ clips, captions, clean pacing, branded text overlays, and vertical social exports.";
+      }
+
+      if (category === "Business coaches") {
+        return "10 authority clips from long-form content, captions, hook titles, jump cuts, B-roll suggestions, and platform-ready vertical exports.";
+      }
+
+      if (temperature === "Hot") {
+        return "12 short-form videos per month, captions, hooks, simple branded text overlays, and weekly delivery.";
+      }
+
+      return "6 to 8 short-form videos per month, captions, simple hooks, light cleanup, and vertical exports for social media.";
+    }
+
+    function getSavedServiceType() {
+      const savedIcp = localStorage.getItem(STORAGE_KEYS.icp);
+
+      if (!savedIcp) {
+        return serviceTypeInput ? serviceTypeInput.value : "";
+      }
+
+      try {
+        const icp = normalizeIcp(JSON.parse(savedIcp));
+        return icp.serviceType || "";
+      } catch (error) {
+        return serviceTypeInput ? serviceTypeInput.value : "";
+      }
+    }
+
+    function getOfferPreview(offerAngle) {
+      const text = String(offerAngle || "");
+      return text.length > 115 ? `${text.slice(0, 115)}...` : text;
+    }
+
+    function clearLeadForm() {
+      leadNameInput.value = "";
+      leadWebsiteInput.value = "";
+      leadMapsUrlInput.value = "";
+      leadContactInput.value = "";
+      leadEmailInput.value = "";
+      leadPhoneInput.value = "";
+      leadStatusInput.value = "New";
+      contentQualityInput.value = "Average";
+      postingFrequencyInput.value = "Inactive";
+      hasVideoContentInput.value = "No";
+      premiumLookingInput.value = "No";
+      easyToContactInput.value = "No";
+      decisionMakerVisibleInput.value = "No";
+      leadNotesInput.value = "";
+
+      const savedIcp = localStorage.getItem(STORAGE_KEYS.icp);
+
+      if (savedIcp) {
+        try {
+          const icp = normalizeIcp(JSON.parse(savedIcp));
+          autofillLeadFromIcp(icp);
+        } catch (error) {
+          console.warn("Could not autofill lead form.", error);
+        }
+      }
+    }
+
+    function deleteLead(id) {
+      leads = leads.filter(function(lead) {
+        return lead.id !== id;
+      });
+
+      saveLeads();
+      renderLeads();
+    }
+
+    function deleteAllLeads() {
+      if (!leads.length) {
+        return;
+      }
+
+      const confirmed = confirm("Delete all saved leads? This cannot be undone.");
+
+      if (!confirmed) {
+        return;
+      }
+
+      leads = [];
+      saveLeads();
+      renderLeads();
+    }
+
+    function renderLeads() {
+      leadTableBody.innerHTML = "";
+      updateDashboardStats();
+
+      if (!leads.length) {
+        leadTableBody.innerHTML = '<tr><td colspan="21" class="empty-state">No leads yet. Choose an ICP, open a search link, then save your first promising business.</td></tr>';
+        return;
+      }
+
+      leads.forEach(function(lead) {
+        const scoredLead = getScoredLead(lead);
+        const row = document.createElement("tr");
+
+        row.innerHTML = `
+          <td>${escapeHtml(scoredLead.name)}</td>
+          <td>${escapeHtml(scoredLead.niche)}</td>
+          <td>${escapeHtml(scoredLead.city)}</td>
+          <td><span class="score-pill">${escapeHtml(scoredLead.score)}/100</span></td>
+          <td><span class="${getTemperatureClass(scoredLead.temperature)}">${escapeHtml(scoredLead.temperature)}</span></td>
+          <td>
+            <div class="offer-preview">${escapeHtml(getOfferPreview(scoredLead.offerAngle))}</div>
+            <div class="button-row" style="margin-top: 8px;">
+              <button class="secondary small-button" onclick="viewOffer('${scoredLead.id}')" type="button">View Offer</button>
+              <button class="small-button" onclick="generateOutreach('${scoredLead.id}')" type="button">Generate Outreach</button>
+            </div>
+          </td>
+          <td>${escapeHtml(scoredLead.contentQuality)}</td>
+          <td>${escapeHtml(scoredLead.postingFrequency)}</td>
+          <td>${escapeHtml(scoredLead.hasVideoContent)}</td>
+          <td>${escapeHtml(scoredLead.premiumLooking)}</td>
+          <td>${escapeHtml(scoredLead.easyToContact)}</td>
+          <td>${escapeHtml(scoredLead.decisionMakerVisible)}</td>
+          <td>${makeLink(scoredLead.website, "Website")}</td>
+          <td>${makeLink(scoredLead.mapsUrl, "Maps")}</td>
+          <td>${escapeHtml(scoredLead.contact)}</td>
+          <td>${escapeHtml(scoredLead.email)}</td>
+          <td>${escapeHtml(scoredLead.phone)}</td>
+          <td>${escapeHtml(scoredLead.status)}</td>
+          <td>${escapeHtml(scoredLead.notes)}</td>
+          <td>${escapeHtml(scoredLead.addedAt)}</td>
+          <td><button class="danger small-button" onclick="deleteLead('${scoredLead.id}')">Delete</button></td>
+        `;
+
+        leadTableBody.appendChild(row);
+      });
+    }
+
+    function updateDashboardStats() {
+      const scoredLeads = leads.map(getScoredLead);
+      const total = scoredLeads.length;
+      const hot = scoredLeads.filter(function(lead) { return lead.temperature === "Hot"; }).length;
+      const warm = scoredLeads.filter(function(lead) { return lead.temperature === "Warm"; }).length;
+      const cold = scoredLeads.filter(function(lead) { return lead.temperature === "Cold"; }).length;
+      const contacted = scoredLeads.filter(function(lead) { return lead.status === "Contacted"; }).length;
+      const replied = scoredLeads.filter(function(lead) { return lead.status === "Replied"; }).length;
+      const won = scoredLeads.filter(function(lead) { return lead.status === "Won"; }).length;
+      const averageScore = total
+        ? Math.round(scoredLeads.reduce(function(sum, lead) { return sum + Number(lead.score || 0); }, 0) / total)
+        : 0;
+
+      totalLeadsStat.textContent = total;
+      hotLeadsStat.textContent = hot;
+      warmLeadsStat.textContent = warm;
+      coldLeadsStat.textContent = cold;
+      contactedLeadsStat.textContent = contacted;
+      repliedLeadsStat.textContent = replied;
+      wonLeadsStat.textContent = won;
+      averageScoreStat.textContent = total ? `${averageScore}/100` : "0";
+    }
+
+    function getSavedIcpData() {
+      const savedIcp = localStorage.getItem(STORAGE_KEYS.icp);
+
+      if (!savedIcp) {
+        return null;
+      }
+
+      try {
+        return JSON.parse(savedIcp);
+      } catch (error) {
+        return null;
+      }
+    }
+
+    function exportJsonBackup() {
+      const backupData = {
+        appVersion: APP_VERSION,
+        exportedAt: new Date().toISOString(),
+        icp: getSavedIcpData(),
+        leads: leads
+      };
+
+      const jsonContent = JSON.stringify(backupData, null, 2);
+      const blob = new Blob([jsonContent], { type: "application/json;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+
+      link.href = url;
+      link.download = "video-editing-lead-hunter-backup.json";
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+
+      URL.revokeObjectURL(url);
+      backupRestoreStatus.textContent = "JSON backup exported successfully.";
+    }
+
+    function importJsonBackup(event) {
+      const file = event.target.files[0];
+
+      if (!file) {
+        return;
+      }
+
+      const reader = new FileReader();
+
+      reader.onload = function(loadEvent) {
+        let backupData;
+
+        try {
+          backupData = JSON.parse(loadEvent.target.result);
+        } catch (error) {
+          backupRestoreStatus.textContent = "Invalid backup file. Please upload a valid JSON backup.";
+          importJsonBackupInput.value = "";
+          return;
+        }
+
+        if (!isValidBackupFile(backupData)) {
+          backupRestoreStatus.textContent = "This backup file does not match the app format.";
+          importJsonBackupInput.value = "";
+          return;
+        }
+
+        const confirmed = confirm("Importing this backup may replace your current saved ICP and leads. Continue?");
+
+        if (!confirmed) {
+          backupRestoreStatus.textContent = "Import cancelled.";
+          importJsonBackupInput.value = "";
+          return;
+        }
+
+        const importedLeads = backupData.leads.map(function(lead, index) {
+          return {
+            id: lead.id || `${Date.now()}-${index}`,
+            ...lead
+          };
+        });
+
+        if (backupData.icp) {
+          localStorage.setItem(STORAGE_KEYS.icp, JSON.stringify(backupData.icp));
+        } else {
+          localStorage.removeItem(STORAGE_KEYS.icp);
+        }
+
+        leads = importedLeads;
+        saveLeads();
+        resetAppViewAfterDataChange();
+
+        backupRestoreStatus.textContent = "Backup imported successfully.";
+        importJsonBackupInput.value = "";
+      };
+
+      reader.onerror = function() {
+        backupRestoreStatus.textContent = "Invalid backup file. Please upload a valid JSON backup.";
+        importJsonBackupInput.value = "";
+      };
+
+      reader.readAsText(file);
+    }
+
+    function isValidBackupFile(data) {
+      if (!data || typeof data !== "object") {
+        return false;
+      }
+
+      const hasAppVersion = Object.prototype.hasOwnProperty.call(data, "appVersion");
+      const hasExportedAt = Object.prototype.hasOwnProperty.call(data, "exportedAt");
+      const hasIcp = Object.prototype.hasOwnProperty.call(data, "icp");
+      const hasLeads = Object.prototype.hasOwnProperty.call(data, "leads");
+      const icpIsValid = data.icp === null || typeof data.icp === "object";
+      const leadsAreValid = Array.isArray(data.leads);
+
+      return hasAppVersion && hasExportedAt && hasIcp && hasLeads && icpIsValid && leadsAreValid;
+    }
+
+    function clearAllAppData() {
+      const confirmed = confirm("This will delete all saved ICP data and leads from this browser. This cannot be undone. Continue?");
+
+      if (!confirmed) {
+        backupRestoreStatus.textContent = "Clear all app data cancelled.";
+        return;
+      }
+
+      localStorage.removeItem(STORAGE_KEYS.icp);
+      localStorage.removeItem(STORAGE_KEYS.leads);
+
+      leads = [];
+      resetIcpFormFields();
+      renderEmptySearchState();
+      icpSummary.style.display = "none";
+      icpStatus.textContent = "";
+      leadStatusMessage.textContent = "";
+      clearLeadForm();
+      renderLeads();
+
+      backupRestoreStatus.textContent = "All app data cleared successfully.";
+    }
+
+    function resetIcpFormFields() {
+      serviceTypeInput.value = "Instagram Reels editing";
+      clientCategoryInput.value = "Real estate agents";
+      targetCityInput.value = "";
+      targetCountryInput.value = "";
+      budgetLevelInput.value = "Medium";
+    }
+
+    function resetAppViewAfterDataChange() {
+      resetIcpFormFields();
+      renderEmptySearchState();
+      icpSummary.style.display = "none";
+      loadIcp();
+      renderLeads();
+      clearLeadForm();
+    }
+
+    function exportCsv() {
+      if (!leads.length) {
+        alert("No leads to export yet.");
+        return;
+      }
+
+      const headers = [
+        "Business Name",
+        "Niche",
+        "City",
+        "Score",
+        "Temperature",
+        "Offer Angle",
+        "Suggested Package",
+        "Instagram DM",
+        "Cold Email Subject",
+        "Cold Email Body",
+        "WhatsApp Message",
+        "First Follow-Up",
+        "Second Follow-Up",
+        "Content Quality",
+        "Posting Frequency",
+        "Has Video Content",
+        "Premium-Looking Business",
+        "Easy to Contact",
+        "Decision Maker Visible",
+        "Website",
+        "Google Maps URL",
+        "Contact Name",
+        "Email or Social",
+        "Phone",
+        "Status",
+        "Notes",
+        "Added Date"
+      ];
+
+      const rows = leads.map(function(lead) {
+        const scoredLead = getScoredLead(lead);
+        const outreachData = generateOutreachData(scoredLead);
+
+        return [
+          scoredLead.name,
+          scoredLead.niche,
+          scoredLead.city,
+          scoredLead.score,
+          scoredLead.temperature,
+          scoredLead.offerAngle,
+          scoredLead.suggestedPackage,
+          outreachData.instagramDm,
+          outreachData.coldEmailSubject,
+          outreachData.coldEmailBody,
+          outreachData.whatsappMessage,
+          outreachData.firstFollowUp,
+          outreachData.secondFollowUp,
+          scoredLead.contentQuality,
+          scoredLead.postingFrequency,
+          scoredLead.hasVideoContent,
+          scoredLead.premiumLooking,
+          scoredLead.easyToContact,
+          scoredLead.decisionMakerVisible,
+          scoredLead.website,
+          scoredLead.mapsUrl,
+          scoredLead.contact,
+          scoredLead.email,
+          scoredLead.phone,
+          scoredLead.status,
+          scoredLead.notes,
+          scoredLead.addedAt
+        ];
+      });
+
+      const csvContent = [headers, ...rows]
+        .map(function(row) {
+          return row.map(escapeCsvValue).join(",");
+        })
+        .join("\n");
+
+      const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+
+      link.href = url;
+      link.download = "video-editing-leads.csv";
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+
+      URL.revokeObjectURL(url);
+    }
+
+    function generateOutreachData(lead) {
+      const scoredLead = getScoredLead(lead);
+      const businessName = scoredLead.name || "your business";
+      const category = scoredLead.niche || "business";
+      const city = scoredLead.city || "your area";
+      const greetingName = getGreetingName(scoredLead);
+      const packageName = scoredLead.suggestedPackage || "Local Reels Starter";
+      const opportunity = getOutreachOpportunity(scoredLead);
+      const confidenceLine = getTemperatureOutreachLine(scoredLead.temperature);
+      const softAsk = scoredLead.temperature === "Cold"
+        ? "Would it be useful if I sent over 2 simple content ideas you could use later?"
+        : "Would you be open to seeing 2 or 3 video ideas for your page?";
+
+      const instagramDm = `${greetingName}, I came across ${businessName} while looking at ${category} in ${city}. ${opportunity}
+
+I help businesses turn existing footage, photos, or simple phone clips into clean short-form videos without needing a big production setup. ${confidenceLine}
+
+Would you be open to seeing 2 or 3 video ideas for your page?`;
+
+      const coldEmailSubject = getColdEmailSubject(scoredLead);
+
+      const coldEmailBody = `${greetingName},
+
+I came across ${businessName} while looking at ${category} in ${city}. ${opportunity}
+
+I help businesses create short-form videos that feel clean, consistent, and easy to post. Based on what I saw, a simple ${packageName} could help you turn existing footage, photos, or basic phone clips into more useful content for Instagram, TikTok, Facebook, or YouTube Shorts.
+
+This would not need a big production setup. The main focus would be better hooks, captions, pacing, and a clear content structure.
+
+${softAsk}`;
+
+      const whatsappMessage = `${greetingName}, I found ${businessName} while checking ${category} in ${city}. ${getShortOpportunity(scoredLead)} I help businesses turn simple footage or photos into clean short videos for social media. Would you be open to 2 or 3 quick video ideas for your page?`;
+
+      const firstFollowUp = `${greetingName}, just following up in case my last message got buried. I had a couple of simple video ideas for ${businessName} that could work without a big shoot or complicated setup. Would you like me to send them over?`;
+
+      const secondFollowUp = `${greetingName}, final quick note from me. I can send 2 or 3 free content ideas for ${businessName} based on your current page and local market. No pressure at all — would that be helpful?`;
+
+      return {
+        instagramDm: instagramDm,
+        coldEmailSubject: coldEmailSubject,
+        coldEmailBody: coldEmailBody,
+        whatsappMessage: whatsappMessage,
+        firstFollowUp: firstFollowUp,
+        secondFollowUp: secondFollowUp
+      };
+    }
+
+    function getGreetingName(lead) {
+      const contactName = String(lead.contact || "").trim();
+
+      if (contactName) {
+        return `Hey ${contactName}`;
+      }
+
+      if (lead.name) {
+        return `Hey ${lead.name} team`;
+      }
+
+      return "Hey there";
+    }
+
+    function getColdEmailSubject(lead) {
+      const businessName = lead.name || "your business";
+      const category = String(lead.niche || "business").toLowerCase();
+
+      if (lead.temperature === "Hot") {
+        return `Quick video idea for ${businessName}`;
+      }
+
+      if (category && category !== "business") {
+        return `Reels idea for your ${category} business`;
+      }
+
+      return `Simple content idea for ${businessName}`;
+    }
+
+    function getOutreachOpportunity(lead) {
+      const modifiers = [];
+
+      if (lead.hasVideoContent === "No") {
+        modifiers.push("I noticed there may be an opportunity to start with simple reels using existing phone footage or photos.");
+      }
+
+      if (lead.contentQuality === "Poor" || lead.contentQuality === "Average") {
+        modifiers.push("Your current content could likely become stronger with better hooks, pacing, captions, and structure.");
+      }
+
+      if (lead.postingFrequency === "Weekly" || lead.postingFrequency === "Daily") {
+        modifiers.push("You are already active, so cleaner editing could make the content feel more consistent and professional.");
+      }
+
+      if (!modifiers.length) {
+        modifiers.push("There seems to be a realistic opportunity to make your social content more consistent and easier to repurpose.");
+      }
+
+      return modifiers.join(" ");
+    }
+
+    function getShortOpportunity(lead) {
+      if (lead.hasVideoContent === "No") {
+        return "I noticed you could start with simple reels using existing phone footage or photos.";
+      }
+
+      if (lead.contentQuality === "Poor" || lead.contentQuality === "Average") {
+        return "I noticed a chance to improve hooks, pacing, captions, and structure.";
+      }
+
+      if (lead.postingFrequency === "Weekly" || lead.postingFrequency === "Daily") {
+        return "Since you already post actively, cleaner editing could make the content feel more consistent.";
+      }
+
+      return "I noticed a chance to turn existing content into more consistent short-form videos.";
+    }
+
+    function getTemperatureOutreachLine(temperature) {
+      if (temperature === "Hot") {
+        return "I think this could be a strong fit because your business already has a clear visual angle.";
+      }
+
+      if (temperature === "Cold") {
+        return "This may or may not be a fit, but I had a simple idea that could be worth testing.";
+      }
+
+      return "This could be a simple way to improve consistency without adding more work for your team.";
+    }
+
+    function viewOffer(id) {
+      const lead = leads.find(function(item) {
+        return item.id === id;
+      });
+
+      if (!lead) {
+        return;
+      }
+
+      const scoredLead = getScoredLead(lead);
+      const temperatureClass = getTemperatureClass(scoredLead.temperature);
+
+      offerModalTitle.textContent = "Offer Angle";
+      offerModalSubtitle.textContent = "Use this to decide what to pitch before writing outreach.";
+      modalBusinessName.textContent = scoredLead.name || "Unnamed business";
+      modalScore.innerHTML = `<span class="score-pill">${escapeHtml(scoredLead.score)}/100</span>`;
+      modalTemperature.innerHTML = `<span class="${temperatureClass}">${escapeHtml(scoredLead.temperature)}</span>`;
+      modalPackageName.textContent = scoredLead.suggestedPackage;
+      modalOfferAngle.textContent = scoredLead.offerAngle;
+      modalDeliverables.textContent = scoredLead.suggestedDeliverables;
+
+      offerModalOverlay.classList.add("active");
+    }
+
+    function closeOfferModal() {
+      offerModalOverlay.classList.remove("active");
+    }
+
+    function generateOutreach(id) {
+      const lead = leads.find(function(item) {
+        return item.id === id;
+      });
+
+      if (!lead) {
+        return;
+      }
+
+      const scoredLead = getScoredLead(lead);
+      const outreachData = generateOutreachData(scoredLead);
+      const temperatureClass = getTemperatureClass(scoredLead.temperature);
+
+      outreachModalSubtitle.textContent = "Copy and customize these messages before sending.";
+      outreachBusinessName.textContent = scoredLead.name || "Unnamed business";
+      outreachScore.innerHTML = `<span class="score-pill">${escapeHtml(scoredLead.score)}/100</span>`;
+      outreachTemperature.innerHTML = `<span class="${temperatureClass}">${escapeHtml(scoredLead.temperature)}</span>`;
+      outreachPackageName.textContent = scoredLead.suggestedPackage;
+      outreachOfferAngle.textContent = scoredLead.offerAngle;
+
+      instagramDmText.textContent = outreachData.instagramDm;
+      coldEmailSubjectText.textContent = outreachData.coldEmailSubject;
+      coldEmailBodyText.textContent = outreachData.coldEmailBody;
+      whatsappMessageText.textContent = outreachData.whatsappMessage;
+      firstFollowUpText.textContent = outreachData.firstFollowUp;
+      secondFollowUpText.textContent = outreachData.secondFollowUp;
+
+      clearCopyFeedback();
+      outreachModalOverlay.classList.add("active");
+    }
+
+    function closeOutreachModal() {
+      outreachModalOverlay.classList.remove("active");
+    }
+
+    function copyMessage(textElementId, feedbackElementId) {
+      const textElement = document.getElementById(textElementId);
+      const feedbackElement = document.getElementById(feedbackElementId);
+      const text = textElement ? textElement.textContent : "";
+
+      if (!text) {
+        return;
+      }
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function() {
+          showCopyFeedback(feedbackElement);
+        }).catch(function() {
+          fallbackCopyText(text, feedbackElement);
+        });
+      } else {
+        fallbackCopyText(text, feedbackElement);
+      }
+    }
+
+    function fallbackCopyText(text, feedbackElement) {
+      const tempTextArea = document.createElement("textarea");
+      tempTextArea.value = text;
+      tempTextArea.setAttribute("readonly", "");
+      tempTextArea.style.position = "absolute";
+      tempTextArea.style.left = "-9999px";
+      document.body.appendChild(tempTextArea);
+      tempTextArea.select();
+      document.execCommand("copy");
+      document.body.removeChild(tempTextArea);
+      showCopyFeedback(feedbackElement);
+    }
+
+    function showCopyFeedback(feedbackElement) {
+      if (!feedbackElement) {
+        return;
+      }
+
+      feedbackElement.textContent = "Copied";
+
+      setTimeout(function() {
+        feedbackElement.textContent = "";
+      }, 1600);
+    }
+
+    function clearCopyFeedback() {
+      const feedbackIds = [
+        "instagramDmCopied",
+        "coldEmailSubjectCopied",
+        "coldEmailBodyCopied",
+        "whatsappMessageCopied",
+        "firstFollowUpCopied",
+        "secondFollowUpCopied"
+      ];
+
+      feedbackIds.forEach(function(id) {
+        const element = document.getElementById(id);
+        if (element) {
+          element.textContent = "";
+        }
+      });
+    }
+
+    function makeLink(url, label) {
+      if (!url) {
+        return "";
+      }
+
+      const safeUrl = escapeHtml(url);
+
+      return `<a class="table-link" href="${safeUrl}" target="_blank" rel="noopener noreferrer">${label}</a>`;
+    }
+
+    function escapeCsvValue(value) {
+      const safeValue = String(value || "");
+      return `"${safeValue.replace(/"/g, '""')}"`;
+    }
+
+    function escapeHtml(value) {
+      return String(value || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    function setSelectValue(selectElement, value) {
+      const matchingOption = findMatchingOption(selectElement, value);
+
+      if (matchingOption) {
+        selectElement.value = matchingOption;
+      }
+    }
+
+    function findMatchingOption(selectElement, value) {
+      if (!value) {
+        return "";
+      }
+
+      const normalizedValue = String(value).trim().toLowerCase();
+      const options = Array.from(selectElement.options);
+
+      const exactMatch = options.find(function(option) {
+        return option.value.toLowerCase() === normalizedValue;
+      });
+
+      if (exactMatch) {
+        return exactMatch.value;
+      }
+
+      const partialMatch = options.find(function(option) {
+        return normalizedValue.includes(option.value.toLowerCase()) || option.value.toLowerCase().includes(normalizedValue);
+      });
+
+      return partialMatch ? partialMatch.value : "";
+    }
+
+    saveIcpBtn.addEventListener("click", saveIcp);
+    clearIcpBtn.addEventListener("click", clearIcp);
+    generateLinksBtn.addEventListener("click", generateSearchLinks);
+    addLeadBtn.addEventListener("click", addLead);
+    clearFormBtn.addEventListener("click", clearLeadForm);
+    exportCsvBtn.addEventListener("click", exportCsv);
+    deleteAllBtn.addEventListener("click", deleteAllLeads);
+    exportJsonBackupBtn.addEventListener("click", exportJsonBackup);
+    importJsonBackupInput.addEventListener("change", importJsonBackup);
+    clearAllAppDataBtn.addEventListener("click", clearAllAppData);
+    closeOfferModalBtn.addEventListener("click", closeOfferModal);
+    offerModalOverlay.addEventListener("click", function(event) {
+      if (event.target === offerModalOverlay) {
+        closeOfferModal();
+      }
+    });
+
+    closeOutreachModalBtn.addEventListener("click", closeOutreachModal);
+    outreachModalOverlay.addEventListener("click", function(event) {
+      if (event.target === outreachModalOverlay) {
+        closeOutreachModal();
+      }
+    });
+
+    document.addEventListener("keydown", function(event) {
+      if (event.key === "Escape") {
+        closeOfferModal();
+        closeOutreachModal();
+      }
+    });
+
+    loadIcp();
+    loadLeads();
+    clearLeadForm();
+  </script>
+</body>
+</html>
