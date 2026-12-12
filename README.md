@@ -70,6 +70,7 @@ Everything is free. There's no Claude subscription and no credit card; you only 
 - `apps-script/Code.gs`: Gmail sender and Google Sheets export
 - `extension/`: Chrome, Edge and Brave capture extension (Manifest V3)
 - `downloads/lead-hunter-extension.zip`: the same extension, zipped for the one-click download in Setup
+- `downloads/lead-hunter-user-guide.pdf`: the Help tab guide as a PDF. After editing the guide in `index.html`, rebuild it with `node tools/make-guide-pdf.js` (needs Playwright)
 
 ## Ownership and Rights
 

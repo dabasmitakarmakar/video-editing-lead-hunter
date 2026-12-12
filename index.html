@@ -1823,6 +1823,10 @@ Users may use the hosted tool for personal lead research, but may not copy, modi
   .key-error-details { margin-top: 8px; font-weight: 400; }
 .key-error-details summary { cursor: pointer; color: #9fb4ff; }
 .key-error-details pre { white-space: pre-wrap; word-break: break-word; background: #070b1c; border: 1px solid #1d2a5c; border-radius: 8px; padding: 10px; margin-top: 6px; font-size: 12px; }
+.ug-download { margin: 4px 0 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.ug-download span { color: var(--muted, #9aa6c8); font-size: 13px; }
+.ug-pdf-btn { display: inline-block; padding: 10px 16px; border-radius: 10px; background: #2f5bff; color: #fff !important; font-weight: 700; text-decoration: none; }
+.ug-pdf-btn:hover { background: #4a70ff; }
 </style>
 </head>
 <body>
@@ -2714,6 +2718,7 @@ Users may use the hosted tool for personal lead research, but may not copy, modi
           <h2 id="ugTitle">How to use Video Editing Lead Hunter</h2>
           <p class="ug-lead">A free tool for freelance video editors. It finds small YouTube creators and people hiring on Reddit, saves their public contacts, and helps you send personal emails from your own Gmail. This guide takes you from zero to your first outreach.</p>
           <p class="ug-credit">Version 2.0 · First created on June 28, 2026 by <b>@dabasmitaedits</b></p>
+          <p class="ug-download"><a class="ug-pdf-btn" href="downloads/lead-hunter-user-guide.pdf" download>Download this guide as a PDF</a> <span>to read offline or send to a friend</span></p>
           <div class="ug-pitch">
             <h3>The 20-second explanation</h3>
             <p>"Pick the kind of creators you want to edit for, like podcasters or coaches. The tool finds small YouTube channels in that niche and pulls out their email or Instagram. It also finds people on Reddit asking to hire an editor right now. You save the good ones, it writes a short personal email to each, you check them, and it sends them from your Gmail at a safe pace, with follow-ups."</p>
@@ -2931,6 +2936,8 @@ Users may use the hosted tool for personal lead research, but may not copy, modi
       <div id="guide-problems" class="ug-block">
         <h3 class="ug-h">If something doesn't work</h3>
         <details><summary>Find leads takes me to Setup</summary><p>You haven't connected YouTube yet. Follow Setup step 2, click Save and test, then click Back to Find Leads. Your filters are kept.</p></details>
+        <details><summary>Save and test says "permission denied" or "access denied"</summary><p>Click "Show Google's full answer" under the message. If the key isn't 39 characters, copy it again with the copy icon in Google Cloud. If it says ACCESS_DENIED, the Google account or project usually belongs to a work or school organization that blocks YouTube: in a private window, sign in to Google Cloud with a personal Gmail account, create a new project with "No organization", turn on YouTube Data API v3 (step 2), make a new key (step 3) and paste it in. Changes in Google Cloud can take 5 minutes to work.</p></details>
+        <details><summary>No email for a lead, only Instagram</summary><p>Email Outreach only lists leads with an email. Check their website's contact page or YouTube About for an email and add it under My Leads. Otherwise, message them on Instagram yourself (the tool doesn't send DMs, because Instagram blocks automated messages). Keep it short, only say things that are true (don't claim you watched something you haven't), offer one free sample, then set the lead to Contacted.</p></details>
         <details><summary>"Your YouTube API quota for today is used up"</summary><p>The 10,000 free units are spent. They reset at midnight Pacific time. Choose fewer searches under "How many searches this run" so one run doesn't use everything.</p></details>
         <details><summary>Find leads does nothing and the video type chips turn red</summary><p>Pick a video type first: short-form, mid-length or long-form. It's required because the search is filtered by video length.</p></details>
         <details><summary>Very few leads come back</summary><p>Widen the subscriber range, choose 90 days, untick "Email", pick more niches, choose more searches, or switch Country match to Normal. Small channels often don't list an email, so some searches return few results.</p></details>
