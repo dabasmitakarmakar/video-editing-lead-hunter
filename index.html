@@ -12,7 +12,8 @@ Users may use the hosted tool for personal lead research, but may not copy, modi
   <meta charset="UTF-8" />
   <meta name="velh-app" content="video-editing-lead-hunter" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Video Editing Lead Hunter v1.7</title>
+  <title>Video Editing Lead Hunter v2.0</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
   <style>
     :root {
       color-scheme: dark;
@@ -1068,7 +1069,7 @@ Users may use the hosted tool for personal lead research, but may not copy, modi
       font-size: 14px;
     }
 
-    /* ================= v2.1 dark app shell ================= */
+    /* ================= v2.0 dark app shell ================= */
     body {
       background:
         radial-gradient(1200px 500px at 85% -10%, rgba(47, 91, 255, 0.18), transparent 60%),
@@ -1676,20 +1677,52 @@ Users may use the hosted tool for personal lead research, but may not copy, modi
 
     footer { margin-top: 10px; }
     footer strong { color: var(--text); }
+    /* ---------- v2.0 branding and right-hand filters ---------- */
+    .find-layout { grid-template-columns: minmax(0, 1fr) 330px; }
+    @media (max-width: 960px) {
+      .find-layout { grid-template-columns: 1fr; }
+      .find-layout .find-sidebar { order: -1; }
+    }
+    .brand-mark {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: radial-gradient(circle at 35% 30%, #16224a, #070c1f);
+      border: 1px solid var(--royal-line);
+      box-shadow: 0 6px 22px rgba(47, 91, 255, 0.35);
+    }
+    .brand-mark img { display: block; width: 46px; height: 46px; }
+    .credit-handle { color: var(--accent-text); font-weight: 700; }
+    .brand .brand-sub { font-family: inherit; font-size: 12.5px; }
+    .topbar-right { flex-wrap: nowrap; }
+    .topbar-right .topbar-badge { white-space: nowrap; }
+    @media (max-width: 1100px) { .topbar-right { flex-wrap: wrap; } }
+    .topbar-right { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; align-items: center; }
+    .quota-badge {
+      padding: 6px 10px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+    }
+    .about-brand { display: flex; gap: 14px; align-items: center; margin-bottom: 8px; }
+    .about-brand h2 { margin: 0; }
+    .about-credit { margin: 4px 0 0; color: var(--muted); font-size: 13px; }
+    .empty-logo { width: 96px; height: 96px; filter: drop-shadow(0 10px 24px rgba(47, 91, 255, 0.35)); }
+    .reddit-source { margin-left: 6px; font-size: 11px; color: var(--muted); }
   </style>
 </head>
 <body>
   <header class="app-topbar">
     <div class="brand">
-      <span class="brand-mark" aria-hidden="true">
-        <svg viewBox="0 0 24 24" width="20" height="20"><rect x="3" y="13" width="3" height="8" rx="1" fill="#fff" opacity=".55"/><rect x="8.5" y="9" width="3" height="12" rx="1" fill="#fff" opacity=".75"/><rect x="14" y="5" width="3" height="16" rx="1" fill="#fff" opacity=".9"/><rect x="19.5" y="2" width="3" height="19" rx="1" fill="#fff"/></svg>
-      </span>
+      <span class="brand-mark"><img src="assets/logo.svg" alt="" width="46" height="46" /></span>
       <div>
-        <div class="brand-title">Video Editing Lead Hunter <span class="version-pill">v2.1</span></div>
-        <div id="ytQuotaText" class="brand-sub">YouTube quota left today: 10,000 / 10,000 · resets midnight Pacific</div>
+        <div class="brand-title">Video Editing Lead Hunter <span class="version-pill">v2.0</span></div>
+        <div class="brand-sub">The detective for your next client · first created on June 28, 2026 by <strong class="credit-handle">@dabasmitaedits</strong></div>
       </div>
     </div>
     <div class="topbar-right">
+      <span id="ytQuotaText" class="topbar-badge quota-badge">YouTube quota left today: 10,000 / 10,000 · resets midnight Pacific</span>
       <span class="topbar-badge">Extension: <strong id="extensionStatus" class="extension-status-text">not detected</strong></span>
     </div>
   </header>
@@ -1706,6 +1739,48 @@ Users may use the hosted tool for personal lead research, but may not copy, modi
   <main class="app-main">
     <section id="view-find" class="view" data-view="find">
       <div id="youtubeFinderSection" class="find-layout">
+
+        <div class="find-workspace">
+          <div class="stat-row">
+            <div class="stat-tile"><span>Leads found</span><strong id="wsStatLeads">0</strong></div>
+            <div class="stat-tile"><span>Have an email</span><strong id="wsStatEmail">0</strong></div>
+            <div class="stat-tile"><span>Have Instagram</span><strong id="wsStatInstagram">0</strong></div>
+            <div class="stat-tile"><span>Have WhatsApp / phone</span><strong id="wsStatPhone">0</strong></div>
+          </div>
+
+          <div id="ytStatus" class="ws-status">Set your filters on the right and start the hunt.</div>
+
+          <div class="ws-toolbar">
+            <div class="ws-tabs" role="tablist" aria-label="Lead lists">
+              <button class="ws-tab active" type="button" data-tab="search" role="tab">Fresh finds <span id="wsCountSearch">0</span></button>
+              <button class="ws-tab" type="button" data-tab="saved" role="tab">Saved <span id="wsCountSaved">0</span></button>
+              <button class="ws-tab" type="button" data-tab="contacted" role="tab">Contacted <span id="wsCountContacted">0</span></button>
+            </div>
+            <input id="wsSearch" class="ws-search" type="search" placeholder="Filter by name, email, niche..." aria-label="Filter leads" />
+            <select id="wsSort" aria-label="Sort leads">
+              <option value="match">Best match first</option>
+              <option value="subsDesc">Most subscribers</option>
+              <option value="subsAsc">Fewest subscribers</option>
+              <option value="recent">Most recent upload</option>
+            </select>
+          </div>
+
+          <div class="ws-actions">
+            <button id="wsSaveAllBtn" type="button">Save all to My Leads</button>
+            <button id="wsSheetBtn" class="secondary" type="button">Send to Google Sheet</button>
+            <button id="wsCsvBtn" class="secondary" type="button">Download CSV</button>
+            <span class="ws-spacer"></span>
+            <button id="wsClearBtn" class="ghost-danger" type="button">Clear list</button>
+          </div>
+
+          <div id="wsList" class="ws-list"></div>
+
+          <details id="ytActivity" class="activity-log">
+            <summary>Case notes</summary>
+            <ol id="ytActivityList"></ol>
+          </details>
+        </div>
+
         <aside class="find-sidebar panel" aria-label="Search filters">
           <div class="side-block">
             <div class="side-label-row">
@@ -1803,47 +1878,6 @@ Users may use the hosted tool for personal lead research, but may not copy, modi
             <button id="ytStopBtn" class="secondary" type="button" disabled>Stop</button>
           </div>
         </aside>
-
-        <div class="find-workspace">
-          <div class="stat-row">
-            <div class="stat-tile"><span>Leads</span><strong id="wsStatLeads">0</strong></div>
-            <div class="stat-tile"><span>With email</span><strong id="wsStatEmail">0</strong></div>
-            <div class="stat-tile"><span>With Instagram</span><strong id="wsStatInstagram">0</strong></div>
-            <div class="stat-tile"><span>With WhatsApp or phone</span><strong id="wsStatPhone">0</strong></div>
-          </div>
-
-          <div id="ytStatus" class="ws-status">Ready when you are.</div>
-
-          <div class="ws-toolbar">
-            <div class="ws-tabs" role="tablist" aria-label="Lead lists">
-              <button class="ws-tab active" type="button" data-tab="search" role="tab">This search <span id="wsCountSearch">0</span></button>
-              <button class="ws-tab" type="button" data-tab="saved" role="tab">Saved <span id="wsCountSaved">0</span></button>
-              <button class="ws-tab" type="button" data-tab="contacted" role="tab">Contacted <span id="wsCountContacted">0</span></button>
-            </div>
-            <input id="wsSearch" class="ws-search" type="search" placeholder="Filter by name, email, niche..." aria-label="Filter leads" />
-            <select id="wsSort" aria-label="Sort leads">
-              <option value="match">Best match first</option>
-              <option value="subsDesc">Most subscribers</option>
-              <option value="subsAsc">Fewest subscribers</option>
-              <option value="recent">Most recent upload</option>
-            </select>
-          </div>
-
-          <div class="ws-actions">
-            <button id="wsSaveAllBtn" type="button">Save all to My Leads</button>
-            <button id="wsSheetBtn" class="secondary" type="button">Send to Google Sheet</button>
-            <button id="wsCsvBtn" class="secondary" type="button">Download CSV</button>
-            <span class="ws-spacer"></span>
-            <button id="wsClearBtn" class="ghost-danger" type="button">Clear list</button>
-          </div>
-
-          <div id="wsList" class="ws-list"></div>
-
-          <details id="ytActivity" class="activity-log">
-            <summary>Activity log</summary>
-            <ol id="ytActivityList"></ol>
-          </details>
-        </div>
       </div>
     </section>
 
@@ -2205,21 +2239,37 @@ Users may use the hosted tool for personal lead research, but may not copy, modi
     <section id="view-reddit" class="view" data-view="reddit" hidden>
     <section id="redditSection" class="card section-anchor">
       <h2>Reddit Hiring Posts</h2>
-      <p class="help">See people asking to hire an editor right now. Reads the newest public posts from the subreddits you choose. No key needed.</p>
+      <p class="help">Find people who are asking to hire a video editor right now. It reads the newest public posts in the subreddits you choose and also searches all of Reddit for hiring phrases. Posts from editors offering their own services are skipped. No key needed.</p>
 
       <div class="row row-2">
         <div>
           <label for="redditSubs">Subreddits</label>
-          <input id="redditSubs" type="text" value="forhire, hireaneditor, VideoEditingRequests, slavelabour, jobbit" />
+          <input id="redditSubs" type="text" value="forhire, hireaneditor, VideoEditingRequests, freelance_forhire, slavelabour, jobbit, NewTubers, youtubers, PartneredYoutube, podcasting" />
         </div>
         <div>
           <label for="redditKeywords">Must Mention One Of</label>
-          <input id="redditKeywords" type="text" value="video, editor, editing, reels, shorts, youtube, podcast, motion" />
+          <input id="redditKeywords" type="text" value="video, editor, editing, reels, shorts, youtube, podcast, motion, tiktok, thumbnail" />
+        </div>
+      </div>
+
+      <div class="row row-2">
+        <div>
+          <label for="redditWindow">Posted Within</label>
+          <select id="redditWindow">
+            <option value="day">Last 24 hours</option>
+            <option value="week" selected>Last 7 days</option>
+            <option value="month">Last 30 days</option>
+          </select>
+        </div>
+        <div>
+          <label for="redditPhrases">Phrases to Search Across All of Reddit</label>
+          <input id="redditPhrases" type="text" value="hiring video editor, looking for video editor, need a video editor, looking for youtube editor, hiring editor for reels" />
         </div>
       </div>
 
       <div class="checkbox-row">
-        <label><input id="redditHiringOnly" type="checkbox" checked /> Only posts tagged as hiring</label>
+        <label><input id="redditHiringOnly" type="checkbox" checked /> Only posts from people hiring (skips editors offering their services)</label>
+        <label><input id="redditSitewide" type="checkbox" checked /> Also search all of Reddit for the phrases above</label>
       </div>
 
       <div class="button-row">
@@ -2503,7 +2553,13 @@ Users may use the hosted tool for personal lead research, but may not copy, modi
 
     <section class="release-grid">
       <div id="aboutTool" class="card">
-        <h2>About Video Editing Lead Hunter</h2>
+        <div class="about-brand">
+          <img src="assets/logo.svg" alt="Detective logo" width="72" height="72" />
+          <div>
+            <h2>About Video Editing Lead Hunter</h2>
+            <p class="about-credit">Version 2.0 · First created on June 28, 2026 by <strong class="credit-handle">@dabasmitaedits</strong></p>
+          </div>
+        </div>
         <p class="help">
           Video Editing Lead Hunter is a browser-based lead finder and outreach tool for freelance video editors, designers and other service providers. It finds YouTube creators in your niche through the official YouTube Data API, captures Instagram and LinkedIn profiles you are viewing with a companion browser extension, scores every lead, and runs personalized email outreach from your own Gmail.
         </p>
@@ -2717,7 +2773,7 @@ Users may use the hosted tool for personal lead research, but may not copy, modi
   <p><strong>© 2026 Dabasmita Karmakar. All rights reserved.</strong></p>
   <p>This tool is free to use, but the source code, design, workflow, and written content may not be copied, redistributed, resold, rebranded, or republished without permission.</p>
 
-  <p>Version v2.1</p>
+  <p>Version v2.0 · First created on June 28, 2026 by <strong class="credit-handle">@dabasmitaedits</strong></p>
 </footer>
 
   <script>
@@ -2810,7 +2866,7 @@ Users may use the hosted tool for personal lead research, but may not copy, modi
 
     let leads = [];
 
-    const APP_VERSION = "v2.1";
+    const APP_VERSION = "v2.0";
 
     const serviceOfferMap = {
       "Instagram Reels editing": "Pitch a monthly package of 8 to 12 polished Instagram Reels designed to build trust and bring in more local inquiries.",

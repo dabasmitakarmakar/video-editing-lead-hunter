@@ -670,15 +670,12 @@ function renderWorkspace() {
   const list = document.getElementById("wsList");
   if (!rows.length) {
     const emptyText = ytState.tab === "search"
-      ? (ytState.running ? "Searching... leads show up here as they're found." : "Pick one or more niches and a country on the left, then press Find leads. Leads show up here as they're found, and you can save them or send them to your Google Sheet in one click.")
+      ? (ytState.running ? "Searching... leads show up here as they're found." : "Pick your niches, country and subscriber range in the filters on the right, then press Find leads. Every channel that fits shows up here with its public contacts, ready to save or send to your Google Sheet.")
       : (ytState.tab === "saved" ? "No saved leads yet. Save leads from a search, or capture them with the browser extension." : "Nobody contacted yet. Queue emails in Email Outreach, or mark leads as contacted here.");
     list.innerHTML = `
       <div class="empty-hero">
-        <svg class="empty-bars" viewBox="0 0 120 64" aria-hidden="true">
-          ${[0, 1, 2, 3, 4, 5, 6, 7].map(function(i) { return `<rect x="${8 + i * 13}" y="${56 - (8 + i * 6.5)}" width="8" height="${8 + i * 6.5}" rx="2" fill="url(#barGrad)" opacity="${0.35 + i * 0.09}"/>`; }).join("")}
-          <defs><linearGradient id="barGrad" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#1e44d8"/><stop offset="1" stop-color="#7d9bff"/></linearGradient></defs>
-        </svg>
-        <h3>${ytState.tab === "search" ? "Find your next clients" : ytState.tab === "saved" ? "Your saved leads live here" : "Your contacted leads live here"}</h3>
+        <img class="empty-logo" src="assets/logo.svg" alt="" width="96" height="96" />
+        <h3>${ytState.tab === "search" ? "Start the hunt" : ytState.tab === "saved" ? "Your saved leads live here" : "Your contacted leads live here"}</h3>
         <p>${escapeHtml(emptyText)}</p>
       </div>`;
     return;

@@ -4,18 +4,19 @@ Video Editing Lead Hunter is a browser-based lead finder and outreach tool for f
 
 Pick a niche and a country, find small YouTube creators who fit, capture Instagram and LinkedIn profiles in one click, spot people hiring on Reddit, and send personalized email outreach from your own Gmail, with a daily limit and automatic follow-ups.
 
-## What's new in v2.1
+<p align="center"><img src="assets/logo.svg" alt="Video Editing Lead Hunter detective logo" width="120" /></p>
 
-- **Dark navy and black design** on every page, with royal blue accents.
-- **App layout with tabs**: Find Leads, My Leads, Email Outreach, Reddit Hiring, ICP & Maps, Settings, and Help & Backup. Each tab fits on one screen, so there's much less scrolling.
-- **Find Leads workspace**: filters sit in a left sidebar. On the right you get stat cards (leads, with email, with Instagram, with WhatsApp or phone) and This search / Saved / Contacted tabs. The list can be searched and sorted, with Save all, Send to Google Sheet, Download CSV, and an activity log.
-- **62 niches as chips**, 16 shown by default. Among them: coaches, real estate, fitness, podcasts, course creators, finance, gaming, vloggers, agencies, doctors and clinics, dentists, lawyers, e-commerce, SaaS, beauty, food, travel, cars, tech reviews, education, churches, musicians, wedding filmmakers and many more. Pick several at once, filter the list, and add your own keywords.
-- **Quota control**: choose how much YouTube quota a run can use and how many leads to stop at. A "Strict" country match keeps only channels that state your country.
+First created on June 28, 2026 by **@dabasmitaedits**.
 
 ## What's new in v2.0
 
+- **New look:** a detective logo, plus a dark navy and black design on every page with royal blue accents.
+- **App layout with tabs**: Find Leads, My Leads, Email Outreach, Reddit Hiring, ICP & Maps, Settings, and Help & Backup. Each tab fits on one screen, so there's much less scrolling.
+- **Find Leads workspace**: filters sit in a panel on the right. Next to them you get stat cards (leads found, emails, Instagram, WhatsApp or phone) and Fresh finds / Saved / Contacted tabs. The list can be searched and sorted, with Save all, Send to Google Sheet, Download CSV, and case notes (an activity log).
+- **62 niches as chips**, 16 shown by default. Among them: coaches, real estate, fitness, podcasts, course creators, finance, gaming, vloggers, agencies, doctors and clinics, dentists, lawyers, e-commerce, SaaS, beauty, food, travel, cars, tech reviews, education, churches, musicians, wedding filmmakers and many more. Pick several at once, filter the list, and add your own keywords.
+- **Quota control**: choose how much YouTube quota a run can use and how many leads to stop at. A "Strict" country match keeps only channels that state your country.
 - **YouTube Lead Finder.** Ready-made niches and ICPs (podcasts, coaches, real estate, SaaS and explainer animation, motion graphics, talking head, cinematic, travel, fitness, finance and more), or your own keywords. Filter by country, video length, subscriber range (for example 100 to 1,000) and activity in the last 7, 14, 30 or 90 days. Email, Instagram, WhatsApp, LinkedIn and website are pulled from each channel's public description and shown as one-click chips. Every lead gets a match score.
-- **Reddit hiring posts** from the subreddits you choose.
+- **Reddit hiring posts.** Finds people asking to hire a video editor. It reads 10 hiring and creator subreddits, and also searches all of Reddit for phrases like "looking for video editor". Editors advertising themselves are skipped. Filter by the last 24 hours, 7 days or 30 days, then message the poster or save the post as a lead.
 - **Browser extension** (in `extension/`). An "Add to Lead Hunter" button on Instagram profiles, LinkedIn people and company pages, and Google results. Captured leads appear in the app automatically.
 - **Email outreach campaigns.** Choose leads, fill a template (six template sets), optionally personalize each opening line and subject with Claude, review every email, then queue them.
 - **Gmail sender** (in `apps-script/Code.gs`). Runs in your own Google account. It sends at a safe pace with a warm-up (15 a day rising to 50), sends only during working hours, stops follow-ups when someone replies, moves "stop" or "unsubscribe" replies to Do Not Contact, and marks bounces.
@@ -58,6 +59,7 @@ Everything is free except optional AI personalization, which uses your own Anthr
 
 ## Files
 
+- `assets/logo.svg`: the logo
 - `index.html`: the app (layout, styles, and the original ICP, Maps, leads and backup features)
 - `js/app-shell.js`: tab navigation
 - `js/settings.js`: settings, contact extraction, lead import and deduplication, Gmail sender client
