@@ -484,6 +484,15 @@ function describeYoutubeKeyError(data, status) {
   if (/referer|referrer|ipRefererBlocked|API_KEY_HTTP_REFERRER_BLOCKED/i.test(reason + message + details)) {
     return "The key is limited to other websites. Open step 3, click the key's name, and under Application restrictions add this tool's address, or choose None.";
   }
+  if (/API_KEY_SERVICE_BLOCKED/i.test(details) || /are blocked/i.test(message)) {
+    return "The key isn't allowed to use YouTube. Open step 3, click the key's name, and under API restrictions tick YouTube Data API v3 (or choose Don't restrict key). Click Save, wait 5 minutes, then test again.";
+  }
+  if (/suspended|CONSUMER_SUSPENDED/i.test(message + details)) {
+    return "Google has suspended this key or its project. Create a new project and key (steps 1 to 3), or check the warning at the top of Google Cloud.";
+  }
+  if (/PERMISSION_DENIED/i.test(details + (error.status || "")) || /permission denied|forbidden/i.test(message)) {
+    return "Google refused this key (permission denied). Check these in order: 1) step 2: YouTube Data API v3 is enabled in the same project as the key (the project name at the top must match); 2) the key's API restrictions include YouTube Data API v3; 3) under Application restrictions, choose None or add this tool's address with * at the end. New keys and changes can take 5 minutes to work. Google said: " + message;
+  }
   if (/quotaExceeded|dailyLimitExceeded/i.test(reason)) {
     return "This key works, but today's free searches are used up. They reset at midnight Pacific time.";
   }
