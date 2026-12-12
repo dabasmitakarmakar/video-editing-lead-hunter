@@ -490,6 +490,9 @@ function describeYoutubeKeyError(data, status) {
   if (/suspended|CONSUMER_SUSPENDED/i.test(message + details)) {
     return "Google has suspended this key or its project. Create a new project and key (steps 1 to 3), or check the warning at the top of Google Cloud.";
   }
+  if (/"ACCESS_DENIED"/.test(details)) {
+    return "Google won't let this Google account or project use YouTube (access denied). This usually happens with a work, school or organization Google account, where an admin limits Google Cloud or YouTube. Fix: sign in to Google Cloud with a personal Gmail account (a private window works), then do steps 1 to 3 again for a new key.";
+  }
   if (/PERMISSION_DENIED/i.test(details + (error.status || "")) || /permission denied|forbidden/i.test(message)) {
     return "Google refused this key (permission denied). Check these in order: 1) step 2: YouTube Data API v3 is enabled in the same project as the key (the project name at the top must match); 2) the key's API restrictions include YouTube Data API v3; 3) under Application restrictions, choose None or add this tool's address with * at the end. New keys and changes can take 5 minutes to work. Google said: " + message;
   }
