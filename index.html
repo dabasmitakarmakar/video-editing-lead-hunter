@@ -1692,6 +1692,9 @@ Users may use the hosted tool for personal lead research, but may not copy, modi
       box-shadow: 0 6px 22px rgba(47, 91, 255, 0.35);
     }
     .brand-mark img { display: block; width: 46px; height: 46px; }
+    .side-label em.required-tag { color: #ff9b9e; font-style: normal; }
+    #ytVideoTypeChips.needs-pick .chip-toggle { border-color: var(--danger); box-shadow: 0 0 0 2px rgba(229, 72, 77, 0.25); }
+    #ytVideoTypeHelp.needs-pick { color: #ff9b9e; }
     .credit-handle { color: var(--accent-text); font-weight: 700; }
     .brand .brand-sub { font-family: inherit; font-size: 12.5px; }
     .topbar-right { flex-wrap: nowrap; }
@@ -1795,14 +1798,13 @@ Users may use the hosted tool for personal lead research, but may not copy, modi
           </div>
 
           <div class="side-block">
-            <span class="side-label">Video type <em>optional</em></span>
-            <div id="ytVideoTypeChips" class="chip-grid">
+            <span class="side-label">Video type <em class="required-tag">required</em></span>
+            <div id="ytVideoTypeChips" class="chip-grid" role="radiogroup" aria-label="Video type">
               <button class="chip-toggle" type="button" data-type="short">Short-form</button>
               <button class="chip-toggle" type="button" data-type="medium">Mid-length</button>
               <button class="chip-toggle" type="button" data-type="long">Long-form</button>
-              <button class="chip-toggle" type="button" data-type="podcast">Podcast</button>
             </div>
-            <p class="side-help">Leave all off to include every length.</p>
+            <p id="ytVideoTypeHelp" class="side-help">Pick one. Short-form is under 4 minutes, mid-length is 4 to 20 minutes, long-form is over 20 minutes. The search only returns videos of that length.</p>
           </div>
 
           <div class="side-block">

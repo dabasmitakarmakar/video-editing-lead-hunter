@@ -77,6 +77,8 @@ const NICHE_PRESETS = [
   { id: "speakers", label: "Speakers & authors", keywords: ["keynote speaker", "motivational speech", "ted style talk", "public speaking tips", "leadership talk"] }
 ];
 
+const VIDEO_TYPES = ["short", "medium", "long"];
+
 const COUNTRY_OPTIONS = [
   { code: "", name: "Any country", lang: "" },
   { code: "US", name: "United States", lang: "en" },
@@ -185,7 +187,7 @@ function populateFinderForm() {
   })();
   if (prefs) {
     if (Array.isArray(prefs.niches)) ytState.selectedNiches = new Set(prefs.niches.filter(function(id) { return NICHE_PRESETS.some(function(n) { return n.id === id; }); }));
-    ytState.videoType = prefs.videoType || "";
+    ytState.videoType = VIDEO_TYPES.includes(prefs.videoType) ? prefs.videoType : "";
     ["ytKeywords", "ytCountry", "ytCountryMatch", "ytSubsMin", "ytSubsMax", "ytActiveDays", "ytMaxLeads", "ytBudget"].forEach(function(id) {
       if (prefs[id] !== undefined) document.getElementById(id).value = prefs[id];
     });
@@ -208,8 +210,14 @@ function renderVideoTypeChips() {
   document.querySelectorAll("#ytVideoTypeChips .chip-toggle").forEach(function(chip) {
     const active = chip.dataset.type === ytState.videoType;
     chip.classList.toggle("active", active);
-    chip.setAttribute("aria-pressed", String(active));
+    chip.setAttribute("role", "radio");
+    chip.setAttribute("aria-checked", String(active));
   });
+  const picked = VIDEO_TYPES.includes(ytState.videoType);
+  if (picked) {
+    document.getElementById("ytVideoTypeChips").classList.remove("needs-pick");
+    document.getElementById("ytVideoTypeHelp").classList.remove("needs-pick");
+  }
 }
 
 /* Build the list of searches: round-robin across picked niches and own keywords. */
@@ -304,6 +312,13 @@ async function runYoutubeFinder() {
   }
 
   const options = readFinderOptions();
+  if (!VIDEO_TYPES.includes(options.videoType)) {
+    setStatus("Pick a video type first: short-form, mid-length or long-form.");
+    document.getElementById("ytVideoTypeChips").classList.add("needs-pick");
+    document.getElementById("ytVideoTypeHelp").classList.add("needs-pick");
+    document.getElementById("ytVideoTypeChips").scrollIntoView({ block: "center", behavior: "smooth" });
+    return;
+  }
   const plan = buildSearchPlan(options.maxSearches);
   if (!plan.length) {
     setStatus("Pick at least one niche or type your own keywords.");
@@ -340,7 +355,7 @@ async function runYoutubeFinder() {
       const params = {
         part: "snippet",
         type: "video",
-        q: options.videoType === "podcast" && !/podcast/i.test(step.keyword) ? `${step.keyword} podcast` : step.keyword,
+        q: step.keyword,
         maxResults: "50",
         order: "date",
         publishedAfter: publishedAfter,
@@ -348,8 +363,7 @@ async function runYoutubeFinder() {
       };
       if (options.country.code) params.regionCode = options.country.code;
       if (options.country.lang) params.relevanceLanguage = options.country.lang;
-      if (["short", "medium", "long"].includes(options.videoType)) params.videoDuration = options.videoType;
-      if (options.videoType === "podcast") params.videoDuration = "long";
+      params.videoDuration = options.videoType;
 
       const data = await ytFetch("search", params, 100);
       const videosByChannel = new Map();
@@ -781,7 +795,8 @@ document.getElementById("ytClearNiches").addEventListener("click", function() {
 document.getElementById("ytVideoTypeChips").addEventListener("click", function(event) {
   const chip = event.target.closest("[data-type]");
   if (!chip) return;
-  ytState.videoType = ytState.videoType === chip.dataset.type ? "" : chip.dataset.type;
+  if (!VIDEO_TYPES.includes(chip.dataset.type)) return;
+  ytState.videoType = chip.dataset.type;
   renderVideoTypeChips();
   saveFinderPrefs();
 });
