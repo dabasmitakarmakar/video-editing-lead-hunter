@@ -543,7 +543,7 @@ function renderSetupChecklist() {
 
 function fillToolAddress() {
   const element = document.getElementById("toolAddress");
-  if (element && /^https?:/.test(location.protocol)) element.textContent = location.origin + location.pathname;
+  if (element && /^https?:/.test(location.protocol)) element.textContent = location.origin + location.pathname.replace(/[^/]*$/, "") + "*";
 }
 
 async function sendLeadsToSheet() {
