@@ -1,74 +1,64 @@
 # Video Editing Lead Hunter
 
-Video Editing Lead Hunter is a free browser-based manual lead research tool for freelance video editors.
+Video Editing Lead Hunter is a browser-based lead finder and outreach tool for freelance video editors, designers and other service providers.
 
-It helps video editors choose an ICP, generate Google Maps research links, manually save leads, score prospects, create offer angles, write outreach messages, and export lead data.
+Pick a niche and a country, find small YouTube creators who fit, capture Instagram and LinkedIn profiles in one click, spot people hiring on Reddit, and send personalized email outreach from your own Gmail, with a daily limit and automatic follow-ups.
 
-## What This Tool Helps You Do
+## What's new in v2.0
 
-- Choose a video editing ICP
-- Generate Google Maps research links
-- Save leads manually
-- Score leads as Hot, Warm, or Cold
-- Generate offer angles for each lead
-- Generate outreach messages
-- Export leads as CSV
-- Export and import JSON backups
-- Keep lead data saved in the browser using localStorage
+- **Royal blue design** with a sticky section menu.
+- **YouTube Lead Finder.** Over 25 ready-made niches and ICPs (podcasts, coaches, real estate, SaaS and explainer animation, motion graphics, talking head, cinematic, travel, fitness, finance and more), or your own keywords. Filter by country, video length, subscriber range (for example 100 to 1,000) and activity in the last 7, 14, 30 or 90 days. Email, Instagram, WhatsApp, LinkedIn and website are pulled from each channel's public description and shown as one-click chips. Every lead gets a match score.
+- **Reddit hiring posts** from the subreddits you choose.
+- **Browser extension** (in `extension/`). An "Add to Lead Hunter" button on Instagram profiles, LinkedIn people and company pages, and Google results. Captured leads appear in the app automatically.
+- **Email outreach campaigns.** Choose leads, fill a template (six template sets), optionally personalize each opening line and subject with Claude, review every email, then queue them.
+- **Gmail sender** (in `apps-script/Code.gs`). Runs in your own Google account. It sends at a safe pace with a warm-up (15 a day rising to 50), sends only during working hours, stops follow-ups when someone replies, moves "stop" or "unsubscribe" replies to Do Not Contact, and marks bounces.
+- **Duplicate skipping** across every source, plus sync of Sent and Replied status back into your leads.
+- **Google Sheets export** of all leads through the same Apps Script, plus richer CSV export.
 
-## Who This Is For
+## Setup
 
-This tool is built for freelance video editors, short-form editors, YouTube editors, podcast editors, and content service providers who want to find better potential clients faster.
+Everything is free except optional AI personalization, which uses your own Anthropic API key.
 
-## Recommended Workflow
+1. **Open the tool.** Host `index.html` and the `js/` folder (GitHub Pages works), or open `index.html` from your computer.
+2. **Settings, You.** Add your name, service, portfolio, signature and postal address. Every email includes the postal address, which US anti-spam law requires.
+3. **Settings, YouTube Data API.** Create a free key in Google Cloud (enable "YouTube Data API v3", then create an API key). You get 10,000 units a day. One keyword search costs about 100 units, so you can run about 90 searches a day.
+4. **Settings, Gmail sender.** Create a Google Sheet, open Extensions > Apps Script and paste `apps-script/Code.gs`. Set `SECRET`, run `setup` once, then deploy as a Web app (Execute as: Me, Who has access: Anyone). Paste the URL and secret into Settings, then click Test.
+5. **Optional: AI.** Paste an Anthropic API key (console.anthropic.com) and pick a model. Set a spend limit in the Anthropic console. The key is used directly from your browser, so only do this on your own computer.
+6. **Optional: Extension.** Open chrome://extensions, turn on Developer mode, click Load unpacked and choose the `extension` folder. If you open the tool from a file:// address, turn on "Allow access to file URLs" for the extension. If you host the tool somewhere other than GitHub Pages or localhost, add that address to the bridge `matches` list in `extension/manifest.json`.
 
-1. Choose one niche and one city.
-2. Generate Google Maps research links.
-3. Open links manually and review businesses.
-4. Save only promising leads.
-5. Prioritize Hot leads first.
-6. Use offer angles and outreach messages.
-7. Export CSV or JSON backup regularly.
+## Recommended workflow
 
-## What This Tool Does Not Do
+1. Pick one niche and one country in the YouTube Finder. Tick "Email" if you only want leads you can email.
+2. Save leads with a high match score. Capture extra leads from Instagram and LinkedIn with the extension.
+3. In Email Outreach, choose a template, select the top leads, and generate drafts.
+4. Read and edit every draft, untick anything that doesn't read right, then queue them.
+5. Click Sync once a day to see who was contacted and who replied. Reply to warm leads yourself.
+6. Export a JSON backup regularly.
 
-This tool does not:
+## Deliverability and the law
 
-- Scrape Google Maps
-- Use paid APIs
-- Send automated messages
-- Require login
-- Use a backend database
-- Store user data on a server
+- **Warm up the inbox.** Start a new inbox at 10 to 15 emails a day and raise the limit by about 5 a day, up to 50. These are the defaults in `Code.gs`. A separate Google Workspace inbox on your own domain, with SPF, DKIM and DMARC set up, protects your main email.
+- **Keep emails plain.** Plain text, no attachments, and ideally no links in the first email.
+- **Identify yourself and offer an opt-out.** Every email ends with your name, your postal address and an opt-out line, and the app won't queue a draft that has lost it. Opt-outs and bounces are never emailed again.
+- **Know the rules where you send.** Cold email rules differ by country (for example CAN-SPAM in the US, and GDPR and PECR in the UK and EU). You are responsible for following the rules where your recipients live.
 
-All lead data is saved only in the user’s own browser using localStorage.
+## How the data sources are used
 
-## Data Storage
+- **YouTube:** only the official YouTube Data API, with your own key. Contacts come from public channel descriptions. The "View email address" button on YouTube is behind a CAPTCHA and is not used.
+- **Instagram and LinkedIn:** the extension reads only the profile you are viewing, when you click its button. It does not crawl, run in the background, or use those sites' private APIs. Using the extension is still your responsibility under those sites' terms.
+- **Reddit:** public "new posts" listings.
+- **Storage:** leads, settings and keys live in your browser's localStorage. API keys are never included in JSON backups. Nothing goes to a server of ours. Requests go directly to YouTube, Reddit, Anthropic and your own Apps Script.
 
-Video Editing Lead Hunter uses browser localStorage.
+## Files
 
-This means:
-
-- Your saved leads stay in your browser
-- Your data is not uploaded to a server
-- Clearing browser data may delete your saved leads
-- You should export a JSON backup regularly
-
-## Backup and Export
-
-The app includes:
-
-- CSV export for spreadsheet use
-- JSON backup export
-- JSON backup import
-
-Use CSV when you want to analyze leads in Google Sheets or Excel.
-
-Use JSON backup when you want to restore your app data later or move it to another browser/device.
-
-## Public Use
-
-The hosted version of this tool is free to use for personal or internal lead research.
+- `index.html`: the app (layout, styles, and the original ICP, Maps, leads and backup features)
+- `js/settings.js`: settings, contact extraction, lead import and deduplication, Gmail sender client
+- `js/youtube-finder.js`: YouTube Lead Finder
+- `js/reddit-hiring.js`: Reddit hiring posts
+- `js/extension-bridge.js`: receives leads from the browser extension
+- `js/outreach.js`: campaigns, templates, AI personalization, review queue
+- `apps-script/Code.gs`: Gmail sender and Google Sheets export
+- `extension/`: Chrome, Edge and Brave capture extension (Manifest V3)
 
 ## Ownership and Rights
 
@@ -82,4 +72,4 @@ You may use the hosted tool, but you may not copy, modify, redistribute, resell,
 
 This tool is provided “as is” without guarantees of accuracy, availability, or fitness for a particular purpose.
 
-Users are responsible for how they research and contact leads.
+Users are responsible for how they research and contact leads, including following anti-spam and privacy laws and the terms of the platforms they use.

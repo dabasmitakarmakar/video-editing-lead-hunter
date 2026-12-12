@@ -1,0 +1,58 @@
+{
+  "manifest_version": 3,
+  "name": "Video Editing Lead Hunter Capture",
+  "version": "2.0.0",
+  "description": "Save Instagram, LinkedIn and Google result profiles to Video Editing Lead Hunter in one click.",
+  "permissions": ["storage"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Lead Hunter Capture",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.instagram.com/*"],
+      "js": ["capture-common.js", "capture-instagram.js"],
+      "css": ["capture.css"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://www.linkedin.com/*"],
+      "js": ["capture-common.js", "capture-linkedin.js"],
+      "css": ["capture.css"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://www.google.com/search*",
+        "https://www.google.co.uk/search*",
+        "https://www.google.co.in/search*",
+        "https://www.google.ca/search*",
+        "https://www.google.com.au/search*",
+        "https://www.google.ae/search*"
+      ],
+      "js": ["capture-common.js", "capture-google.js"],
+      "css": ["capture.css"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://*.github.io/*",
+        "http://localhost/*",
+        "http://127.0.0.1/*",
+        "file:///*"
+      ],
+      "js": ["bridge.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

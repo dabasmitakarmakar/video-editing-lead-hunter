@@ -10,21 +10,25 @@ Users may use the hosted tool for personal lead research, but may not copy, modi
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
+  <meta name="velh-app" content="video-editing-lead-hunter" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Video Editing Lead Hunter v1.7</title>
   <style>
     :root {
-      --bg: #f6f8fb;
+      --bg: #f4f6fd;
       --card: #ffffff;
       --text: #1f2937;
       --muted: #6b7280;
       --border: #d9dee8;
-      --primary: #2563eb;
-      --primary-dark: #1d4ed8;
+      --primary: #1f45c8;
+      --primary-dark: #15318f;
+      --royal-deep: #0b1d5e;
+      --royal-tint: #e3e9ff;
+      --royal-line: #c3cffb;
       --danger: #dc2626;
       --danger-dark: #b91c1c;
       --success: #16a34a;
-      --soft-blue: #eff6ff;
+      --soft-blue: #eef2ff;
       --soft-green: #ecfdf5;
       --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
       --radius: 14px;
@@ -43,7 +47,7 @@ Users may use the hosted tool for personal lead research, but may not copy, modi
     }
 
     header {
-      background: linear-gradient(135deg, #1d4ed8, #2563eb);
+      background: linear-gradient(135deg, var(--royal-deep) 0%, var(--primary-dark) 45%, var(--primary) 100%);
       color: white;
       padding: 38px 18px;
       text-align: center;
@@ -63,7 +67,7 @@ Users may use the hosted tool for personal lead research, but may not copy, modi
     header p {
       margin: 0 auto;
       max-width: 820px;
-      color: #dbeafe;
+      color: #d6defd;
       font-size: clamp(16px, 2.4vw, 19px);
     }
 
@@ -88,8 +92,8 @@ Users may use the hosted tool for personal lead research, but may not copy, modi
 
     .version-pill {
       padding: 6px 10px;
-      background: #dbeafe;
-      color: #1e40af;
+      background: var(--royal-tint);
+      color: var(--primary-dark);
       font-size: 13px;
     }
 
@@ -220,7 +224,7 @@ Users may use the hosted tool for personal lead research, but may not copy, modi
       display: none;
       margin-top: 16px;
       padding: 14px;
-      border: 1px solid #bfdbfe;
+      border: 1px solid var(--royal-line);
       border-radius: 12px;
       background: var(--soft-blue);
     }
@@ -244,7 +248,7 @@ Users may use the hosted tool for personal lead research, but may not copy, modi
 
     .summary-item {
       background: white;
-      border: 1px solid #dbeafe;
+      border: 1px solid var(--royal-tint);
       border-radius: 10px;
       padding: 10px;
       font-size: 14px;
@@ -393,7 +397,7 @@ Users may use the hosted tool for personal lead research, but may not copy, modi
       padding: 6px 9px;
       border-radius: 999px;
       background: #eef2ff;
-      color: #3730a3;
+      color: var(--primary-dark);
       font-weight: 800;
       font-size: 13px;
       white-space: nowrap;
@@ -422,8 +426,8 @@ Users may use the hosted tool for personal lead research, but may not copy, modi
     }
 
     .temp-cold {
-      background: #dbeafe;
-      color: #1e40af;
+      background: var(--royal-tint);
+      color: var(--primary-dark);
     }
 
     .offer-preview {
@@ -616,10 +620,10 @@ Users may use the hosted tool for personal lead research, but may not copy, modi
     .privacy-note {
       margin-top: 18px;
       padding: 14px;
-      border: 1px solid #bfdbfe;
+      border: 1px solid var(--royal-line);
       border-radius: 12px;
       background: var(--soft-blue);
-      color: #1e40af;
+      color: var(--primary-dark);
       font-size: 14px;
       font-weight: 700;
     }
@@ -719,7 +723,7 @@ Users may use the hosted tool for personal lead research, but may not copy, modi
     }
 
     .backup-section {
-      border: 2px solid #bfdbfe;
+      border: 2px solid var(--royal-line);
     }
 
     .backup-file-label {
@@ -735,10 +739,10 @@ Users may use the hosted tool for personal lead research, but may not copy, modi
     .backup-note {
       margin-top: 14px;
       padding: 12px;
-      border: 1px solid #bfdbfe;
+      border: 1px solid var(--royal-line);
       border-radius: 12px;
       background: var(--soft-blue);
-      color: #1e40af;
+      color: var(--primary-dark);
       font-size: 14px;
     }
 
@@ -757,22 +761,337 @@ Users may use the hosted tool for personal lead research, but may not copy, modi
       font-size: 13px;
       text-align: center;
     }
+
+    /* ---------- v2.0 additions: navigation, finder, outreach ---------- */
+    .step-card .step-number {
+      color: #ffffff;
+    }
+
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(11, 29, 94, 0.97);
+      box-shadow: 0 4px 14px rgba(11, 29, 94, 0.25);
+    }
+
+    .top-nav-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 8px 16px;
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: thin;
+    }
+
+    .top-nav a {
+      flex: 0 0 auto;
+      color: #d6defd;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 13px;
+      padding: 7px 11px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+    }
+
+    .top-nav a:hover,
+    .top-nav a:focus-visible {
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.3);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .section-anchor {
+      scroll-margin-top: 64px;
+    }
+
+    .new-pill {
+      display: inline-block;
+      margin-left: 8px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--royal-tint);
+      color: var(--primary-dark);
+      font-size: 11px;
+      font-weight: 800;
+      vertical-align: middle;
+      letter-spacing: 0.02em;
+    }
+
+    .row-4 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 900px) {
+      .row-4 {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .checkbox-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 18px;
+      margin-top: 10px;
+    }
+
+    .checkbox-row label,
+    label.inline-check {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      margin: 0;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .checkbox-row input[type="checkbox"],
+    label.inline-check input[type="checkbox"],
+    td input[type="checkbox"],
+    th input[type="checkbox"] {
+      width: auto;
+      margin: 0;
+      accent-color: var(--primary);
+    }
+
+    .quota-meter {
+      margin-top: 12px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .quota-bar {
+      height: 8px;
+      border-radius: 999px;
+      background: var(--royal-tint);
+      overflow: hidden;
+      margin-top: 5px;
+    }
+
+    .quota-bar span {
+      display: block;
+      height: 100%;
+      width: 0;
+      background: linear-gradient(90deg, var(--primary), #4f74ff);
+      transition: width 0.3s ease;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin: 2px 4px 2px 0;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+      border: 1px solid var(--royal-line);
+      background: var(--soft-blue);
+      color: var(--primary-dark);
+    }
+
+    .chip:hover {
+      background: var(--royal-tint);
+    }
+
+    .chip-email { border-color: #c3cffb; }
+    .chip-ig { border-color: #f5c2dc; background: #fdf2f8; color: #9d174d; }
+    .chip-wa { border-color: #bbf7d0; background: #f0fdf4; color: #166534; }
+    .chip-in { border-color: #bfdbfe; background: #eff6ff; color: #1e3a8a; }
+    .chip-muted { border-color: var(--border); background: #f9fafb; color: var(--muted); font-weight: 600; }
+
+    .finder-results td {
+      vertical-align: top;
+    }
+
+    .channel-cell strong {
+      display: block;
+    }
+
+    .channel-cell small,
+    .muted-small {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .match-pill {
+      display: inline-block;
+      min-width: 44px;
+      text-align: center;
+      padding: 4px 8px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 13px;
+      background: var(--royal-tint);
+      color: var(--primary-dark);
+    }
+
+    .match-high { background: #dcfce7; color: #166534; }
+    .match-mid { background: #fef3c7; color: #92400e; }
+
+    .reddit-list {
+      display: grid;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .reddit-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      background: #ffffff;
+    }
+
+    .reddit-item a {
+      color: var(--primary-dark);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .reddit-item a:hover {
+      text-decoration: underline;
+    }
+
+    .queue-list {
+      display: grid;
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .queue-item {
+      border: 1px solid var(--royal-line);
+      border-radius: 12px;
+      padding: 14px;
+      background: #fbfcff;
+    }
+
+    .queue-item-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .queue-item textarea {
+      min-height: 170px;
+      font-family: inherit;
+    }
+
+    .queue-item input {
+      font-weight: 700;
+    }
+
+    .state-pill {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      background: #f3f4f6;
+      color: #374151;
+    }
+
+    .state-ready { background: var(--royal-tint); color: var(--primary-dark); }
+    .state-sent { background: #dcfce7; color: #166534; }
+    .state-replied { background: #fef3c7; color: #92400e; }
+    .state-error { background: #fee2e2; color: #991b1b; }
+
+    .settings-note,
+    .compliance-note {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 14px;
+    }
+
+    .settings-note {
+      border: 1px solid var(--royal-line);
+      background: var(--soft-blue);
+      color: var(--primary-dark);
+    }
+
+    .compliance-note {
+      border: 1px solid #fde68a;
+      background: #fffbeb;
+      color: #92400e;
+    }
+
+    .template-tokens {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    .template-tokens code {
+      background: var(--royal-tint);
+      color: var(--primary-dark);
+      padding: 1px 5px;
+      border-radius: 6px;
+      margin-right: 3px;
+    }
+
+    details.setup-guide {
+      margin-top: 14px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      background: #ffffff;
+    }
+
+    details.setup-guide summary {
+      cursor: pointer;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+
+    details.setup-guide ol {
+      padding-left: 20px;
+      margin: 10px 0 4px;
+    }
+
+    details.setup-guide li {
+      margin-bottom: 6px;
+      font-size: 14px;
+    }
   </style>
 </head>
 <body>
   <header>
     <div class="header-inner">
-      <div class="version-pill">Version v1.7</div>
+      <div class="version-pill">Version v2.0</div>
       <h1>Video Editing Lead Hunter</h1>
-      <p>Find better video editing clients faster. Generate ICP ideas, Google Maps research links, score leads, create offer angles, write outreach, and export your prospect list.</p>
-      <div class="trust-badge">No login · No backend · No scraping · Data stays in your browser</div>
+      <p>Find better clients faster. Pull small YouTube creators in any niche with their email, Instagram and WhatsApp, capture Instagram and LinkedIn profiles in one click, spot Reddit hiring posts, and run personalized email outreach from your own Gmail.</p>
+      <div class="trust-badge">No login · No server of ours · Official APIs · Your keys and leads stay in your browser</div>
     </div>
   </header>
+
+  <nav class="top-nav" aria-label="Sections">
+    <div class="top-nav-inner">
+      <a href="#icpSection">ICP</a>
+      <a href="#mapsSection">Google Maps</a>
+      <a href="#youtubeFinderSection">YouTube Finder</a>
+      <a href="#redditSection">Reddit Hiring</a>
+      <a href="#manualEntrySection">Add Lead</a>
+      <a href="#dashboardSection">Dashboard</a>
+      <a href="#savedLeadsSection">Saved Leads</a>
+      <a href="#outreachSection">Email Outreach</a>
+      <a href="#settingsSection">Settings</a>
+      <a href="#backupRestoreSection">Backup</a>
+    </div>
+  </nav>
 
   <main>
     <section id="howItWorks" class="card how-it-works">
       <h2>How it works</h2>
-      <p class="help">Follow this simple manual workflow to find, qualify, and contact better video editing prospects.</p>
+      <p class="help">Find leads, qualify them, then reach out. Use the parts you need.</p>
 
       <div class="steps-grid">
         <div class="step-card">
@@ -783,14 +1102,14 @@ Users may use the hosted tool for personal lead research, but may not copy, modi
 
         <div class="step-card">
           <span class="step-number">2</span>
-          <strong>Open research links</strong>
-          <span>Use the generated Google Maps links to manually review businesses.</span>
+          <strong>Find leads</strong>
+          <span>Run the YouTube Finder, open Google Maps links, or capture Instagram and LinkedIn profiles with the browser extension.</span>
         </div>
 
         <div class="step-card">
           <span class="step-number">3</span>
-          <strong>Save promising businesses</strong>
-          <span>Add good-fit leads manually and keep your notes organized.</span>
+          <strong>Save the best fits</strong>
+          <span>Each lead gets a match score. Save the good ones; repeats are skipped automatically.</span>
         </div>
 
         <div class="step-card">
@@ -801,19 +1120,19 @@ Users may use the hosted tool for personal lead research, but may not copy, modi
 
         <div class="step-card">
           <span class="step-number">5</span>
-          <strong>Generate offers and outreach</strong>
-          <span>Create offer angles and short outreach messages for each lead.</span>
+          <strong>Run email outreach</strong>
+          <span>Generate personalized emails, review them, and send them from your own Gmail with a daily limit and follow-ups.</span>
         </div>
 
         <div class="step-card">
           <span class="step-number">6</span>
-          <strong>Export your data</strong>
-          <span>Download a CSV prospect list or JSON backup anytime.</span>
+          <strong>Track and export</strong>
+          <span>Sync sent and replied status, send leads to Google Sheets, or download CSV and JSON backups.</span>
         </div>
       </div>
 
       <div class="privacy-note">
-        Your data is stored only in your browser using localStorage. This app does not upload your leads to any server. Export a JSON backup regularly if you want to move your data to another browser or device.
+        Your leads and API keys are stored only in your browser using localStorage. The app talks directly to the services you connect (YouTube, Reddit, Anthropic, and your own Google Apps Script). There is no server of ours in between. Export a JSON backup regularly.
       </div>
     </section>
 
@@ -821,11 +1140,11 @@ Users may use the hosted tool for personal lead research, but may not copy, modi
       <div id="aboutTool" class="card">
         <h2>About Video Editing Lead Hunter</h2>
         <p class="help">
-          Video Editing Lead Hunter is a free browser-based manual lead research tool for freelance video editors. It helps users choose an ICP, generate Google Maps research links, manually save leads, score prospects, generate offer angles, write outreach messages, and export lead data.
+          Video Editing Lead Hunter is a browser-based lead finder and outreach tool for freelance video editors, designers and other service providers. It finds YouTube creators in your niche through the official YouTube Data API, captures Instagram and LinkedIn profiles you are viewing with a companion browser extension, scores every lead, and runs personalized email outreach from your own Gmail.
         </p>
 
         <div class="does-not-do-note">
-          This tool does not scrape Google Maps, use paid APIs, send automated messages, require login, or store user data on a server.
+          This tool does not crawl Instagram, LinkedIn or Google Maps in bulk, buy or share email lists, require a login, or store your data on a server of ours. Emails are sent only after you review them, from your own Gmail account, with a daily limit and an opt-out line.
         </div>
       </div>
 
@@ -834,19 +1153,19 @@ Users may use the hosted tool for personal lead research, but may not copy, modi
         <p class="help">Use this simple process to keep research focused and avoid wasting time on weak-fit prospects.</p>
 
         <ol class="clean-list">
-          <li>Choose one niche and one city.</li>
-          <li>Generate Google Maps research links.</li>
-          <li>Open links manually and review businesses.</li>
-          <li>Save only promising leads.</li>
-          <li>Prioritize Hot leads first.</li>
-          <li>Use offer angles and outreach messages.</li>
-          <li>Export CSV or JSON backup regularly.</li>
+          <li>Add your API keys and sender details in Settings.</li>
+          <li>Pick one niche and one country in the YouTube Finder.</li>
+          <li>Save leads with a high match score and a contact method.</li>
+          <li>Capture extra leads from Instagram and LinkedIn with the extension.</li>
+          <li>Build an outreach campaign, review every email, then queue it.</li>
+          <li>Start at 10 to 15 emails a day and ramp up to 50 over 2 to 3 weeks.</li>
+          <li>Sync status daily and export a JSON backup regularly.</li>
         </ol>
       </div>
     </section>
 
     <section class="grid grid-2">
-      <div class="card">
+      <div id="icpSection" class="card section-anchor">
         <h2>1. ICP Setup</h2>
         <p class="help">Choose a focused service, client category, location, and budget level.</p>
 
@@ -940,7 +1259,7 @@ Users may use the hosted tool for personal lead research, but may not copy, modi
         </div>
       </div>
 
-      <div class="card">
+      <div id="mapsSection" class="card section-anchor">
         <h2>2. Google Maps Search Links</h2>
         <p class="help">Generate 20 manual research links. Open them, review businesses, then save leads below.</p>
 
@@ -957,8 +1276,139 @@ Users may use the hosted tool for personal lead research, but may not copy, modi
       </div>
     </section>
 
-    <section class="card" style="margin-top: 18px;">
-      <h2>3. Manual Lead Entry</h2>
+    <section id="youtubeFinderSection" class="card section-anchor" style="margin-top: 18px;">
+      <h2>3. YouTube Lead Finder <span class="new-pill">NEW</span></h2>
+      <p class="help">Find small YouTube creators in any niche through the official YouTube Data API. Contacts (email, Instagram, WhatsApp, website) are pulled from each channel's public description. Needs a free YouTube API key in <a href="#settingsSection">Settings</a>.</p>
+
+      <div class="row row-3">
+        <div>
+          <label for="ytNiche">Niche / ICP</label>
+          <select id="ytNiche"></select>
+        </div>
+        <div>
+          <label for="ytCountry">Country</label>
+          <select id="ytCountry"></select>
+        </div>
+        <div>
+          <label for="ytVideoType">Video Type</label>
+          <select id="ytVideoType">
+            <option value="any">Any length</option>
+            <option value="short">Short-form (under 4 min, Shorts and Reels style)</option>
+            <option value="medium">Mid-length (4 to 20 min)</option>
+            <option value="long">Long-form (over 20 min, podcasts and deep dives)</option>
+          </select>
+        </div>
+      </div>
+
+      <label for="ytKeywords">Search Keywords</label>
+      <input id="ytKeywords" type="text" placeholder="Comma separated. Filled from the niche; edit or type your own." />
+      <div class="template-tokens">Each keyword is one search (about 100 of your 10,000 free daily quota units). Specific keywords find better leads than broad ones.</div>
+
+      <div class="row row-4">
+        <div>
+          <label for="ytSubsMin">Min Subscribers</label>
+          <input id="ytSubsMin" type="number" min="0" value="100" />
+        </div>
+        <div>
+          <label for="ytSubsMax">Max Subscribers</label>
+          <input id="ytSubsMax" type="number" min="0" value="1000" />
+        </div>
+        <div>
+          <label for="ytActiveDays">Active In Last</label>
+          <select id="ytActiveDays">
+            <option value="7">7 days</option>
+            <option value="14">14 days</option>
+            <option value="30" selected>30 days</option>
+            <option value="90">90 days</option>
+          </select>
+        </div>
+        <div>
+          <label for="ytMaxSearches">Keywords To Search</label>
+          <select id="ytMaxSearches">
+            <option value="1">1 (100 units)</option>
+            <option value="2">2 (200 units)</option>
+            <option value="3" selected>3 (300 units)</option>
+            <option value="5">5 (500 units)</option>
+            <option value="8">8 (800 units)</option>
+          </select>
+        </div>
+      </div>
+
+      <label>Only Keep Leads With</label>
+      <div class="checkbox-row">
+        <label><input id="ytRequireEmail" type="checkbox" /> Email</label>
+        <label><input id="ytRequireInstagram" type="checkbox" /> Instagram</label>
+        <label><input id="ytRequireWhatsapp" type="checkbox" /> WhatsApp / phone</label>
+        <label><input id="ytRequireAny" type="checkbox" checked /> At least one contact</label>
+        <label><input id="ytIncludeHidden" type="checkbox" /> Include channels that hide subscriber count</label>
+      </div>
+
+      <div class="button-row">
+        <button id="ytFindBtn" type="button">Find Leads</button>
+        <button id="ytStopBtn" class="secondary" type="button" disabled>Stop</button>
+      </div>
+
+      <div class="quota-meter">
+        <span id="ytQuotaText">YouTube quota used today: 0 / 10,000 units</span>
+        <div class="quota-bar"><span id="ytQuotaBar"></span></div>
+      </div>
+
+      <div id="ytStatus" class="status-message"></div>
+
+      <div id="ytResultsWrap" style="display: none;">
+        <div class="button-row">
+          <button id="ytSelectAllBtn" class="secondary small-button" type="button">Select All</button>
+          <button id="ytSaveSelectedBtn" class="small-button" type="button">Save Selected Leads</button>
+          <span id="ytResultCount" class="muted-small"></span>
+        </div>
+        <div class="table-wrap finder-results">
+          <table>
+            <thead>
+              <tr>
+                <th><input id="ytCheckAll" type="checkbox" aria-label="Select all results" /></th>
+                <th>Match</th>
+                <th>Channel</th>
+                <th>Subscribers</th>
+                <th>Videos</th>
+                <th>Latest Upload</th>
+                <th>Contacts</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="ytResultsBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="redditSection" class="card section-anchor" style="margin-top: 18px;">
+      <h2>4. Reddit Hiring Posts <span class="new-pill">NEW</span></h2>
+      <p class="help">See people asking to hire an editor right now. Reads the newest public posts from the subreddits you choose. No key needed.</p>
+
+      <div class="row row-2">
+        <div>
+          <label for="redditSubs">Subreddits</label>
+          <input id="redditSubs" type="text" value="forhire, hireaneditor, VideoEditingRequests, slavelabour, jobbit" />
+        </div>
+        <div>
+          <label for="redditKeywords">Must Mention One Of</label>
+          <input id="redditKeywords" type="text" value="video, editor, editing, reels, shorts, youtube, podcast, motion" />
+        </div>
+      </div>
+
+      <div class="checkbox-row">
+        <label><input id="redditHiringOnly" type="checkbox" checked /> Only posts tagged as hiring</label>
+      </div>
+
+      <div class="button-row">
+        <button id="redditFetchBtn" type="button">Find Hiring Posts</button>
+      </div>
+
+      <div id="redditStatus" class="status-message"></div>
+      <div id="redditResults" class="reddit-list"></div>
+    </section>
+    <section id="manualEntrySection" class="card section-anchor" style="margin-top: 18px;">
+      <h2>5. Manual Lead Entry</h2>
       <p class="help">Save leads manually after checking them on Google Maps, websites, or social media.</p>
 
       <div class="row row-3">
@@ -1011,6 +1461,7 @@ Users may use the hosted tool for personal lead research, but may not copy, modi
           <select id="leadStatus">
             <option value="New">New</option>
             <option value="Checked">Checked</option>
+            <option value="Queued">Queued</option>
             <option value="Contacted">Contacted</option>
             <option value="Replied">Replied</option>
             <option value="Won">Won</option>
@@ -1086,8 +1537,8 @@ Users may use the hosted tool for personal lead research, but may not copy, modi
       <div id="leadStatusMessage" class="status-message"></div>
     </section>
 
-    <section class="card" style="margin-top: 18px;">
-      <h2>4. Dashboard Stats</h2>
+    <section id="dashboardSection" class="card section-anchor" style="margin-top: 18px;">
+      <h2>6. Dashboard Stats</h2>
       <p class="help">Quick view of lead volume, quality, pipeline status, and average score.</p>
 
       <div class="stats-grid">
@@ -1133,12 +1584,13 @@ Users may use the hosted tool for personal lead research, but may not copy, modi
       </div>
     </section>
 
-    <section class="card" style="margin-top: 18px;">
-      <h2>5. Saved Leads</h2>
+    <section id="savedLeadsSection" class="card section-anchor" style="margin-top: 18px;">
+      <h2>7. Saved Leads</h2>
       <p class="help">Your leads are saved in this browser only. Export CSV before clearing browser data.</p>
 
       <div class="button-row">
         <button id="exportCsvBtn">Export CSV Prospect List</button>
+        <button id="sendLeadsToSheetBtn" class="secondary" type="button">Send Leads to Google Sheets</button>
         <button id="deleteAllBtn" class="danger">Delete All Leads</button>
       </div>
 
@@ -1165,21 +1617,251 @@ Users may use the hosted tool for personal lead research, but may not copy, modi
               <th>Phone</th>
               <th>Status</th>
               <th>Notes</th>
+              <th>Source &amp; Links</th>
               <th>Added</th>
               <th>Action</th>
             </tr>
           </thead>
           <tbody id="leadTableBody">
             <tr>
-              <td colspan="21" class="empty-state">No leads yet. Choose an ICP, open a search link, then save your first promising business.</td>
+              <td colspan="22" class="empty-state">No leads yet. Run the YouTube Finder, open a search link, or capture a profile with the extension.</td>
             </tr>
           </tbody>
         </table>
       </div>
     </section>
 
-    <section id="backupRestoreSection" class="card backup-section" style="margin-top: 18px;">
-      <h2>6. Backup &amp; Restore</h2>
+    <section id="outreachSection" class="card section-anchor" style="margin-top: 18px;">
+      <h2>8. Email Outreach Campaign <span class="new-pill">NEW</span></h2>
+      <p class="help">Pick leads, generate a personalized first email plus two follow-ups for each, review them, then queue them in your own Gmail. The Gmail sender (Google Apps Script) sends them at a safe pace, stops at your daily limit, and stops following up once someone replies.</p>
+
+      <h3 style="margin: 16px 0 4px;">A. Choose leads</h3>
+      <div class="row row-4">
+        <div>
+          <label for="campNiche">Niche</label>
+          <select id="campNiche"><option value="">All niches</option></select>
+        </div>
+        <div>
+          <label for="campMinTemp">Minimum Temperature</label>
+          <select id="campMinTemp">
+            <option value="Cold">Any</option>
+            <option value="Warm" selected>Warm or Hot</option>
+            <option value="Hot">Hot only</option>
+          </select>
+        </div>
+        <div>
+          <label for="campSource">Source</label>
+          <select id="campSource">
+            <option value="">Any source</option>
+            <option value="YouTube">YouTube</option>
+            <option value="Instagram">Instagram</option>
+            <option value="LinkedIn">LinkedIn</option>
+            <option value="Google">Google</option>
+            <option value="Manual">Manual</option>
+          </select>
+        </div>
+        <div>
+          <label for="campSelectTop">Select Top</label>
+          <input id="campSelectTop" type="number" min="1" max="200" value="15" />
+        </div>
+      </div>
+      <div class="checkbox-row">
+        <label><input id="campOnlyNew" type="checkbox" checked /> Only leads not contacted yet</label>
+      </div>
+      <div class="button-row">
+        <button id="campSelectTopBtn" class="secondary small-button" type="button">Select Top N by Score</button>
+        <button id="campClearSelBtn" class="secondary small-button" type="button">Clear Selection</button>
+        <span id="campLeadCount" class="muted-small"></span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th><input id="campCheckAll" type="checkbox" aria-label="Select all leads" /></th>
+              <th>Lead</th>
+              <th>Email</th>
+              <th>Niche</th>
+              <th>Score</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="campLeadBody"></tbody>
+        </table>
+      </div>
+
+      <h3 style="margin: 20px 0 4px;">B. Write the sequence</h3>
+      <div class="row row-2">
+        <div>
+          <label for="campTemplateSet">Template</label>
+          <select id="campTemplateSet"></select>
+        </div>
+        <div>
+          <label for="campFollowDays">Follow-up Timing</label>
+          <select id="campFollowDays">
+            <option value="3,7">Day 3 and day 7</option>
+            <option value="4,10" selected>Day 4 and day 10</option>
+            <option value="5,14">Day 5 and day 14</option>
+            <option value="0,0">No follow-ups</option>
+          </select>
+        </div>
+      </div>
+      <label for="campSubject">Subject</label>
+      <input id="campSubject" type="text" />
+      <label for="campBody">First Email</label>
+      <textarea id="campBody" style="min-height: 220px;"></textarea>
+      <div class="row row-2">
+        <div>
+          <label for="campFollow1">Follow-up 1 (sent with a "Re:" subject so it stays with your first email)</label>
+          <textarea id="campFollow1" style="min-height: 140px;"></textarea>
+        </div>
+        <div>
+          <label for="campFollow2">Follow-up 2</label>
+          <textarea id="campFollow2" style="min-height: 140px;"></textarea>
+        </div>
+      </div>
+      <div class="template-tokens">
+        Tokens: <code>{{firstName}}</code><code>{{leadName}}</code><code>{{niche}}</code><code>{{latestVideo}}</code><code>{{observation}}</code><code>{{offerIdea}}</code><code>{{personalLine}}</code><code>{{myName}}</code><code>{{myService}}</code><code>{{portfolioLine}}</code><code>{{signature}}</code>
+      </div>
+      <div class="checkbox-row">
+        <label><input id="campUseAi" type="checkbox" /> Personalize the opening line and subject with AI (needs an Anthropic key in Settings)</label>
+        <label><input id="campIncludePortfolio" type="checkbox" /> Put my portfolio link in the first email</label>
+      </div>
+      <div class="button-row">
+        <button id="campGenerateBtn" type="button">Generate Emails for Selected Leads</button>
+        <button id="campResetTemplateBtn" class="secondary" type="button">Reset Template</button>
+      </div>
+      <div id="campGenerateStatus" class="status-message"></div>
+
+      <h3 style="margin: 20px 0 4px;">C. Review and send</h3>
+      <p class="help">Read and edit each email before you queue it. Untick anything that does not read right.</p>
+      <div class="button-row">
+        <button id="campQueueBtn" type="button">Queue Approved Emails in Gmail Sender</button>
+        <button id="campSyncBtn" class="secondary" type="button">Sync Sent / Replied Status</button>
+        <button id="campExportCsvBtn" class="secondary" type="button">Export Queue CSV</button>
+        <button id="campClearQueueBtn" class="danger" type="button">Clear Unsent Drafts</button>
+      </div>
+      <div id="campQueueStatus" class="status-message"></div>
+      <div id="campQueueList" class="queue-list"></div>
+
+      <label for="campDoNotContact" style="margin-top: 18px;">Do Not Contact (one email or @domain.com per line)</label>
+      <textarea id="campDoNotContact" placeholder="someone@example.com&#10;@bigcompany.com"></textarea>
+      <div class="button-row">
+        <button id="campSaveDncBtn" class="secondary small-button" type="button">Save Do Not Contact List</button>
+      </div>
+
+      <div class="compliance-note">
+        <strong>Stay out of spam and on the right side of the law.</strong>
+        Every email is signed with your real name and postal address and ends with an opt-out line. Anyone who replies "stop", "unsubscribe" or "not interested" is moved to Do Not Contact automatically. Start a new inbox at 10 to 15 emails a day and raise the limit by about 5 a day up to 50. Plain text, no attachments, and ideally no links in the first email.
+      </div>
+    </section>
+
+    <section id="settingsSection" class="card section-anchor" style="margin-top: 18px;">
+      <h2>9. Settings &amp; Connections <span class="new-pill">NEW</span></h2>
+      <p class="help">Keys are saved only in this browser. They are never included in JSON backups or sent anywhere except the service they belong to.</p>
+
+      <h3 style="margin: 14px 0 4px;">You (used in every message)</h3>
+      <div class="row row-3">
+        <div>
+          <label for="setMyName">Your Name</label>
+          <input id="setMyName" type="text" placeholder="Example: Alex Rivera" />
+        </div>
+        <div>
+          <label for="setMyService">Your Service</label>
+          <input id="setMyService" type="text" placeholder="Example: YouTube and Shorts editing" />
+        </div>
+        <div>
+          <label for="setPortfolio">Portfolio URL</label>
+          <input id="setPortfolio" type="url" placeholder="https://your-portfolio.com" />
+        </div>
+      </div>
+      <div class="row row-2">
+        <div>
+          <label for="setSignature">Signature Line</label>
+          <input id="setSignature" type="text" placeholder="Example: Alex Rivera · Rivera Edits" />
+        </div>
+        <div>
+          <label for="setAddress">Postal Address (required by US anti-spam law)</label>
+          <input id="setAddress" type="text" placeholder="City, street or PO box, country" />
+        </div>
+      </div>
+
+      <h3 style="margin: 20px 0 4px;">YouTube Data API</h3>
+      <label for="setYoutubeKey">YouTube API Key</label>
+      <input id="setYoutubeKey" type="password" autocomplete="off" placeholder="AIza..." />
+      <details class="setup-guide">
+        <summary>How to get a free YouTube API key (about 5 minutes, no card)</summary>
+        <ol>
+          <li>Open console.cloud.google.com and create a project (any name).</li>
+          <li>Go to APIs &amp; Services, Library, search "YouTube Data API v3" and click Enable.</li>
+          <li>Go to APIs &amp; Services, Credentials, Create credentials, API key.</li>
+          <li>Click the new key, set Application restrictions to "Websites" and add the address where you open this tool. Under API restrictions choose YouTube Data API v3.</li>
+          <li>Paste the key here and click Save Settings. You get 10,000 free units a day; each keyword search uses about 100.</li>
+        </ol>
+      </details>
+
+      <h3 style="margin: 20px 0 4px;">AI Personalization (optional)</h3>
+      <div class="row row-2">
+        <div>
+          <label for="setAnthropicKey">Anthropic API Key</label>
+          <input id="setAnthropicKey" type="password" autocomplete="off" placeholder="sk-ant-..." />
+        </div>
+        <div>
+          <label for="setAiModel">Model</label>
+          <select id="setAiModel">
+            <option value="claude-opus-5-5">Claude Opus 5.5 (best writing)</option>
+            <option value="claude-sonnet-5-5">Claude Sonnet 5.5 (faster, cheaper)</option>
+            <option value="claude-haiku-5-5">Claude Haiku 5.5 (cheapest)</option>
+          </select>
+        </div>
+      </div>
+      <div class="settings-note">Get a key at console.anthropic.com under API Keys, and set a monthly spend limit there. The key is used straight from your browser, so only use this on your own computer and never on a shared or public copy of the tool.</div>
+
+      <h3 style="margin: 20px 0 4px;">Gmail Sender (Google Apps Script)</h3>
+      <div class="row row-2">
+        <div>
+          <label for="setScriptUrl">Apps Script Web App URL</label>
+          <input id="setScriptUrl" type="url" placeholder="https://script.google.com/macros/s/.../exec" />
+        </div>
+        <div>
+          <label for="setScriptToken">Shared Secret</label>
+          <input id="setScriptToken" type="password" autocomplete="off" placeholder="Same value as SECRET in the script" />
+        </div>
+      </div>
+      <details class="setup-guide">
+        <summary>How to set up the Gmail sender (about 10 minutes)</summary>
+        <ol>
+          <li>Create a new Google Sheet in the Gmail account you will send from. Open Extensions, Apps Script.</li>
+          <li>Delete the sample code and paste everything from <code>apps-script/Code.gs</code> in this repository.</li>
+          <li>At the top of the script, change <code>SECRET</code> to a long random phrase. Paste the same phrase in Shared Secret here.</li>
+          <li>Set your sending limits at the top of the script (defaults: start at 15 a day, add 5 a day, stop at 50).</li>
+          <li>Run the <code>setup</code> function once and accept the permissions. It creates the sheets and the sending schedule.</li>
+          <li>Click Deploy, New deployment, type Web app. Execute as: Me. Who has access: Anyone. Deploy and copy the URL into Apps Script Web App URL here.</li>
+          <li>Click Save Settings, then Test Connection.</li>
+        </ol>
+      </details>
+
+      <h3 style="margin: 20px 0 4px;">Browser Extension (Instagram, LinkedIn and Google capture)</h3>
+      <p class="help" style="margin-bottom: 0;">The companion extension in the <code>extension/</code> folder adds an "Add to Lead Hunter" button to Instagram profiles, LinkedIn profiles and company pages, and Google results. Captured leads appear here automatically when this page is open. Status: <strong id="extensionStatus">not detected</strong></p>
+      <details class="setup-guide">
+        <summary>How to install the extension (Chrome, Edge or Brave)</summary>
+        <ol>
+          <li>Download this repository (Code, Download ZIP) and unzip it.</li>
+          <li>Open chrome://extensions (or edge://extensions), turn on Developer mode.</li>
+          <li>Click Load unpacked and choose the <code>extension</code> folder.</li>
+          <li>If you open this tool from your own computer (a file:// address), click Details on the extension and turn on "Allow access to file URLs".</li>
+          <li>Visit an Instagram or LinkedIn profile and click the blue "Add to Lead Hunter" button. Then come back here.</li>
+        </ol>
+      </details>
+
+      <div class="button-row">
+        <button id="saveSettingsBtn" type="button">Save Settings</button>
+        <button id="testScriptBtn" class="secondary" type="button">Test Gmail Sender Connection</button>
+        <button id="clearKeysBtn" class="danger" type="button">Remove Saved Keys</button>
+      </div>
+      <div id="settingsStatus" class="status-message"></div>
+    </section>
+    <section id="backupRestoreSection" class="card backup-section section-anchor" style="margin-top: 18px;">
+      <h2>10. Backup &amp; Restore</h2>
       <p class="help">Back up all saved app data, restore a previous backup, or clear this app's saved browser data.</p>
 
       <div class="button-row">
@@ -1360,13 +2042,13 @@ Users may use the hosted tool for personal lead research, but may not copy, modi
 
   <footer>
   <strong>Video Editing Lead Hunter</strong>
-  <p>Free manual lead research tool for freelance video editors. No login. No backend. No scraping. Data stays in your browser.</p>
-  <p>This tool does not scrape Google Maps, use paid APIs, require login, or store your data on a server.</p>
+  <p>Lead finder and outreach tool for freelance video editors and service providers. No login. No server of ours. Your keys and leads stay in your browser.</p>
+  <p>Uses the official YouTube Data API, Reddit's public listings, your own Anthropic API key and your own Gmail through Google Apps Script.</p>
 
   <p><strong>© 2026 Dabasmita Karmakar. All rights reserved.</strong></p>
   <p>This tool is free to use, but the source code, design, workflow, and written content may not be copied, redistributed, resold, rebranded, or republished without permission.</p>
 
-  <p>Version v1.7</p>
+  <p>Version v2.0</p>
 </footer>
 
   <script>
@@ -1459,7 +2141,7 @@ Users may use the hosted tool for personal lead research, but may not copy, modi
 
     let leads = [];
 
-    const APP_VERSION = "v1.7";
+    const APP_VERSION = "v2.0";
 
     const serviceOfferMap = {
       "Instagram Reels editing": "Pitch a monthly package of 8 to 12 polished Instagram Reels designed to build trust and bring in more local inquiries.",
@@ -2048,7 +2730,7 @@ Users may use the hosted tool for personal lead research, but may not copy, modi
       updateDashboardStats();
 
       if (!leads.length) {
-        leadTableBody.innerHTML = '<tr><td colspan="21" class="empty-state">No leads yet. Choose an ICP, open a search link, then save your first promising business.</td></tr>';
+        leadTableBody.innerHTML = '<tr><td colspan="22" class="empty-state">No leads yet. Run the YouTube Finder, open a search link, or capture a profile with the extension.</td></tr>';
         return;
       }
 
@@ -2082,6 +2764,7 @@ Users may use the hosted tool for personal lead research, but may not copy, modi
           <td>${escapeHtml(scoredLead.phone)}</td>
           <td>${escapeHtml(scoredLead.status)}</td>
           <td>${escapeHtml(scoredLead.notes)}</td>
+          <td>${typeof renderLeadSourceCell === "function" ? renderLeadSourceCell(scoredLead) : ""}</td>
           <td>${escapeHtml(scoredLead.addedAt)}</td>
           <td><button class="danger small-button" onclick="deleteLead('${scoredLead.id}')">Delete</button></td>
         `;
@@ -2301,7 +2984,13 @@ Users may use the hosted tool for personal lead research, but may not copy, modi
         "Phone",
         "Status",
         "Notes",
-        "Added Date"
+        "Added Date",
+        "Source",
+        "Instagram",
+        "LinkedIn",
+        "Channel / Profile URL",
+        "Subscribers",
+        "Latest Video"
       ];
 
       const rows = leads.map(function(lead) {
@@ -2335,7 +3024,13 @@ Users may use the hosted tool for personal lead research, but may not copy, modi
           scoredLead.phone,
           scoredLead.status,
           scoredLead.notes,
-          scoredLead.addedAt
+          scoredLead.addedAt,
+          scoredLead.source || "Manual",
+          scoredLead.instagram || "",
+          scoredLead.linkedin || "",
+          scoredLead.channelUrl || "",
+          scoredLead.subscribers ?? "",
+          scoredLead.latestVideoTitle || ""
         ];
       });
 
@@ -2700,5 +3395,10 @@ ${softAsk}`;
     loadLeads();
     clearLeadForm();
   </script>
+  <script src="js/settings.js"></script>
+  <script src="js/youtube-finder.js"></script>
+  <script src="js/reddit-hiring.js"></script>
+  <script src="js/extension-bridge.js"></script>
+  <script src="js/outreach.js"></script>
 </body>
 </html>

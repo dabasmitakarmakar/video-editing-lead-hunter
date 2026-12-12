@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Lead Hunter Capture</title>
+  <style>
+    body { width: 320px; margin: 0; font: 14px/1.45 Arial, Helvetica, sans-serif; color: #1f2937; }
+    header { padding: 14px 16px; background: linear-gradient(135deg, #0b1d5e, #1f45c8); color: #fff; }
+    header strong { display: block; font-size: 15px; }
+    header span { color: #d6defd; font-size: 12px; }
+    main { padding: 12px 16px 16px; }
+    .count { font-size: 28px; font-weight: 800; color: #15318f; }
+    ul { list-style: none; padding: 0; margin: 10px 0; max-height: 220px; overflow-y: auto; }
+    li { padding: 7px 0; border-bottom: 1px solid #e5e7eb; font-size: 13px; }
+    li small { color: #6b7280; display: block; }
+    label { display: block; font-weight: 700; font-size: 12px; margin-top: 10px; }
+    input { width: 100%; box-sizing: border-box; padding: 7px 9px; border: 1px solid #d9dee8; border-radius: 8px; }
+    .row { display: flex; gap: 8px; margin-top: 10px; }
+    button { flex: 1; padding: 8px 10px; border: 0; border-radius: 8px; background: #1f45c8; color: #fff; font-weight: 700; cursor: pointer; }
+    button.secondary { background: #e3e9ff; color: #15318f; }
+    .help { color: #6b7280; font-size: 12px; margin: 8px 0 0; }
+  </style>
+</head>
+<body>
+  <header>
+    <strong>Lead Hunter Capture</strong>
+    <span>Instagram · LinkedIn · Google results</span>
+  </header>
+  <main>
+    <div><span id="pendingCount" class="count">0</span> waiting to import</div>
+    <p class="help">Open your Lead Hunter page and captured leads are imported automatically.</p>
+    <label for="appUrl">Your Lead Hunter address</label>
+    <input id="appUrl" type="url" placeholder="https://yourname.github.io/video-editing-lead-hunter/" />
+    <div class="row">
+      <button id="openApp" type="button">Open Lead Hunter</button>
+      <button id="clearPending" class="secondary" type="button">Clear waiting</button>
+    </div>
+    <ul id="history"></ul>
+  </main>
+  <script src="popup.js"></script>
+</body>
+</html>

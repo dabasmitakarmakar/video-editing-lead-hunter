@@ -1,0 +1,45 @@
+.velh-capture-btn {
+  position: fixed;
+  right: 20px;
+  bottom: 24px;
+  z-index: 2147483000;
+  border: 0;
+  border-radius: 999px;
+  padding: 12px 18px;
+  background: linear-gradient(135deg, #15318f, #1f45c8);
+  color: #ffffff;
+  font: 700 14px/1.2 Arial, Helvetica, sans-serif;
+  box-shadow: 0 8px 24px rgba(11, 29, 94, 0.35);
+  cursor: pointer;
+}
+
+.velh-capture-btn:hover { background: #15318f; }
+.velh-capture-btn[disabled] { opacity: 0.75; cursor: default; }
+
+.velh-inline-btn {
+  display: inline-block;
+  margin: 4px 0 2px;
+  border: 1px solid #c3cffb;
+  border-radius: 999px;
+  padding: 3px 10px;
+  background: #eef2ff;
+  color: #15318f;
+  font: 700 12px/1.4 Arial, Helvetica, sans-serif;
+  cursor: pointer;
+}
+
+.velh-inline-btn:hover { background: #e3e9ff; }
+
+.velh-toast {
+  position: fixed;
+  right: 20px;
+  bottom: 80px;
+  z-index: 2147483001;
+  max-width: 320px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: #0b1d5e;
+  color: #ffffff;
+  font: 600 13px/1.4 Arial, Helvetica, sans-serif;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+}
