@@ -1,42 +1,80 @@
 /*
- * YouTube Lead Finder: uses the official YouTube Data API v3.
- * search.list (100 units) finds recent videos for each keyword,
- * channels.list and videos.list (1 unit per 50 ids) add channel stats,
- * description contacts and the latest video's length and views.
+ * Find Leads: YouTube lead finder (official YouTube Data API v3).
+ * - search.list (100 units) finds recent videos for each niche keyword
+ * - channels.list + videos.list (1 unit per 50 ids) add subscriber counts,
+ *   description contacts, and the latest video's length and views
+ * Leads appear in the workspace as each search finishes.
  */
 
 const YT_API = "https://www.googleapis.com/youtube/v3";
 const YT_QUOTA_KEY = "videoEditingLeadHunter_ytQuota_v1";
+const YT_FINDER_PREFS_KEY = "videoEditingLeadHunter_finderPrefs_v1";
 const YT_DAILY_QUOTA = 10000;
 
+/* popular: shown before "Show all niches". Keywords are searched as written. */
 const NICHE_PRESETS = [
-  { group: "Podcasts & talking head", label: "Podcasts (video podcasts)", keywords: ["video podcast episode", "podcast full episode", "interview podcast", "podcast clips", "business podcast", "self improvement podcast"] },
-  { group: "Podcasts & talking head", label: "Business & life coaches", keywords: ["business coach tips", "life coach advice", "mindset coaching", "coaching business", "high ticket coaching"] },
-  { group: "Podcasts & talking head", label: "Advanced talking head / personal brand", keywords: ["personal brand tips", "founder story", "talking head video", "entrepreneur advice", "creator economy"] },
-  { group: "Podcasts & talking head", label: "Finance & investing educators", keywords: ["personal finance tips", "investing for beginners", "stock market explained", "real estate investing tips", "side hustle ideas"] },
-  { group: "Podcasts & talking head", label: "Health & wellness experts", keywords: ["nutrition tips", "doctor explains", "mental health tips", "holistic health", "physiotherapy exercises"] },
-  { group: "Real estate & local business", label: "Real estate agents & realtors", keywords: ["realtor home tour", "house tour for sale", "real estate agent vlog", "moving to city guide", "luxury home tour"] },
-  { group: "Real estate & local business", label: "Real estate investors & mortgage", keywords: ["mortgage broker explains", "first time home buyer tips", "airbnb host tips", "real estate wholesaling", "property investment"] },
-  { group: "Real estate & local business", label: "Interior designers & architects", keywords: ["interior design tips", "home makeover reveal", "architect house design", "room transformation"] },
-  { group: "Real estate & local business", label: "Gyms & fitness coaches", keywords: ["online fitness coach", "home workout routine", "personal trainer tips", "gym owner vlog", "fat loss transformation"] },
-  { group: "Real estate & local business", label: "Clinics, dentists & med spas", keywords: ["dentist explains", "dermatologist reacts", "med spa treatment", "cosmetic clinic"] },
-  { group: "Real estate & local business", label: "Restaurants, cafes & food", keywords: ["restaurant owner vlog", "cafe vlog", "home cooking recipe", "food truck", "baking recipe"] },
-  { group: "SaaS, tech & motion", label: "SaaS founders & startups", keywords: ["saas founder", "building a startup", "indie hacker", "product demo walkthrough", "bootstrapped saas"] },
-  { group: "SaaS, tech & motion", label: "SaaS animation & explainer videos", keywords: ["explainer video saas", "app tutorial walkthrough", "software tutorial", "no code tool tutorial", "ai tool review"] },
-  { group: "SaaS, tech & motion", label: "Motion graphics & animation", keywords: ["motion graphics", "2d animation short", "after effects animation", "animated explainer", "3d animation short"] },
-  { group: "SaaS, tech & motion", label: "Tech reviewers & gadgets", keywords: ["tech review", "unboxing review", "smartphone review", "pc build", "desk setup tour"] },
-  { group: "SaaS, tech & motion", label: "Marketing & agency owners", keywords: ["digital marketing tips", "social media marketing", "agency owner vlog", "lead generation tips", "seo tips"] },
-  { group: "Creative & lifestyle", label: "Cinematic videos & filmmakers", keywords: ["cinematic video", "cinematic vlog", "short film", "filmmaking tips", "b roll cinematic"] },
-  { group: "Creative & lifestyle", label: "Travel vloggers", keywords: ["travel vlog", "solo travel", "travel guide", "van life", "backpacking vlog"] },
-  { group: "Creative & lifestyle", label: "Wedding & event filmmakers", keywords: ["wedding film", "wedding highlight video", "wedding videographer", "event recap video"] },
-  { group: "Creative & lifestyle", label: "Beauty, fashion & lifestyle", keywords: ["makeup tutorial", "skincare routine", "fashion haul", "day in my life vlog", "outfit ideas"] },
-  { group: "Creative & lifestyle", label: "Music artists & producers", keywords: ["music producer", "beat making", "original song", "music video", "singer songwriter"] },
-  { group: "Creative & lifestyle", label: "Gaming creators", keywords: ["gaming highlights", "gameplay commentary", "minecraft lets play", "fortnite montage", "indie game devlog"] },
-  { group: "Education & faith", label: "Educators, tutors & course creators", keywords: ["online course creator", "study tips", "explained simply", "tutorial for beginners", "language learning"] },
-  { group: "Education & faith", label: "Churches & faith creators", keywords: ["sunday sermon", "church service", "bible study", "christian podcast"] },
-  { group: "Ecommerce", label: "Ecommerce & product brands", keywords: ["shopify store", "small business owner", "product launch", "dropshipping", "amazon fba"] },
-  { group: "Ecommerce", label: "Automotive creators & dealers", keywords: ["car review", "car detailing", "car dealership", "car restoration"] },
-  { group: "Custom", label: "Custom keywords only", keywords: [] }
+  { id: "coaches", label: "Coaches", popular: true, keywords: ["business coach tips", "life coach advice", "high ticket coaching", "mindset coach", "coaching business"] },
+  { id: "realestate", label: "Real estate", popular: true, keywords: ["realtor home tour", "real estate agent vlog", "house tour for sale", "moving to city guide", "luxury home tour"] },
+  { id: "fitness", label: "Fitness", popular: true, keywords: ["online fitness coach", "personal trainer tips", "home workout routine", "fat loss transformation", "gym owner vlog"] },
+  { id: "podcasts", label: "Podcasts", popular: true, keywords: ["video podcast episode", "podcast full episode", "interview podcast", "business podcast", "podcast clips"] },
+  { id: "courses", label: "Course creators", popular: true, keywords: ["online course creator", "how i make money teaching online", "course launch", "teach online business", "skool community"] },
+  { id: "finance", label: "Finance", popular: true, keywords: ["personal finance tips", "investing for beginners", "stock market explained", "budgeting tips", "financial freedom"] },
+  { id: "gaming", label: "Gaming", popular: true, keywords: ["gaming highlights", "gameplay commentary", "lets play", "indie game devlog", "fortnite montage"] },
+  { id: "vloggers", label: "Vloggers", popular: true, keywords: ["day in my life vlog", "weekly vlog", "family vlog", "college vlog", "life update vlog"] },
+  { id: "agencies", label: "Agencies", popular: true, keywords: ["agency owner vlog", "smma agency", "marketing agency tips", "how i run my agency", "agency growth"] },
+  { id: "doctors", label: "Doctors & clinics", popular: true, keywords: ["doctor explains", "dermatologist reacts", "physician tips", "clinic vlog", "medical myths explained"] },
+  { id: "lawyers", label: "Lawyers", popular: true, keywords: ["lawyer explains", "attorney reacts", "legal advice", "law firm", "immigration lawyer"] },
+  { id: "ecommerce", label: "E-commerce", popular: true, keywords: ["shopify store", "ecommerce business", "amazon fba", "product launch", "dropshipping"] },
+  { id: "saas", label: "SaaS & startups", popular: true, keywords: ["saas founder", "building a startup", "indie hacker", "bootstrapped saas", "startup founder vlog"] },
+  { id: "talkinghead", label: "Talking head & personal brand", popular: true, keywords: ["personal brand tips", "entrepreneur advice", "founder story", "creator economy", "build in public"] },
+  { id: "cinematic", label: "Cinematic & filmmakers", popular: true, keywords: ["cinematic video", "cinematic vlog", "short film", "filmmaking tips", "b roll cinematic"] },
+  { id: "travel", label: "Travel", popular: true, keywords: ["travel vlog", "solo travel", "travel guide", "backpacking vlog", "van life"] },
+  { id: "explainer", label: "SaaS animation & explainers", keywords: ["explainer video saas", "app tutorial walkthrough", "software tutorial", "product demo walkthrough", "ai tool review"] },
+  { id: "motion", label: "Motion graphics & animation", keywords: ["motion graphics", "2d animation short", "after effects animation", "animated explainer", "3d animation short"] },
+  { id: "techreview", label: "Tech reviews", keywords: ["tech review", "unboxing review", "smartphone review", "desk setup tour", "pc build"] },
+  { id: "ai", label: "AI & automation", keywords: ["ai tools tutorial", "chatgpt tutorial", "ai automation business", "no code automation", "ai news"] },
+  { id: "marketing", label: "Marketing & social media", keywords: ["digital marketing tips", "social media marketing", "instagram growth tips", "seo tips", "email marketing"] },
+  { id: "sales", label: "Sales & B2B", keywords: ["sales training", "b2b sales tips", "cold calling tips", "linkedin sales", "closing deals"] },
+  { id: "crypto", label: "Crypto & trading", keywords: ["crypto news today", "day trading strategy", "forex trading", "bitcoin analysis", "options trading"] },
+  { id: "investors", label: "Real estate investors", keywords: ["real estate investing tips", "rental property", "airbnb host tips", "house flipping", "wholesaling real estate"] },
+  { id: "mortgage", label: "Mortgage & insurance", keywords: ["mortgage broker explains", "first time home buyer tips", "insurance agent tips", "loan officer", "life insurance explained"] },
+  { id: "dentists", label: "Dentists", keywords: ["dentist explains", "dental clinic", "teeth whitening", "orthodontist", "cosmetic dentistry"] },
+  { id: "medspa", label: "Med spas & aesthetics", keywords: ["med spa treatment", "botox explained", "aesthetic clinic", "laser hair removal", "skin clinic"] },
+  { id: "physio", label: "Physio & chiropractors", keywords: ["physiotherapy exercises", "chiropractor adjustment", "back pain relief", "sports injury rehab", "mobility routine"] },
+  { id: "nutrition", label: "Nutrition & diet", keywords: ["nutritionist tips", "meal prep", "healthy recipes", "weight loss diet", "dietitian explains"] },
+  { id: "mentalhealth", label: "Therapists & mental health", keywords: ["therapist explains", "mental health tips", "anxiety tips", "relationship advice", "psychologist explains"] },
+  { id: "selfimprovement", label: "Self-improvement", keywords: ["self improvement", "productivity tips", "discipline motivation", "morning routine", "habits that changed my life"] },
+  { id: "yoga", label: "Yoga & spirituality", keywords: ["yoga class", "meditation guide", "spiritual awakening", "breathwork", "yoga for beginners"] },
+  { id: "faith", label: "Churches & faith", keywords: ["sunday sermon", "church service", "bible study", "christian podcast", "worship"] },
+  { id: "education", label: "Educators & tutors", keywords: ["explained simply", "study tips", "math tutorial", "science explained", "exam preparation"] },
+  { id: "languages", label: "Language teachers", keywords: ["learn english", "learn spanish", "language learning tips", "ielts preparation", "english speaking practice"] },
+  { id: "kids", label: "Kids & family channels", keywords: ["kids activities", "family channel", "toy review", "parenting tips", "mom vlog"] },
+  { id: "comedy", label: "Comedy & sketches", keywords: ["comedy sketch", "stand up comedy", "funny skit", "prank video", "parody"] },
+  { id: "sports", label: "Sports & athletes", keywords: ["basketball training", "soccer skills", "athlete vlog", "golf tips", "boxing training"] },
+  { id: "outdoors", label: "Outdoors & fishing", keywords: ["fishing vlog", "camping", "hunting", "hiking vlog", "overlanding"] },
+  { id: "diy", label: "DIY & home improvement", keywords: ["diy home renovation", "woodworking project", "home improvement tips", "tiny house build", "garage makeover"] },
+  { id: "interior", label: "Interior designers", keywords: ["interior design tips", "home makeover reveal", "room transformation", "home decor ideas", "apartment tour"] },
+  { id: "architecture", label: "Architects & builders", keywords: ["architect house design", "custom home builder", "construction vlog", "home build progress", "architecture tour"] },
+  { id: "localservices", label: "Local services", keywords: ["plumber vlog", "roofing company", "hvac technician", "electrician day in the life", "landscaping business"] },
+  { id: "restaurants", label: "Restaurants & cafes", keywords: ["restaurant owner vlog", "cafe vlog", "food truck", "bakery business", "coffee shop owner"] },
+  { id: "food", label: "Food & cooking", keywords: ["home cooking recipe", "easy recipes", "baking recipe", "street food", "food review"] },
+  { id: "beauty", label: "Beauty & skincare", keywords: ["makeup tutorial", "skincare routine", "hair tutorial", "nail art", "beauty review"] },
+  { id: "fashion", label: "Fashion", keywords: ["fashion haul", "outfit ideas", "styling tips", "streetwear", "thrift haul"] },
+  { id: "jewelry", label: "Jewelry & handmade", keywords: ["handmade jewelry", "etsy shop", "small business packing orders", "pottery", "candle business"] },
+  { id: "weddings", label: "Wedding & event filmmakers", keywords: ["wedding film", "wedding highlight video", "wedding videographer", "event recap video", "wedding planner"] },
+  { id: "photographers", label: "Photographers", keywords: ["photography tips", "portrait photography", "photographer vlog", "lightroom editing", "photo walk"] },
+  { id: "music", label: "Musicians", keywords: ["original song", "singer songwriter", "music video", "cover song", "band vlog"] },
+  { id: "producers", label: "Music producers & DJs", keywords: ["music producer", "beat making", "dj set", "fl studio tutorial", "mixing and mastering"] },
+  { id: "authors", label: "Authors & book creators", keywords: ["author vlog", "self publishing", "writing tips", "booktube", "book review"] },
+  { id: "art", label: "Artists & illustrators", keywords: ["digital art", "drawing tutorial", "painting process", "procreate", "art vlog"] },
+  { id: "automotive", label: "Automotive", keywords: ["car review", "car detailing", "car restoration", "car dealership", "motorcycle vlog"] },
+  { id: "pets", label: "Pets & animals", keywords: ["dog training", "pet care tips", "cat vlog", "dog grooming", "aquarium"] },
+  { id: "esports", label: "Esports & streamers", keywords: ["stream highlights", "valorant clips", "esports", "twitch highlights", "minecraft"] },
+  { id: "hospitality", label: "Hotels & Airbnb", keywords: ["boutique hotel", "airbnb tour", "resort tour", "hotel review", "glamping"] },
+  { id: "events", label: "Event planners", keywords: ["event planner", "party planning", "event decor", "corporate event", "event setup"] },
+  { id: "recruiters", label: "Recruiters & careers", keywords: ["career advice", "job interview tips", "recruiter explains", "resume tips", "remote jobs"] },
+  { id: "nonprofits", label: "Nonprofits", keywords: ["nonprofit organization", "charity", "fundraising", "volunteer", "community project"] },
+  { id: "speakers", label: "Speakers & authors", keywords: ["keynote speaker", "motivational speech", "ted style talk", "public speaking tips", "leadership talk"] }
 ];
 
 const COUNTRY_OPTIONS = [
@@ -49,16 +87,20 @@ const COUNTRY_OPTIONS = [
   { code: "IE", name: "Ireland", lang: "en" },
   { code: "IN", name: "India", lang: "en" },
   { code: "AE", name: "United Arab Emirates", lang: "en" },
+  { code: "SA", name: "Saudi Arabia", lang: "ar" },
   { code: "SG", name: "Singapore", lang: "en" },
+  { code: "MY", name: "Malaysia", lang: "en" },
+  { code: "PH", name: "Philippines", lang: "en" },
   { code: "ZA", name: "South Africa", lang: "en" },
   { code: "NG", name: "Nigeria", lang: "en" },
-  { code: "PH", name: "Philippines", lang: "en" },
+  { code: "KE", name: "Kenya", lang: "en" },
   { code: "DE", name: "Germany", lang: "de" },
   { code: "FR", name: "France", lang: "fr" },
   { code: "ES", name: "Spain", lang: "es" },
   { code: "IT", name: "Italy", lang: "it" },
   { code: "NL", name: "Netherlands", lang: "nl" },
   { code: "SE", name: "Sweden", lang: "sv" },
+  { code: "CH", name: "Switzerland", lang: "de" },
   { code: "BR", name: "Brazil", lang: "pt" },
   { code: "MX", name: "Mexico", lang: "es" }
 ];
@@ -66,13 +108,17 @@ const COUNTRY_OPTIONS = [
 const ytState = {
   running: false,
   stopRequested: false,
-  results: []
+  results: [],
+  selectedNiches: new Set(["podcasts"]),
+  videoType: "",
+  showAllNiches: false,
+  tab: "search",
+  activity: []
 };
 
-/* ---------------- Quota tracking ---------------- */
+/* ---------------- Quota ---------------- */
 
 function getPacificDate() {
-  // YouTube quota resets at midnight Pacific time.
   return new Date().toLocaleDateString("en-CA", { timeZone: "America/Los_Angeles" });
 }
 
@@ -86,76 +132,125 @@ function getQuotaUsed() {
 }
 
 function addQuotaUsed(units) {
-  const used = getQuotaUsed() + units;
-  localStorage.setItem(YT_QUOTA_KEY, JSON.stringify({ date: getPacificDate(), used: used }));
+  localStorage.setItem(YT_QUOTA_KEY, JSON.stringify({ date: getPacificDate(), used: getQuotaUsed() + units }));
   renderQuota();
 }
 
 function renderQuota() {
-  const used = getQuotaUsed();
-  setText("ytQuotaText", `YouTube quota used today (estimate): ${used.toLocaleString()} / ${YT_DAILY_QUOTA.toLocaleString()} units`);
-  const bar = document.getElementById("ytQuotaBar");
-  if (bar) {
-    bar.style.width = `${Math.min(100, (used / YT_DAILY_QUOTA) * 100)}%`;
-  }
+  const left = Math.max(0, YT_DAILY_QUOTA - getQuotaUsed());
+  setText("ytQuotaText", `YouTube quota left today: ${left.toLocaleString()} / ${YT_DAILY_QUOTA.toLocaleString()} · resets midnight Pacific`);
 }
 
-/* ---------------- Form setup ---------------- */
+/* ---------------- Activity log ---------------- */
+
+function logActivity(message) {
+  ytState.activity.unshift({ time: new Date(), message: message });
+  ytState.activity = ytState.activity.slice(0, 80);
+  const list = document.getElementById("ytActivityList");
+  list.innerHTML = ytState.activity.map(function(entry) {
+    return `<li><time>${entry.time.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" })}</time> ${escapeHtml(entry.message)}</li>`;
+  }).join("");
+}
+
+function setStatus(message) {
+  setText("ytStatus", message);
+}
+
+/* ---------------- Sidebar ---------------- */
+
+function renderNicheChips() {
+  const filter = document.getElementById("ytNicheFilter").value.trim().toLowerCase();
+  const container = document.getElementById("ytNicheChips");
+  const visible = NICHE_PRESETS.filter(function(niche) {
+    if (filter) return niche.label.toLowerCase().includes(filter) || niche.keywords.some(function(k) { return k.includes(filter); });
+    return ytState.showAllNiches || niche.popular || ytState.selectedNiches.has(niche.id);
+  });
+  container.innerHTML = visible.map(function(niche) {
+    const active = ytState.selectedNiches.has(niche.id);
+    return `<button class="chip-toggle${active ? " active" : ""}" type="button" data-niche="${niche.id}" aria-pressed="${active}" title="${escapeHtml(niche.keywords.join(", "))}">${escapeHtml(niche.label)}</button>`;
+  }).join("") || '<span class="side-help">No niche matches. Type it into "Your own keywords" below.</span>';
+  setText("ytToggleNiches", ytState.showAllNiches ? "Show popular niches only" : `Show all ${NICHE_PRESETS.length} niches`);
+}
 
 function populateFinderForm() {
-  const nicheSelect = document.getElementById("ytNiche");
-  let currentGroup = null;
-  let optgroup = null;
-  NICHE_PRESETS.forEach(function(preset, index) {
-    if (preset.group !== currentGroup) {
-      currentGroup = preset.group;
-      optgroup = document.createElement("optgroup");
-      optgroup.label = preset.group;
-      nicheSelect.appendChild(optgroup);
-    }
-    const option = document.createElement("option");
-    option.value = String(index);
-    option.textContent = preset.label;
-    optgroup.appendChild(option);
-  });
-
   const countrySelect = document.getElementById("ytCountry");
-  COUNTRY_OPTIONS.forEach(function(country) {
-    const option = document.createElement("option");
-    option.value = country.code;
-    option.textContent = country.name;
-    countrySelect.appendChild(option);
-  });
+  countrySelect.innerHTML = COUNTRY_OPTIONS.map(function(country) {
+    return `<option value="${country.code}">${escapeHtml(country.name)}</option>`;
+  }).join("");
   countrySelect.value = "US";
 
-  nicheSelect.addEventListener("change", fillKeywordsFromNiche);
-  fillKeywordsFromNiche();
+  const prefs = (function() {
+    try { return JSON.parse(localStorage.getItem(YT_FINDER_PREFS_KEY) || "null"); } catch (error) { return null; }
+  })();
+  if (prefs) {
+    if (Array.isArray(prefs.niches)) ytState.selectedNiches = new Set(prefs.niches.filter(function(id) { return NICHE_PRESETS.some(function(n) { return n.id === id; }); }));
+    ytState.videoType = prefs.videoType || "";
+    ["ytKeywords", "ytCountry", "ytCountryMatch", "ytSubsMin", "ytSubsMax", "ytActiveDays", "ytMaxLeads", "ytBudget"].forEach(function(id) {
+      if (prefs[id] !== undefined) document.getElementById(id).value = prefs[id];
+    });
+  }
+
+  renderNicheChips();
+  renderVideoTypeChips();
   renderQuota();
 }
 
-function fillKeywordsFromNiche() {
-  const preset = NICHE_PRESETS[Number(document.getElementById("ytNiche").value)] || NICHE_PRESETS[0];
-  document.getElementById("ytKeywords").value = preset.keywords.join(", ");
+function saveFinderPrefs() {
+  const prefs = { niches: Array.from(ytState.selectedNiches), videoType: ytState.videoType };
+  ["ytKeywords", "ytCountry", "ytCountryMatch", "ytSubsMin", "ytSubsMax", "ytActiveDays", "ytMaxLeads", "ytBudget"].forEach(function(id) {
+    prefs[id] = document.getElementById(id).value;
+  });
+  localStorage.setItem(YT_FINDER_PREFS_KEY, JSON.stringify(prefs));
+}
+
+function renderVideoTypeChips() {
+  document.querySelectorAll("#ytVideoTypeChips .chip-toggle").forEach(function(chip) {
+    const active = chip.dataset.type === ytState.videoType;
+    chip.classList.toggle("active", active);
+    chip.setAttribute("aria-pressed", String(active));
+  });
+}
+
+/* Build the list of searches: round-robin across picked niches and own keywords. */
+function buildSearchPlan(maxSearches) {
+  const groups = [];
+  NICHE_PRESETS.forEach(function(niche) {
+    if (ytState.selectedNiches.has(niche.id)) {
+      groups.push({ label: niche.label, keywords: niche.keywords.slice() });
+    }
+  });
+  const ownKeywords = document.getElementById("ytKeywords").value.split(",").map(function(k) { return k.trim(); }).filter(Boolean);
+  if (ownKeywords.length) {
+    groups.push({ label: "Your keywords", keywords: ownKeywords, own: true });
+  }
+
+  const plan = [];
+  let round = 0;
+  while (plan.length < maxSearches) {
+    let added = false;
+    groups.forEach(function(group) {
+      if (plan.length < maxSearches && group.keywords[round]) {
+        plan.push({ keyword: group.keywords[round], niche: group.own ? group.keywords[round] : group.label });
+        added = true;
+      }
+    });
+    if (!added) break;
+    round += 1;
+  }
+  return plan;
 }
 
 function readFinderOptions() {
-  const preset = NICHE_PRESETS[Number(document.getElementById("ytNiche").value)] || NICHE_PRESETS[0];
   const countryCode = document.getElementById("ytCountry").value;
-  const country = COUNTRY_OPTIONS.find(function(item) { return item.code === countryCode; }) || COUNTRY_OPTIONS[0];
-  const keywords = document.getElementById("ytKeywords").value
-    .split(",")
-    .map(function(keyword) { return keyword.trim(); })
-    .filter(Boolean);
-  const maxSearches = Number(document.getElementById("ytMaxSearches").value) || 3;
-
   return {
-    nicheLabel: preset.label === "Custom keywords only" ? (keywords[0] || "Custom") : preset.label,
-    country: country,
-    keywords: keywords.slice(0, maxSearches),
-    videoType: document.getElementById("ytVideoType").value,
+    country: COUNTRY_OPTIONS.find(function(c) { return c.code === countryCode; }) || COUNTRY_OPTIONS[0],
+    strictCountry: document.getElementById("ytCountryMatch").value === "strict",
+    videoType: ytState.videoType,
     subsMin: Number(document.getElementById("ytSubsMin").value) || 0,
     subsMax: Number(document.getElementById("ytSubsMax").value) || Infinity,
     activeDays: Number(document.getElementById("ytActiveDays").value) || 30,
+    maxLeads: Number(document.getElementById("ytMaxLeads").value) || 50,
+    maxSearches: Math.max(1, Math.floor((Number(document.getElementById("ytBudget").value) || 1000) / 100)),
     requireEmail: document.getElementById("ytRequireEmail").checked,
     requireInstagram: document.getElementById("ytRequireInstagram").checked,
     requireWhatsapp: document.getElementById("ytRequireWhatsapp").checked,
@@ -164,7 +259,7 @@ function readFinderOptions() {
   };
 }
 
-/* ---------------- API calls ---------------- */
+/* ---------------- API ---------------- */
 
 async function ytFetch(endpoint, params, units) {
   const settings = getSettings();
@@ -176,18 +271,10 @@ async function ytFetch(endpoint, params, units) {
   if (!response.ok) {
     const reason = data.error && data.error.errors && data.error.errors[0] && data.error.errors[0].reason;
     const message = (data.error && data.error.message) || `HTTP ${response.status}`;
-    if (reason === "quotaExceeded" || reason === "dailyLimitExceeded") {
-      throw new Error("Your YouTube API quota for today is used up. It resets at midnight Pacific time.");
-    }
-    if (reason === "keyInvalid" || /API key not valid/i.test(message)) {
-      throw new Error("Your YouTube API key is not valid. Check it in Settings.");
-    }
-    if (/referer|referrer/i.test(message)) {
-      throw new Error("Your API key's website restriction blocks this page. Add this page's address to the key in Google Cloud.");
-    }
-    if (reason === "accessNotConfigured" || /has not been used|is disabled/i.test(message)) {
-      throw new Error("YouTube Data API v3 is not enabled for your key's project. Enable it in Google Cloud, APIs & Services, Library.");
-    }
+    if (reason === "quotaExceeded" || reason === "dailyLimitExceeded") throw new Error("Your YouTube API quota for today is used up. It resets at midnight Pacific time.");
+    if (reason === "keyInvalid" || /API key not valid/i.test(message)) throw new Error("Your YouTube API key is not valid. Check it in Settings.");
+    if (/referer|referrer/i.test(message)) throw new Error("Your API key's website restriction blocks this page. Add this page's address to the key in Google Cloud.");
+    if (reason === "accessNotConfigured" || /has not been used|is disabled/i.test(message)) throw new Error("YouTube Data API v3 is not enabled for your key's project. Enable it in Google Cloud, APIs & Services, Library.");
     throw new Error(`YouTube API error: ${message}`);
   }
   return data;
@@ -195,9 +282,7 @@ async function ytFetch(endpoint, params, units) {
 
 function chunk(list, size) {
   const chunks = [];
-  for (let i = 0; i < list.length; i += size) {
-    chunks.push(list.slice(i, i + size));
-  }
+  for (let i = 0; i < list.length; i += size) chunks.push(list.slice(i, i + size));
   return chunks;
 }
 
@@ -207,52 +292,54 @@ function parseIsoDuration(duration) {
   return (Number(match[1] || 0) * 86400) + (Number(match[2] || 0) * 3600) + (Number(match[3] || 0) * 60) + Number(match[4] || 0);
 }
 
-/* ---------------- Main search ---------------- */
+/* ---------------- Search run ---------------- */
 
 async function runYoutubeFinder() {
   const settings = getSettings();
   if (!settings.youtubeKey) {
-    setText("ytStatus", "Add your free YouTube API key in Settings first (section 9).");
-    document.getElementById("settingsSection").scrollIntoView({ behavior: "smooth" });
+    setStatus("Add your free YouTube API key in Settings first.");
+    goToSection("settingsSection");
     return;
   }
 
   const options = readFinderOptions();
-  if (!options.keywords.length) {
-    setText("ytStatus", "Add at least one search keyword.");
+  const plan = buildSearchPlan(options.maxSearches);
+  if (!plan.length) {
+    setStatus("Pick at least one niche or type your own keywords.");
     return;
   }
   if (options.subsMin > options.subsMax) {
-    setText("ytStatus", "Min subscribers is higher than max subscribers.");
+    setStatus("Min subscribers is higher than max subscribers.");
+    return;
+  }
+  const quotaLeft = YT_DAILY_QUOTA - getQuotaUsed();
+  if (plan.length * 102 > quotaLeft && !confirm(`This run can use about ${plan.length * 102} units and you have about ${Math.max(0, quotaLeft)} left today. Run anyway?`)) {
     return;
   }
 
-  const estimatedUnits = options.keywords.length * 102;
-  if (getQuotaUsed() + estimatedUnits > YT_DAILY_QUOTA) {
-    if (!confirm(`This search needs about ${estimatedUnits} units and you have about ${Math.max(0, YT_DAILY_QUOTA - getQuotaUsed())} left today. Try anyway?`)) {
-      return;
-    }
-  }
-
+  saveFinderPrefs();
   ytState.running = true;
   ytState.stopRequested = false;
   ytState.results = [];
+  setWorkspaceTab("search");
   toggleFinderButtons(true);
-  renderFinderResults();
+  logActivity(`New search: ${plan.length} searches across ${unique(plan.map(function(p) { return p.niche; })).length} niche(s).`);
 
   const publishedAfter = new Date(Date.now() - options.activeDays * 86400000).toISOString();
-  const videosByChannel = new Map();
+  const seenChannels = new Set();
+  const existingKeys = buildExistingKeySet();
+  const totals = { checked: 0, saved: 0, outOfRange: 0, noContact: 0, wrongCountry: 0 };
 
   try {
-    for (let i = 0; i < options.keywords.length; i += 1) {
-      if (ytState.stopRequested) break;
-      const keyword = options.keywords[i];
-      setText("ytStatus", `Searching "${keyword}" (${i + 1} of ${options.keywords.length})...`);
+    for (let i = 0; i < plan.length; i += 1) {
+      if (ytState.stopRequested || ytState.results.length >= options.maxLeads) break;
+      const step = plan[i];
+      setStatus(`Searching "${step.keyword}" (${i + 1} of ${plan.length}) · ${ytState.results.length} leads so far...`);
 
       const params = {
         part: "snippet",
         type: "video",
-        q: keyword,
+        q: options.videoType === "podcast" && !/podcast/i.test(step.keyword) ? `${step.keyword} podcast` : step.keyword,
         maxResults: "50",
         order: "date",
         publishedAfter: publishedAfter,
@@ -260,171 +347,156 @@ async function runYoutubeFinder() {
       };
       if (options.country.code) params.regionCode = options.country.code;
       if (options.country.lang) params.relevanceLanguage = options.country.lang;
-      if (options.videoType !== "any") params.videoDuration = options.videoType;
+      if (["short", "medium", "long"].includes(options.videoType)) params.videoDuration = options.videoType;
+      if (options.videoType === "podcast") params.videoDuration = "long";
 
       const data = await ytFetch("search", params, 100);
+      const videosByChannel = new Map();
       (data.items || []).forEach(function(item) {
         const channelId = item.snippet && item.snippet.channelId;
         const videoId = item.id && item.id.videoId;
         if (!channelId || !videoId) return;
-        if (!videosByChannel.has(channelId)) {
-          videosByChannel.set(channelId, []);
-        }
-        const list = videosByChannel.get(channelId);
-        if (!list.some(function(video) { return video.videoId === videoId; })) {
-          list.push({
-            videoId: videoId,
-            title: decodeHtmlEntities(item.snippet.title || ""),
-            publishedAt: item.snippet.publishedAt,
-            keyword: keyword
-          });
-        }
-      });
-    }
-
-    const existingKeys = buildExistingKeySet();
-    const channelIds = Array.from(videosByChannel.keys()).filter(function(id) {
-      return !existingKeys.has("yt:" + id);
-    });
-    const alreadySaved = videosByChannel.size - channelIds.length;
-
-    setText("ytStatus", `Checking ${channelIds.length} channels...`);
-    const channels = [];
-    for (const ids of chunk(channelIds, 50)) {
-      if (ytState.stopRequested) break;
-      const data = await ytFetch("channels", { part: "snippet,statistics", id: ids.join(","), maxResults: "50" }, 1);
-      channels.push(...(data.items || []));
-    }
-
-    // Filter by subscriber range before spending units on video details.
-    const inRange = channels.filter(function(channel) {
-      const stats = channel.statistics || {};
-      if (stats.hiddenSubscriberCount) return options.includeHidden;
-      const subs = Number(stats.subscriberCount || 0);
-      return subs >= options.subsMin && subs <= options.subsMax;
-    });
-
-    const latestVideoIds = inRange.map(function(channel) {
-      return getLatestVideo(videosByChannel.get(channel.id)).videoId;
-    });
-    const videoDetails = new Map();
-    for (const ids of chunk(latestVideoIds, 50)) {
-      if (ytState.stopRequested) break;
-      const data = await ytFetch("videos", { part: "contentDetails,statistics", id: ids.join(","), maxResults: "50" }, 1);
-      (data.items || []).forEach(function(video) {
-        videoDetails.set(video.id, {
-          seconds: parseIsoDuration(video.contentDetails && video.contentDetails.duration),
-          views: Number((video.statistics && video.statistics.viewCount) || 0)
+        if (!videosByChannel.has(channelId)) videosByChannel.set(channelId, []);
+        videosByChannel.get(channelId).push({
+          videoId: videoId,
+          title: decodeHtmlEntities(item.snippet.title || ""),
+          publishedAt: item.snippet.publishedAt
         });
       });
+
+      const newIds = Array.from(videosByChannel.keys()).filter(function(id) {
+        if (seenChannels.has(id)) return false;
+        seenChannels.add(id);
+        if (existingKeys.has("yt:" + id)) {
+          totals.saved += 1;
+          return false;
+        }
+        return true;
+      });
+
+      const found = await processChannels(newIds, videosByChannel, step, options, totals);
+      ytState.results = ytState.results.concat(found);
+      logActivity(`"${step.keyword}": ${videosByChannel.size} channels, ${found.length} new lead${found.length === 1 ? "" : "s"}.`);
+      renderWorkspace();
     }
 
-    const results = inRange.map(function(channel) {
-      return buildChannelResult(channel, videosByChannel.get(channel.id), videoDetails, options);
-    }).filter(function(result) {
-      return passesContactFilter(result, options);
-    }).sort(function(a, b) {
-      return b.matchScore - a.matchScore;
-    });
-
-    ytState.results = results;
-    renderFinderResults();
-
-    const stoppedNote = ytState.stopRequested ? " (stopped early)" : "";
-    const outOfRange = channels.length - inRange.length;
-    const noContact = inRange.length - results.length;
-    setText("ytStatus", `Found ${results.length} matching channel${results.length === 1 ? "" : "s"}${stoppedNote}. Checked ${channels.length}: ${alreadySaved} already in your leads, ${outOfRange} outside your subscriber range, ${noContact} without the contacts you asked for.`);
+    ytState.results = sortLeads(ytState.results, "match").slice(0, options.maxLeads);
+    renderWorkspace();
+    const stopped = ytState.stopRequested ? " Stopped early." : "";
+    setStatus(`Found ${ytState.results.length} lead${ytState.results.length === 1 ? "" : "s"}.${stopped} Checked ${totals.checked} channels: ${totals.saved} already saved, ${totals.outOfRange} outside your subscriber range, ${totals.noContact} without the contacts you asked for${options.strictCountry ? `, ${totals.wrongCountry} in another country` : ""}.`);
+    logActivity(`Done: ${ytState.results.length} leads.`);
   } catch (error) {
-    setText("ytStatus", error.message);
-    renderFinderResults();
+    setStatus(error.message);
+    logActivity(`Error: ${error.message}`);
+    renderWorkspace();
   } finally {
     ytState.running = false;
     toggleFinderButtons(false);
   }
 }
 
-function getLatestVideo(videos) {
-  return (videos || []).slice().sort(function(a, b) {
-    return new Date(b.publishedAt) - new Date(a.publishedAt);
-  })[0] || {};
+async function processChannels(channelIds, videosByChannel, step, options, totals) {
+  if (!channelIds.length) return [];
+  const channels = [];
+  for (const ids of chunk(channelIds, 50)) {
+    const data = await ytFetch("channels", { part: "snippet,statistics", id: ids.join(","), maxResults: "50" }, 1);
+    channels.push(...(data.items || []));
+  }
+  totals.checked += channels.length;
+
+  const inRange = channels.filter(function(channel) {
+    const stats = channel.statistics || {};
+    const country = (channel.snippet && channel.snippet.country) || "";
+    if (options.strictCountry && options.country.code && country !== options.country.code) {
+      totals.wrongCountry += 1;
+      return false;
+    }
+    if (!options.strictCountry && options.country.code && country && country !== options.country.code) {
+      totals.wrongCountry += 1;
+      return false;
+    }
+    const ok = stats.hiddenSubscriberCount
+      ? options.includeHidden
+      : Number(stats.subscriberCount || 0) >= options.subsMin && Number(stats.subscriberCount || 0) <= options.subsMax;
+    if (!ok) totals.outOfRange += 1;
+    return ok;
+  });
+
+  const videoDetails = new Map();
+  const latestIds = inRange.map(function(channel) { return getLatestVideo(videosByChannel.get(channel.id)).videoId; }).filter(Boolean);
+  for (const ids of chunk(latestIds, 50)) {
+    const data = await ytFetch("videos", { part: "contentDetails,statistics", id: ids.join(","), maxResults: "50" }, 1);
+    (data.items || []).forEach(function(video) {
+      videoDetails.set(video.id, {
+        seconds: parseIsoDuration(video.contentDetails && video.contentDetails.duration),
+        views: Number((video.statistics && video.statistics.viewCount) || 0)
+      });
+    });
+  }
+
+  return inRange.map(function(channel) {
+    return buildChannelResult(channel, videosByChannel.get(channel.id), videoDetails, step, options);
+  }).filter(function(result) {
+    const ok = passesContactFilter(result, options);
+    if (!ok) totals.noContact += 1;
+    return ok;
+  });
 }
 
-function buildChannelResult(channel, videos, videoDetails, options) {
+function getLatestVideo(videos) {
+  return (videos || []).slice().sort(function(a, b) { return new Date(b.publishedAt) - new Date(a.publishedAt); })[0] || {};
+}
+
+function buildChannelResult(channel, videos, videoDetails, step, options) {
   const snippet = channel.snippet || {};
   const stats = channel.statistics || {};
   const description = snippet.description || "";
   const contacts = extractContacts(description);
   const latest = getLatestVideo(videos);
   const details = videoDetails.get(latest.videoId) || {};
-  const subs = stats.hiddenSubscriberCount ? null : Number(stats.subscriberCount || 0);
-  const videoCount = Number(stats.videoCount || 0);
-  const daysSinceUpload = latest.publishedAt ? Math.max(0, (Date.now() - new Date(latest.publishedAt)) / 86400000) : 999;
-  const uploadsInWindow = (videos || []).length;
   const handle = snippet.customUrl ? (snippet.customUrl.startsWith("@") ? snippet.customUrl : "@" + snippet.customUrl) : "";
-  const channelUrl = handle ? `https://www.youtube.com/${handle}` : `https://www.youtube.com/channel/${channel.id}`;
 
   const result = {
     channelId: channel.id,
     title: decodeHtmlEntities(snippet.title || "Untitled channel"),
     handle: handle,
-    channelUrl: channelUrl,
-    country: snippet.country || options.country.code || "",
+    channelUrl: handle ? `https://www.youtube.com/${handle}` : `https://www.youtube.com/channel/${channel.id}`,
+    country: snippet.country || "",
     description: description,
-    subscribers: subs,
-    videoCount: videoCount,
+    subscribers: stats.hiddenSubscriberCount ? null : Number(stats.subscriberCount || 0),
+    videoCount: Number(stats.videoCount || 0),
     latestTitle: latest.title || "",
     latestVideoId: latest.videoId || "",
     latestPublishedAt: latest.publishedAt || "",
     latestSeconds: details.seconds || 0,
     latestViews: details.views ?? null,
-    daysSinceUpload: daysSinceUpload,
-    uploadsInWindow: uploadsInWindow,
+    daysSinceUpload: latest.publishedAt ? Math.max(0, (Date.now() - new Date(latest.publishedAt)) / 86400000) : 999,
+    uploadsInWindow: (videos || []).length,
     email: contacts.emails[0] || "",
     instagram: contacts.instagram[0] || "",
     phone: contacts.phones[0] || "",
     linkedin: contacts.linkedin[0] || "",
     website: contacts.websites[0] || contacts.linktree[0] || "",
     firstName: guessFirstName(description),
-    nicheLabel: options.nicheLabel,
-    keywordsMatched: unique((videos || []).map(function(video) { return video.keyword; }))
+    nicheLabel: step.niche,
+    keyword: step.keyword
   };
-
-  result.matchScore = scoreChannel(result, options);
+  result.matchScore = scoreChannel(result, step.keyword);
   return result;
 }
 
-function scoreChannel(result, options) {
-  let score = 0;
-
-  // In the chosen subscriber range (or hidden but allowed).
-  score += result.subscribers === null ? 12 : 25;
-
-  // Recently active.
+function scoreChannel(result, keyword) {
+  let score = result.subscribers === null ? 12 : 25;
   const days = result.daysSinceUpload;
-  if (days <= 3) score += 20;
-  else if (days <= 7) score += 16;
-  else if (days <= 14) score += 12;
-  else if (days <= 30) score += 8;
-  else score += 4;
-
-  // Consistency: several uploads found in the window, and a real back catalogue.
-  if (result.uploadsInWindow >= 3) score += 10;
-  else if (result.uploadsInWindow === 2) score += 6;
-  else score += 3;
-  if (result.videoCount >= 20) score += 5;
-  else if (result.videoCount >= 8) score += 3;
-
-  // Reachable.
+  score += days <= 3 ? 20 : days <= 7 ? 16 : days <= 14 ? 12 : days <= 30 ? 8 : 4;
+  score += result.uploadsInWindow >= 3 ? 10 : result.uploadsInWindow === 2 ? 6 : 3;
+  score += result.videoCount >= 20 ? 5 : result.videoCount >= 8 ? 3 : 0;
   if (result.email) score += 25;
   if (result.instagram) score += 8;
   if (result.phone) score += 7;
   if (!result.email && result.website) score += 4;
-
-  // Relevance: niche words in the channel name or description.
   const haystack = (result.title + " " + result.description).toLowerCase();
-  const nicheWords = options.keywords.join(" ").toLowerCase().split(/\s+/).filter(function(word) { return word.length > 3; });
-  if (nicheWords.some(function(word) { return haystack.includes(word); })) score += 5;
-
+  if (String(keyword).toLowerCase().split(/\s+/).some(function(word) { return word.length > 3 && haystack.includes(word); })) score += 5;
   return Math.max(0, Math.min(100, score));
 }
 
@@ -439,10 +511,7 @@ function passesContactFilter(result, options) {
 function guessFirstName(description) {
   const match = /\b(?:I'm|I am|my name is|hi,? i'm|hey,? i'm)\s+([A-Z][a-z]{1,15})\b/.exec(String(description || ""));
   const blocked = ["a", "an", "the", "just", "not", "here", "so", "very", "your", "passionate", "currently", "always"];
-  if (match && !blocked.includes(match[1].toLowerCase())) {
-    return match[1];
-  }
-  return "";
+  return match && !blocked.includes(match[1].toLowerCase()) ? match[1] : "";
 }
 
 function decodeHtmlEntities(text) {
@@ -461,62 +530,15 @@ function describeDuration(seconds) {
 function describeDaysAgo(days) {
   if (days < 1) return "today";
   if (days < 2) return "yesterday";
+  if (days > 900) return "";
   return `${Math.floor(days)} days ago`;
 }
 
-/* ---------------- Rendering ---------------- */
-
-function renderFinderResults() {
-  const wrap = document.getElementById("ytResultsWrap");
-  const body = document.getElementById("ytResultsBody");
-  body.innerHTML = "";
-
-  if (!ytState.results.length) {
-    wrap.style.display = "none";
-    return;
-  }
-
-  wrap.style.display = "block";
-  setText("ytResultCount", `${ytState.results.length} results`);
-
-  ytState.results.forEach(function(result, index) {
-    const scoreClass = result.matchScore >= 75 ? "match-pill match-high" : (result.matchScore >= 50 ? "match-pill match-mid" : "match-pill");
-    const latestUrl = result.latestVideoId ? `https://www.youtube.com/watch?v=${encodeURIComponent(result.latestVideoId)}` : "";
-    const contactChips = renderContactChips({
-      email: result.email,
-      instagram: result.instagram,
-      phone: result.phone,
-      linkedin: result.linkedin,
-      extraWebsite: result.website
-    }) || '<span class="muted-small">No public contact</span>';
-
-    const row = document.createElement("tr");
-    row.innerHTML = `
-      <td><input type="checkbox" class="yt-result-check" data-index="${index}" aria-label="Select ${escapeHtml(result.title)}" /></td>
-      <td><span class="${scoreClass}">${result.matchScore}</span></td>
-      <td class="channel-cell">
-        <strong><a class="table-link" href="${escapeHtml(result.channelUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(result.title)}</a></strong>
-        <small>${escapeHtml(result.handle)}${result.country ? " · " + escapeHtml(result.country) : ""}${result.firstName ? " · " + escapeHtml(result.firstName) : ""}</small>
-      </td>
-      <td>${result.subscribers === null ? '<span class="muted-small">hidden</span>' : escapeHtml(formatNumber(result.subscribers))}</td>
-      <td>${escapeHtml(formatNumber(result.videoCount))}<div class="muted-small">${result.uploadsInWindow} recent</div></td>
-      <td>
-        ${latestUrl ? `<a class="table-link" href="${escapeHtml(latestUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(result.latestTitle.slice(0, 70))}</a>` : ""}
-        <div class="muted-small">${escapeHtml(describeDaysAgo(result.daysSinceUpload))}${result.latestSeconds ? " · " + escapeHtml(describeDuration(result.latestSeconds)) : ""}${result.latestViews !== null ? " · " + escapeHtml(formatNumber(result.latestViews)) + " views" : ""}</div>
-      </td>
-      <td>${contactChips}</td>
-      <td><button class="small-button" type="button" data-save-index="${index}">Save</button></td>
-    `;
-    body.appendChild(row);
-  });
-}
+/* ---------------- Workspace (stats, tabs, list) ---------------- */
 
 function resultToLead(result) {
   const perWeek = result.uploadsInWindow / Math.max(1, (Number(document.getElementById("ytActiveDays").value) || 30) / 7);
-  const postingFrequency = perWeek >= 5 ? "Daily" : (perWeek >= 0.9 ? "Weekly" : "Monthly");
-  const latestUrl = result.latestVideoId ? `https://www.youtube.com/watch?v=${result.latestVideoId}` : "";
   const subsText = result.subscribers === null ? "hidden subscriber count" : `${formatNumber(result.subscribers)} subscribers`;
-
   return {
     name: result.title,
     niche: result.nicheLabel,
@@ -525,7 +547,7 @@ function resultToLead(result) {
     contact: result.firstName,
     email: result.email,
     phone: result.phone,
-    postingFrequency: postingFrequency,
+    postingFrequency: perWeek >= 5 ? "Daily" : perWeek >= 0.9 ? "Weekly" : "Monthly",
     hasVideoContent: "Yes",
     easyToContact: result.email ? "Yes" : "No",
     decisionMakerVisible: "Yes",
@@ -540,7 +562,7 @@ function resultToLead(result) {
     videoCount: result.videoCount,
     lastUploadAt: result.latestPublishedAt,
     latestVideoTitle: result.latestTitle,
-    latestVideoUrl: latestUrl,
+    latestVideoUrl: result.latestVideoId ? `https://www.youtube.com/watch?v=${result.latestVideoId}` : "",
     latestVideoSeconds: result.latestSeconds,
     latestVideoViews: result.latestViews === null ? "" : result.latestViews,
     bio: result.description,
@@ -548,48 +570,280 @@ function resultToLead(result) {
   };
 }
 
-function saveFinderResults(indexes) {
-  const selected = indexes.map(function(index) { return ytState.results[index]; }).filter(Boolean);
-  if (!selected.length) {
-    setText("ytStatus", "Tick at least one channel to save.");
+/* One shape for both search results and saved leads, so one renderer works. */
+function leadToRow(lead) {
+  const days = lead.lastUploadAt ? (Date.now() - new Date(lead.lastUploadAt)) / 86400000 : 999;
+  return {
+    key: lead.id,
+    saved: true,
+    title: lead.name,
+    url: safeUrl(lead.channelUrl || lead.website || lead.linkedin),
+    sub: [lead.source, lead.niche, lead.city].filter(Boolean).join(" · "),
+    subscribers: lead.subscribers === "" || lead.subscribers === undefined ? null : Number(lead.subscribers),
+    videoCount: lead.videoCount,
+    latestTitle: lead.latestVideoTitle || "",
+    latestUrl: lead.latestVideoUrl || "",
+    daysSinceUpload: days,
+    latestSeconds: lead.latestVideoSeconds,
+    latestViews: lead.latestVideoViews === "" ? null : lead.latestVideoViews,
+    score: Number(lead.score || 0),
+    status: lead.status,
+    contacts: lead,
+    searchText: [lead.name, lead.email, lead.niche, lead.instagram, lead.source, lead.notes].join(" ").toLowerCase()
+  };
+}
+
+function resultToRow(result, index) {
+  return {
+    key: "r" + index,
+    index: index,
+    saved: false,
+    title: result.title,
+    url: result.channelUrl,
+    sub: [result.handle, result.nicheLabel, result.country, result.firstName ? `Name: ${result.firstName}` : ""].filter(Boolean).join(" · "),
+    subscribers: result.subscribers,
+    videoCount: result.videoCount,
+    latestTitle: result.latestTitle,
+    latestUrl: result.latestVideoId ? `https://www.youtube.com/watch?v=${encodeURIComponent(result.latestVideoId)}` : "",
+    daysSinceUpload: result.daysSinceUpload,
+    latestSeconds: result.latestSeconds,
+    latestViews: result.latestViews,
+    uploadsInWindow: result.uploadsInWindow,
+    score: result.matchScore,
+    contacts: { email: result.email, instagram: result.instagram, phone: result.phone, linkedin: result.linkedin, extraWebsite: result.website },
+    searchText: [result.title, result.handle, result.email, result.instagram, result.nicheLabel, result.keyword].join(" ").toLowerCase()
+  };
+}
+
+function sortLeads(list, mode) {
+  const copy = list.slice();
+  const subs = function(item) { return item.subscribers === null || item.subscribers === undefined || item.subscribers === "" ? -1 : Number(item.subscribers); };
+  const score = function(item) { return Number(item.matchScore ?? item.score ?? 0); };
+  if (mode === "subsDesc") copy.sort(function(a, b) { return subs(b) - subs(a); });
+  else if (mode === "subsAsc") copy.sort(function(a, b) { return subs(a) - subs(b); });
+  else if (mode === "recent") copy.sort(function(a, b) { return (a.daysSinceUpload ?? 999) - (b.daysSinceUpload ?? 999); });
+  else copy.sort(function(a, b) { return score(b) - score(a); });
+  return copy;
+}
+
+const CONTACTED_STATUSES = ["Queued", "Contacted", "Replied", "Won"];
+
+function getWorkspaceRows() {
+  const filter = document.getElementById("wsSearch").value.trim().toLowerCase();
+  let rows;
+  if (ytState.tab === "search") {
+    rows = ytState.results.map(resultToRow);
+  } else {
+    rows = leads.filter(function(lead) {
+      return ytState.tab === "contacted" ? CONTACTED_STATUSES.includes(lead.status) : !CONTACTED_STATUSES.includes(lead.status);
+    }).map(getScoredLead).map(leadToRow);
+  }
+  if (filter) rows = rows.filter(function(row) { return row.searchText.includes(filter); });
+  return sortLeads(rows, document.getElementById("wsSort").value);
+}
+
+function setWorkspaceTab(tab) {
+  ytState.tab = tab;
+  document.querySelectorAll(".ws-tab").forEach(function(button) {
+    const active = button.dataset.tab === tab;
+    button.classList.toggle("active", active);
+    button.setAttribute("aria-selected", String(active));
+  });
+  renderWorkspace();
+}
+
+function renderWorkspace() {
+  const rows = getWorkspaceRows();
+  const has = function(test) { return rows.filter(test).length; };
+  setText("wsStatLeads", rows.length);
+  setText("wsStatEmail", has(function(row) { return String(row.contacts.email || "").includes("@"); }));
+  setText("wsStatInstagram", has(function(row) { return row.contacts.instagram; }));
+  setText("wsStatPhone", has(function(row) { return row.contacts.phone; }));
+
+  setText("wsCountSearch", ytState.results.length);
+  setText("wsCountSaved", leads.filter(function(lead) { return !CONTACTED_STATUSES.includes(lead.status); }).length);
+  setText("wsCountContacted", leads.filter(function(lead) { return CONTACTED_STATUSES.includes(lead.status); }).length);
+  setText("tabCountLeads", leads.length);
+
+  document.getElementById("wsSaveAllBtn").hidden = ytState.tab !== "search";
+
+  const list = document.getElementById("wsList");
+  if (!rows.length) {
+    const emptyText = ytState.tab === "search"
+      ? (ytState.running ? "Searching... leads show up here as they're found." : "Pick one or more niches and a country on the left, then press Find leads. Leads show up here as they're found, and you can save them or send them to your Google Sheet in one click.")
+      : (ytState.tab === "saved" ? "No saved leads yet. Save leads from a search, or capture them with the browser extension." : "Nobody contacted yet. Queue emails in Email Outreach, or mark leads as contacted here.");
+    list.innerHTML = `
+      <div class="empty-hero">
+        <svg class="empty-bars" viewBox="0 0 120 64" aria-hidden="true">
+          ${[0, 1, 2, 3, 4, 5, 6, 7].map(function(i) { return `<rect x="${8 + i * 13}" y="${56 - (8 + i * 6.5)}" width="8" height="${8 + i * 6.5}" rx="2" fill="url(#barGrad)" opacity="${0.35 + i * 0.09}"/>`; }).join("")}
+          <defs><linearGradient id="barGrad" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#1e44d8"/><stop offset="1" stop-color="#7d9bff"/></linearGradient></defs>
+        </svg>
+        <h3>${ytState.tab === "search" ? "Find your next clients" : ytState.tab === "saved" ? "Your saved leads live here" : "Your contacted leads live here"}</h3>
+        <p>${escapeHtml(emptyText)}</p>
+      </div>`;
     return;
   }
+
+  list.innerHTML = rows.slice(0, 300).map(renderLeadRow).join("");
+}
+
+function renderLeadRow(row) {
+  const scoreClass = row.score >= 75 ? "match-high" : row.score >= 50 ? "match-mid" : "";
+  const chips = renderContactChips(row.contacts) || '<span class="muted-small">No public contact</span>';
+  const facts = [
+    row.subscribers === null || row.subscribers === undefined || Number.isNaN(row.subscribers) ? "" : `<strong>${escapeHtml(formatNumber(row.subscribers))}</strong> subs`,
+    row.videoCount ? `${escapeHtml(formatNumber(row.videoCount))} videos` : "",
+    row.uploadsInWindow ? `${row.uploadsInWindow} recent` : ""
+  ].filter(Boolean).join(" · ");
+  const latestMeta = [describeDaysAgo(row.daysSinceUpload), describeDuration(row.latestSeconds), row.latestViews !== null && row.latestViews !== undefined && row.latestViews !== "" ? `${formatNumber(row.latestViews)} views` : ""].filter(Boolean).join(" · ");
+
+  let actions;
+  if (!row.saved) {
+    actions = `<button class="small-button" type="button" data-save="${row.index}">Save</button>`;
+  } else if (CONTACTED_STATUSES.includes(row.status)) {
+    actions = `<span class="state-pill state-sent">${escapeHtml(row.status)}</span>`;
+  } else {
+    actions = `<button class="secondary small-button" type="button" data-contacted="${escapeHtml(row.key)}">Mark contacted</button>`;
+  }
+
+  return `
+    <article class="lead-row">
+      <div class="lead-score"><span class="match-pill ${scoreClass}">${escapeHtml(row.score)}</span></div>
+      <div class="lead-main">
+        <div class="lead-title">${row.url ? `<a href="${escapeHtml(row.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(row.title)}</a>` : escapeHtml(row.title)}</div>
+        <div class="lead-sub">${escapeHtml(row.sub)}</div>
+        ${facts ? `<div class="lead-facts">${facts}</div>` : ""}
+        ${row.latestTitle ? `<div class="lead-latest">Latest: ${row.latestUrl ? `<a href="${escapeHtml(row.latestUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(row.latestTitle.slice(0, 90))}</a>` : escapeHtml(row.latestTitle.slice(0, 90))}${latestMeta ? ` <span>${escapeHtml(latestMeta)}</span>` : ""}</div>` : ""}
+        <div class="lead-chips">${chips}</div>
+      </div>
+      <div class="lead-actions">${actions}</div>
+    </article>`;
+}
+
+function saveResultsByIndex(indexes) {
+  const selected = indexes.map(function(index) { return ytState.results[index]; }).filter(Boolean);
+  if (!selected.length) return;
   const outcome = importExternalLeads(selected.map(resultToLead));
   const savedIds = new Set(selected.map(function(result) { return result.channelId; }));
   ytState.results = ytState.results.filter(function(result) { return !savedIds.has(result.channelId); });
-  renderFinderResults();
-  setText("ytStatus", `Saved ${outcome.added} lead${outcome.added === 1 ? "" : "s"}${outcome.skipped ? `, skipped ${outcome.skipped} already saved` : ""}. They are in Saved Leads and ready for Email Outreach.`);
+  renderWorkspace();
+  setStatus(`Saved ${outcome.added} lead${outcome.added === 1 ? "" : "s"}${outcome.skipped ? `, ${outcome.skipped} were already saved` : ""}. Find them under Saved, in My Leads, and in Email Outreach.`);
+  logActivity(`Saved ${outcome.added} lead(s).`);
+}
+
+function downloadWorkspaceCsv() {
+  if (ytState.tab !== "search") {
+    exportCsv();
+    return;
+  }
+  if (!ytState.results.length) {
+    alert("No search results to download yet.");
+    return;
+  }
+  const headers = ["Channel", "Handle", "Channel URL", "Niche", "Country", "Subscribers", "Videos", "Latest Video", "Days Since Upload", "Email", "Instagram", "WhatsApp / Phone", "LinkedIn", "Website", "First Name", "Match Score"];
+  const rows = ytState.results.map(function(r) {
+    return [r.title, r.handle, r.channelUrl, r.nicheLabel, r.country, r.subscribers ?? "hidden", r.videoCount, r.latestTitle, Math.floor(r.daysSinceUpload), r.email, r.instagram, r.phone, r.linkedin, r.website, r.firstName, r.matchScore].map(escapeCsvValue).join(",");
+  });
+  const blob = new Blob([[headers.map(escapeCsvValue).join(",")].concat(rows).join("\n")], { type: "text/csv;charset=utf-8;" });
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(blob);
+  link.download = `youtube-leads-${new Date().toISOString().slice(0, 10)}.csv`;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
 }
 
 function toggleFinderButtons(running) {
   document.getElementById("ytFindBtn").disabled = running;
+  document.getElementById("ytFindBtn").textContent = running ? "Searching..." : "Find leads";
   document.getElementById("ytStopBtn").disabled = !running;
 }
 
 /* ---------------- Wiring ---------------- */
 
+document.getElementById("ytNicheChips").addEventListener("click", function(event) {
+  const chip = event.target.closest("[data-niche]");
+  if (!chip) return;
+  const id = chip.dataset.niche;
+  if (ytState.selectedNiches.has(id)) ytState.selectedNiches.delete(id);
+  else ytState.selectedNiches.add(id);
+  renderNicheChips();
+  saveFinderPrefs();
+});
+document.getElementById("ytNicheFilter").addEventListener("input", renderNicheChips);
+document.getElementById("ytToggleNiches").addEventListener("click", function() {
+  ytState.showAllNiches = !ytState.showAllNiches;
+  renderNicheChips();
+});
+document.getElementById("ytClearNiches").addEventListener("click", function() {
+  ytState.selectedNiches.clear();
+  renderNicheChips();
+  saveFinderPrefs();
+});
+document.getElementById("ytVideoTypeChips").addEventListener("click", function(event) {
+  const chip = event.target.closest("[data-type]");
+  if (!chip) return;
+  ytState.videoType = ytState.videoType === chip.dataset.type ? "" : chip.dataset.type;
+  renderVideoTypeChips();
+  saveFinderPrefs();
+});
+document.getElementById("ytSubsPresets").addEventListener("click", function(event) {
+  const chip = event.target.closest("[data-min]");
+  if (!chip) return;
+  document.getElementById("ytSubsMin").value = chip.dataset.min;
+  document.getElementById("ytSubsMax").value = chip.dataset.max;
+  saveFinderPrefs();
+});
+["ytKeywords", "ytCountry", "ytCountryMatch", "ytSubsMin", "ytSubsMax", "ytActiveDays", "ytMaxLeads", "ytBudget"].forEach(function(id) {
+  document.getElementById(id).addEventListener("change", saveFinderPrefs);
+});
 document.getElementById("ytFindBtn").addEventListener("click", runYoutubeFinder);
 document.getElementById("ytStopBtn").addEventListener("click", function() {
   ytState.stopRequested = true;
-  setText("ytStatus", "Stopping after the current request...");
-});
-document.getElementById("ytCheckAll").addEventListener("change", function(event) {
-  document.querySelectorAll(".yt-result-check").forEach(function(box) { box.checked = event.target.checked; });
-});
-document.getElementById("ytSelectAllBtn").addEventListener("click", function() {
-  document.querySelectorAll(".yt-result-check").forEach(function(box) { box.checked = true; });
-  document.getElementById("ytCheckAll").checked = true;
-});
-document.getElementById("ytSaveSelectedBtn").addEventListener("click", function() {
-  const indexes = Array.from(document.querySelectorAll(".yt-result-check:checked")).map(function(box) { return Number(box.dataset.index); });
-  saveFinderResults(indexes);
-  document.getElementById("ytCheckAll").checked = false;
-});
-document.getElementById("ytResultsBody").addEventListener("click", function(event) {
-  const button = event.target.closest("[data-save-index]");
-  if (button) {
-    saveFinderResults([Number(button.dataset.saveIndex)]);
-  }
+  setStatus("Stopping after the current search...");
 });
 
+document.querySelector(".ws-tabs").addEventListener("click", function(event) {
+  const tab = event.target.closest(".ws-tab");
+  if (tab) setWorkspaceTab(tab.dataset.tab);
+});
+document.getElementById("wsSearch").addEventListener("input", renderWorkspace);
+document.getElementById("wsSort").addEventListener("change", renderWorkspace);
+document.getElementById("wsSaveAllBtn").addEventListener("click", function() {
+  if (!ytState.results.length) {
+    setStatus("No search results to save yet.");
+    return;
+  }
+  saveResultsByIndex(ytState.results.map(function(result, index) { return index; }));
+});
+document.getElementById("wsSheetBtn").addEventListener("click", sendLeadsToSheet);
+document.getElementById("wsCsvBtn").addEventListener("click", downloadWorkspaceCsv);
+document.getElementById("wsClearBtn").addEventListener("click", function() {
+  if (ytState.tab !== "search") {
+    setStatus("Clear list only clears search results. Manage saved leads in My Leads.");
+    return;
+  }
+  ytState.results = [];
+  renderWorkspace();
+  setStatus("Search results cleared.");
+});
+document.getElementById("wsList").addEventListener("click", function(event) {
+  const save = event.target.closest("[data-save]");
+  if (save) {
+    saveResultsByIndex([Number(save.dataset.save)]);
+    return;
+  }
+  const contacted = event.target.closest("[data-contacted]");
+  if (contacted) {
+    const lead = leads.find(function(item) { return item.id === contacted.dataset.contacted; });
+    if (lead) {
+      lead.status = "Contacted";
+      saveLeads();
+      renderLeads();
+    }
+  }
+});
+document.addEventListener("velh:leads-changed", renderWorkspace);
+
 populateFinderForm();
+renderWorkspace();

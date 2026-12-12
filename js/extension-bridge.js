@@ -7,6 +7,10 @@
 
 const EXTENSION_SOURCE = "velh-extension";
 const PAGE_SOURCE = "velh-page";
+function setExtensionStatus(text) {
+  document.querySelectorAll(".extension-status-text").forEach(function(element) { element.textContent = text; });
+}
+
 const ALLOWED_CAPTURE_SOURCES = ["Instagram", "LinkedIn", "Google", "YouTube", "Website"];
 
 function cleanCapturedString(value, maxLength) {
@@ -43,7 +47,7 @@ window.addEventListener("message", function(event) {
   }
 
   if (event.data.type === "VELH_HELLO") {
-    setText("extensionStatus", `connected (version ${cleanCapturedString(event.data.version, 20) || "unknown"})`);
+    setExtensionStatus(`connected (version ${cleanCapturedString(event.data.version, 20) || "unknown"})`);
     return;
   }
 
@@ -52,7 +56,7 @@ window.addEventListener("message", function(event) {
     const ids = captured.map(function(item) { return cleanCapturedString(item.captureId, 80); }).filter(Boolean);
     const outcome = importExternalLeads(captured.map(capturedToLead));
     window.postMessage({ source: PAGE_SOURCE, type: "VELH_ACK", ids: ids }, window.location.origin === "null" ? "*" : window.location.origin);
-    setText("extensionStatus", `connected · imported ${outcome.added} new lead${outcome.added === 1 ? "" : "s"}${outcome.skipped ? `, ${outcome.skipped} already saved` : ""}`);
+    setExtensionStatus(`connected · imported ${outcome.added} new lead${outcome.added === 1 ? "" : "s"}${outcome.skipped ? `, ${outcome.skipped} already saved` : ""}`);
   }
 });
 

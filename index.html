@@ -15,22 +15,28 @@ Users may use the hosted tool for personal lead research, but may not copy, modi
   <title>Video Editing Lead Hunter v1.7</title>
   <style>
     :root {
-      --bg: #f4f6fd;
-      --card: #ffffff;
-      --text: #1f2937;
-      --muted: #6b7280;
-      --border: #d9dee8;
-      --primary: #1f45c8;
-      --primary-dark: #15318f;
-      --royal-deep: #0b1d5e;
-      --royal-tint: #e3e9ff;
-      --royal-line: #c3cffb;
-      --danger: #dc2626;
-      --danger-dark: #b91c1c;
-      --success: #16a34a;
-      --soft-blue: #eef2ff;
-      --soft-green: #ecfdf5;
-      --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+      color-scheme: dark;
+      --bg: #03050d;
+      --card: #0a1022;
+      --surface-2: #0d152c;
+      --surface-3: #141e3b;
+      --surface-4: #1c2950;
+      --text: #e8ecff;
+      --muted: #8e9ac0;
+      --border: #19244a;
+      --border-strong: #2a3a70;
+      --primary: #2f5bff;
+      --primary-dark: #1e44d8;
+      --accent-text: #93acff;
+      --royal-deep: #050a1f;
+      --royal-tint: rgba(47, 91, 255, 0.16);
+      --royal-line: rgba(47, 91, 255, 0.42);
+      --danger: #e5484d;
+      --danger-dark: #c93a3f;
+      --success: #3ddc84;
+      --soft-blue: rgba(47, 91, 255, 0.1);
+      --soft-green: rgba(61, 220, 132, 0.1);
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
       --radius: 14px;
     }
 
@@ -93,7 +99,7 @@ Users may use the hosted tool for personal lead research, but may not copy, modi
     .version-pill {
       padding: 6px 10px;
       background: var(--royal-tint);
-      color: var(--primary-dark);
+      color: var(--accent-text);
       font-size: 13px;
     }
 
@@ -149,7 +155,7 @@ Users may use the hosted tool for personal lead research, but may not copy, modi
       border: 1px solid var(--border);
       border-radius: 10px;
       font-size: 15px;
-      background: white;
+      background: var(--card);
       color: var(--text);
     }
 
@@ -204,12 +210,12 @@ Users may use the hosted tool for personal lead research, but may not copy, modi
     }
 
     button.secondary {
-      background: #e5e7eb;
-      color: #111827;
+      background: var(--surface-3);
+      color: var(--text);
     }
 
     button.secondary:hover {
-      background: #d1d5db;
+      background: var(--surface-4);
     }
 
     button.danger {
@@ -247,7 +253,7 @@ Users may use the hosted tool for personal lead research, but may not copy, modi
     }
 
     .summary-item {
-      background: white;
+      background: var(--card);
       border: 1px solid var(--royal-tint);
       border-radius: 10px;
       padding: 10px;
@@ -281,7 +287,7 @@ Users may use the hosted tool for personal lead research, but may not copy, modi
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 12px;
-      background: #f9fafb;
+      background: var(--surface-2);
     }
 
     .search-item strong {
@@ -315,7 +321,7 @@ Users may use the hosted tool for personal lead research, but may not copy, modi
       width: 100%;
       border-collapse: collapse;
       min-width: 1780px;
-      background: white;
+      background: var(--card);
     }
 
     th,
@@ -328,7 +334,7 @@ Users may use the hosted tool for personal lead research, but may not copy, modi
     }
 
     th {
-      background: #f3f4f6;
+      background: var(--surface-3);
       font-size: 13px;
       text-transform: uppercase;
       letter-spacing: 0.03em;
@@ -339,7 +345,7 @@ Users may use the hosted tool for personal lead research, but may not copy, modi
     }
 
     .table-link {
-      color: var(--primary);
+      color: var(--accent-text);
       font-weight: 700;
       text-decoration: none;
     }
@@ -370,7 +376,7 @@ Users may use the hosted tool for personal lead research, but may not copy, modi
     .stat-card {
       border: 1px solid var(--border);
       border-radius: 12px;
-      background: #f9fafb;
+      background: var(--surface-2);
       padding: 14px;
     }
 
@@ -396,8 +402,8 @@ Users may use the hosted tool for personal lead research, but may not copy, modi
       min-width: 62px;
       padding: 6px 9px;
       border-radius: 999px;
-      background: #eef2ff;
-      color: var(--primary-dark);
+      background: var(--surface-2);
+      color: var(--accent-text);
       font-weight: 800;
       font-size: 13px;
       white-space: nowrap;
@@ -416,18 +422,18 @@ Users may use the hosted tool for personal lead research, but may not copy, modi
     }
 
     .temp-hot {
-      background: #fee2e2;
-      color: #991b1b;
+      background: rgba(229, 72, 77, 0.16);
+      color: #ff9a9e;
     }
 
     .temp-warm {
-      background: #fef3c7;
-      color: #92400e;
+      background: rgba(245, 166, 35, 0.16);
+      color: #fbc96b;
     }
 
     .temp-cold {
       background: var(--royal-tint);
-      color: var(--primary-dark);
+      color: var(--accent-text);
     }
 
     .offer-preview {
@@ -439,7 +445,7 @@ Users may use the hosted tool for personal lead research, but may not copy, modi
     .modal-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.62);
+      background: rgba(0, 0, 0, 0.72);
       display: none;
       align-items: center;
       justify-content: center;
@@ -455,7 +461,7 @@ Users may use the hosted tool for personal lead research, but may not copy, modi
       width: min(720px, 100%);
       max-height: 90vh;
       overflow-y: auto;
-      background: white;
+      background: var(--card);
       border-radius: 16px;
       box-shadow: 0 24px 80px rgba(15, 23, 42, 0.35);
       padding: 20px;
@@ -476,15 +482,15 @@ Users may use the hosted tool for personal lead research, but may not copy, modi
     }
 
     .modal-close {
-      background: #e5e7eb;
-      color: #111827;
+      background: var(--surface-3);
+      color: var(--text);
       min-height: auto;
       padding: 8px 11px;
       border-radius: 999px;
     }
 
     .modal-close:hover {
-      background: #d1d5db;
+      background: var(--surface-4);
     }
 
     .offer-detail-grid {
@@ -503,7 +509,7 @@ Users may use the hosted tool for personal lead research, but may not copy, modi
     .offer-detail-card {
       border: 1px solid var(--border);
       border-radius: 12px;
-      background: #f9fafb;
+      background: var(--surface-2);
       padding: 12px;
     }
 
@@ -523,7 +529,7 @@ Users may use the hosted tool for personal lead research, but may not copy, modi
     .message-block {
       border: 1px solid var(--border);
       border-radius: 12px;
-      background: #f9fafb;
+      background: var(--surface-2);
       padding: 12px;
       margin-top: 12px;
     }
@@ -549,8 +555,8 @@ Users may use the hosted tool for personal lead research, but may not copy, modi
       color: var(--text);
       font-size: 14px;
       line-height: 1.55;
-      background: white;
-      border: 1px solid #e5e7eb;
+      background: var(--card);
+      border: 1px solid var(--border);
       border-radius: 10px;
       padding: 10px;
     }
@@ -589,7 +595,7 @@ Users may use the hosted tool for personal lead research, but may not copy, modi
     .step-card {
       border: 1px solid var(--border);
       border-radius: 12px;
-      background: #f9fafb;
+      background: var(--surface-2);
       padding: 13px;
     }
 
@@ -623,7 +629,7 @@ Users may use the hosted tool for personal lead research, but may not copy, modi
       border: 1px solid var(--royal-line);
       border-radius: 12px;
       background: var(--soft-blue);
-      color: var(--primary-dark);
+      color: var(--accent-text);
       font-size: 14px;
       font-weight: 700;
     }
@@ -654,10 +660,10 @@ Users may use the hosted tool for personal lead research, but may not copy, modi
     .does-not-do-note {
       margin-top: 14px;
       padding: 12px;
-      border: 1px solid #fecaca;
+      border: 1px solid rgba(229, 72, 77, 0.35);
       border-radius: 12px;
-      background: #fef2f2;
-      color: #991b1b;
+      background: rgba(229, 72, 77, 0.12);
+      color: #ff9a9e;
       font-size: 14px;
       font-weight: 700;
     }
@@ -665,10 +671,10 @@ Users may use the hosted tool for personal lead research, but may not copy, modi
     .export-reminder {
       margin-top: 14px;
       padding: 12px;
-      border: 1px solid #fde68a;
+      border: 1px solid rgba(245, 166, 35, 0.35);
       border-radius: 12px;
-      background: #fffbeb;
-      color: #92400e;
+      background: rgba(245, 166, 35, 0.1);
+      color: #fbc96b;
       font-size: 14px;
       font-weight: 800;
     }
@@ -742,13 +748,13 @@ Users may use the hosted tool for personal lead research, but may not copy, modi
       border: 1px solid var(--royal-line);
       border-radius: 12px;
       background: var(--soft-blue);
-      color: var(--primary-dark);
+      color: var(--accent-text);
       font-size: 14px;
     }
 
     .backup-warning {
       margin-top: 12px;
-      color: #991b1b;
+      color: #ff9a9e;
       font-size: 14px;
       font-weight: 700;
     }
@@ -813,7 +819,7 @@ Users may use the hosted tool for personal lead research, but may not copy, modi
       padding: 2px 8px;
       border-radius: 999px;
       background: var(--royal-tint);
-      color: var(--primary-dark);
+      color: var(--accent-text);
       font-size: 11px;
       font-weight: 800;
       vertical-align: middle;
@@ -855,7 +861,7 @@ Users may use the hosted tool for personal lead research, but may not copy, modi
     th input[type="checkbox"] {
       width: auto;
       margin: 0;
-      accent-color: var(--primary);
+      accent-color: var(--accent-text);
     }
 
     .quota-meter {
@@ -893,18 +899,18 @@ Users may use the hosted tool for personal lead research, but may not copy, modi
       white-space: nowrap;
       border: 1px solid var(--royal-line);
       background: var(--soft-blue);
-      color: var(--primary-dark);
+      color: var(--accent-text);
     }
 
     .chip:hover {
       background: var(--royal-tint);
     }
 
-    .chip-email { border-color: #c3cffb; }
-    .chip-ig { border-color: #f5c2dc; background: #fdf2f8; color: #9d174d; }
-    .chip-wa { border-color: #bbf7d0; background: #f0fdf4; color: #166534; }
-    .chip-in { border-color: #bfdbfe; background: #eff6ff; color: #1e3a8a; }
-    .chip-muted { border-color: var(--border); background: #f9fafb; color: var(--muted); font-weight: 600; }
+    .chip-email { border-color: var(--border-strong); }
+    .chip-ig { border-color: rgba(236, 72, 153, 0.35); background: rgba(236, 72, 153, 0.12); color: #f9a8d4; }
+    .chip-wa { border-color: rgba(61, 220, 132, 0.35); background: rgba(61, 220, 132, 0.12); color: #7ef0b0; }
+    .chip-in { border-color: var(--border-strong); background: var(--soft-blue); color: var(--accent-text); }
+    .chip-muted { border-color: var(--border); background: var(--surface-2); color: var(--muted); font-weight: 600; }
 
     .finder-results td {
       vertical-align: top;
@@ -929,11 +935,11 @@ Users may use the hosted tool for personal lead research, but may not copy, modi
       font-weight: 800;
       font-size: 13px;
       background: var(--royal-tint);
-      color: var(--primary-dark);
+      color: var(--accent-text);
     }
 
-    .match-high { background: #dcfce7; color: #166534; }
-    .match-mid { background: #fef3c7; color: #92400e; }
+    .match-high { background: rgba(61, 220, 132, 0.14); color: #7ef0b0; }
+    .match-mid { background: rgba(245, 166, 35, 0.16); color: #fbc96b; }
 
     .reddit-list {
       display: grid;
@@ -945,11 +951,11 @@ Users may use the hosted tool for personal lead research, but may not copy, modi
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 12px;
-      background: #ffffff;
+      background: var(--card);
     }
 
     .reddit-item a {
-      color: var(--primary-dark);
+      color: var(--accent-text);
       font-weight: 700;
       text-decoration: none;
     }
@@ -968,7 +974,7 @@ Users may use the hosted tool for personal lead research, but may not copy, modi
       border: 1px solid var(--royal-line);
       border-radius: 12px;
       padding: 14px;
-      background: #fbfcff;
+      background: var(--surface-2);
     }
 
     .queue-item-header {
@@ -995,14 +1001,14 @@ Users may use the hosted tool for personal lead research, but may not copy, modi
       border-radius: 999px;
       font-size: 12px;
       font-weight: 800;
-      background: #f3f4f6;
-      color: #374151;
+      background: var(--surface-3);
+      color: var(--text);
     }
 
-    .state-ready { background: var(--royal-tint); color: var(--primary-dark); }
-    .state-sent { background: #dcfce7; color: #166534; }
-    .state-replied { background: #fef3c7; color: #92400e; }
-    .state-error { background: #fee2e2; color: #991b1b; }
+    .state-ready { background: var(--royal-tint); color: var(--accent-text); }
+    .state-sent { background: rgba(61, 220, 132, 0.14); color: #7ef0b0; }
+    .state-replied { background: rgba(245, 166, 35, 0.16); color: #fbc96b; }
+    .state-error { background: rgba(229, 72, 77, 0.16); color: #ff9a9e; }
 
     .settings-note,
     .compliance-note {
@@ -1015,13 +1021,13 @@ Users may use the hosted tool for personal lead research, but may not copy, modi
     .settings-note {
       border: 1px solid var(--royal-line);
       background: var(--soft-blue);
-      color: var(--primary-dark);
+      color: var(--accent-text);
     }
 
     .compliance-note {
-      border: 1px solid #fde68a;
-      background: #fffbeb;
-      color: #92400e;
+      border: 1px solid rgba(245, 166, 35, 0.35);
+      background: rgba(245, 166, 35, 0.1);
+      color: #fbc96b;
     }
 
     .template-tokens {
@@ -1032,7 +1038,7 @@ Users may use the hosted tool for personal lead research, but may not copy, modi
 
     .template-tokens code {
       background: var(--royal-tint);
-      color: var(--primary-dark);
+      color: var(--accent-text);
       padding: 1px 5px;
       border-radius: 6px;
       margin-right: 3px;
@@ -1043,13 +1049,13 @@ Users may use the hosted tool for personal lead research, but may not copy, modi
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 10px 14px;
-      background: #ffffff;
+      background: var(--card);
     }
 
     details.setup-guide summary {
       cursor: pointer;
       font-weight: 800;
-      color: var(--primary-dark);
+      color: var(--accent-text);
     }
 
     details.setup-guide ol {
@@ -1061,354 +1067,885 @@ Users may use the hosted tool for personal lead research, but may not copy, modi
       margin-bottom: 6px;
       font-size: 14px;
     }
+
+    /* ================= v2.1 dark app shell ================= */
+    body {
+      background:
+        radial-gradient(1200px 500px at 85% -10%, rgba(47, 91, 255, 0.18), transparent 60%),
+        radial-gradient(900px 400px at -10% 0%, rgba(30, 68, 216, 0.12), transparent 60%),
+        var(--bg);
+      background-attachment: fixed;
+    }
+
+    ::selection { background: rgba(47, 91, 255, 0.45); }
+
+    a { color: var(--accent-text); }
+
+    input,
+    select,
+    textarea {
+      background: var(--surface-2);
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+
+    input::placeholder,
+    textarea::placeholder { color: #5f6c94; }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(47, 91, 255, 0.25);
+    }
+
+    .card {
+      background: linear-gradient(180deg, rgba(14, 22, 46, 0.9), rgba(10, 16, 34, 0.95));
+      border-color: var(--border);
+    }
+
+    .card + .card,
+    .view > .card,
+    .view > section + section,
+    .view > details { margin-top: 18px; }
+
+    th { color: var(--muted); }
+    tbody tr:hover td { background: rgba(47, 91, 255, 0.05); }
+
+    header.app-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 22px;
+      text-align: left;
+      color: var(--text);
+      background: linear-gradient(180deg, #060b1d, rgba(3, 5, 13, 0.6));
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #1e44d8, #4d74ff);
+      box-shadow: 0 6px 18px rgba(47, 91, 255, 0.45);
+    }
+
+    .brand-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: #ffffff;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-title .version-pill {
+      margin-left: 6px;
+      padding: 2px 8px;
+      font-size: 11px;
+      background: var(--royal-tint);
+      color: var(--accent-text);
+      vertical-align: middle;
+    }
+
+    .brand-sub {
+      margin-top: 2px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .topbar-badge {
+      font-size: 12px;
+      color: var(--muted);
+      padding: 6px 10px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: rgba(10, 16, 34, 0.7);
+    }
+
+    .topbar-badge strong { color: var(--text); font-weight: 700; }
+
+    .app-tabs {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      display: flex;
+      gap: 4px;
+      padding: 8px 18px;
+      overflow-x: auto;
+      background: rgba(3, 5, 13, 0.88);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    button.app-tab {
+      flex: 0 0 auto;
+      min-height: 36px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: transparent;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    button.app-tab:hover { background: var(--surface-3); color: var(--text); }
+
+    button.app-tab.active {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 4px 16px rgba(47, 91, 255, 0.35);
+    }
+
+    .tab-count {
+      display: inline-block;
+      min-width: 20px;
+      margin-left: 6px;
+      padding: 0 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      font-size: 11px;
+      line-height: 18px;
+    }
+
+    main.app-main {
+      max-width: 1480px;
+      margin: 18px auto 40px;
+      padding: 0 18px;
+    }
+
+    /* ---------- Find Leads layout ---------- */
+    .find-layout {
+      display: grid;
+      grid-template-columns: 330px minmax(0, 1fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    @media (max-width: 960px) {
+      .find-layout { grid-template-columns: 1fr; }
+    }
+
+    .panel {
+      background: linear-gradient(180deg, rgba(14, 22, 46, 0.92), rgba(9, 14, 30, 0.96));
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .find-sidebar {
+      position: sticky;
+      top: 66px;
+      max-height: calc(100vh - 84px);
+      overflow-y: auto;
+      padding: 16px 16px 0;
+      scrollbar-width: thin;
+      scrollbar-color: var(--border-strong) transparent;
+    }
+
+    @media (max-width: 960px) {
+      .find-sidebar { position: static; max-height: none; }
+    }
+
+    .side-block {
+      padding-bottom: 14px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .side-block.two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .side-label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .side-label,
+    label.side-label {
+      display: block;
+      margin: 0 0 8px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: 0.02em;
+    }
+
+    .side-block select + label.side-label { margin-top: 12px; }
+
+    .side-label em {
+      font-style: normal;
+      font-weight: 600;
+      color: var(--muted);
+      margin-left: 4px;
+    }
+
+    .side-input {
+      margin: 0 0 10px;
+      padding: 9px 11px;
+      font-size: 13px;
+    }
+
+    .side-help {
+      margin: 8px 0 0;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .find-sidebar select,
+    .find-sidebar input[type="number"] {
+      padding: 9px 10px;
+      font-size: 13px;
+    }
+
+    .chip-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    button.chip-toggle {
+      min-height: 30px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: rgba(13, 21, 44, 0.8);
+      color: #c7d0ee;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    button.chip-toggle:hover {
+      background: var(--surface-3);
+      border-color: #3b4f92;
+      color: #ffffff;
+    }
+
+    button.chip-toggle.active {
+      background: rgba(47, 91, 255, 0.22);
+      border-color: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 0 0 1px rgba(47, 91, 255, 0.35), 0 4px 14px rgba(47, 91, 255, 0.25);
+    }
+
+    button.link-button {
+      min-height: 0;
+      padding: 4px 0;
+      margin: 6px 0 8px;
+      background: transparent;
+      color: var(--accent-text);
+      font-size: 12px;
+    }
+
+    button.link-button:hover { background: transparent; color: #ffffff; text-decoration: underline; }
+
+    .range-row {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 8px;
+      align-items: center;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    button.mini-chip {
+      min-height: 26px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    button.mini-chip:hover { color: #ffffff; border-color: var(--primary); background: transparent; }
+
+    .checkbox-stack {
+      display: grid;
+      gap: 8px;
+    }
+
+    .checkbox-stack label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0;
+      font-size: 13px;
+      font-weight: 600;
+      color: #c7d0ee;
+      cursor: pointer;
+    }
+
+    .checkbox-stack input { width: auto; margin: 0; accent-color: var(--primary); }
+
+    .side-actions {
+      position: sticky;
+      bottom: 0;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+      padding: 12px 0 16px;
+      background: linear-gradient(180deg, rgba(9, 14, 30, 0), rgba(9, 14, 30, 0.98) 30%);
+    }
+
+    #ytFindBtn {
+      min-height: 46px;
+      font-size: 15px;
+      background: linear-gradient(135deg, #1e44d8, #3d66ff);
+      box-shadow: 0 8px 22px rgba(47, 91, 255, 0.4);
+    }
+
+    #ytFindBtn:hover { background: linear-gradient(135deg, #1a3cc2, #2f5bff); }
+    #ytFindBtn:disabled { opacity: 0.75; cursor: progress; }
+
+    .find-workspace { min-width: 0; }
+
+    .stat-row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    @media (max-width: 700px) {
+      .stat-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    .stat-tile {
+      padding: 14px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: linear-gradient(180deg, rgba(16, 26, 54, 0.9), rgba(10, 16, 34, 0.9));
+    }
+
+    .stat-tile span {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .stat-tile strong {
+      display: block;
+      margin-top: 4px;
+      font-size: 28px;
+      line-height: 1.1;
+      color: #ffffff;
+    }
+
+    .stat-tile:first-child strong { color: #7d9bff; }
+
+    .ws-status {
+      margin: 12px 2px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .ws-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .ws-tabs {
+      display: inline-flex;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(10, 16, 34, 0.8);
+    }
+
+    button.ws-tab {
+      min-height: 32px;
+      padding: 5px 12px;
+      border-radius: 9px;
+      background: transparent;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    button.ws-tab span {
+      margin-left: 5px;
+      padding: 0 6px;
+      border-radius: 999px;
+      background: var(--surface-3);
+      font-size: 11px;
+    }
+
+    button.ws-tab:hover { background: var(--surface-3); color: #ffffff; }
+    button.ws-tab.active { background: var(--primary); color: #ffffff; }
+    button.ws-tab.active span { background: rgba(255, 255, 255, 0.2); }
+
+    .ws-search {
+      flex: 1 1 220px;
+      width: auto;
+      padding: 9px 12px;
+      font-size: 13px;
+    }
+
+    #wsSort {
+      width: auto;
+      padding: 9px 12px;
+      font-size: 13px;
+    }
+
+    .ws-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin: 12px 0;
+    }
+
+    .ws-actions button { min-height: 36px; padding: 8px 13px; font-size: 13px; }
+    .ws-spacer { flex: 1; }
+
+    button.ghost-danger {
+      background: transparent;
+      border: 1px solid rgba(229, 72, 77, 0.45);
+      color: #ff9a9e;
+    }
+
+    button.ghost-danger:hover { background: rgba(229, 72, 77, 0.12); }
+
+    .ws-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .empty-hero {
+      padding: 56px 20px;
+      text-align: center;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: radial-gradient(500px 220px at 50% 0%, rgba(47, 91, 255, 0.12), transparent 70%), rgba(10, 16, 34, 0.85);
+    }
+
+    .empty-bars { width: 120px; height: 64px; }
+
+    .empty-hero h3 {
+      margin: 14px 0 6px;
+      font-size: 20px;
+      color: #ffffff;
+    }
+
+    .empty-hero p {
+      max-width: 520px;
+      margin: 0 auto;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .lead-row {
+      display: grid;
+      grid-template-columns: 56px minmax(0, 1fr) auto;
+      gap: 14px;
+      align-items: start;
+      padding: 14px 16px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: linear-gradient(180deg, rgba(14, 22, 46, 0.85), rgba(10, 16, 34, 0.9));
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .lead-row:hover { border-color: var(--border-strong); }
+
+    .lead-score .match-pill { min-width: 46px; font-size: 15px; padding: 7px 8px; }
+
+    .lead-title a,
+    .lead-title {
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 15px;
+      text-decoration: none;
+    }
+
+    .lead-title a:hover { color: var(--accent-text); }
+
+    .lead-sub,
+    .lead-latest span {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .lead-facts {
+      margin-top: 4px;
+      font-size: 13px;
+      color: #c7d0ee;
+    }
+
+    .lead-latest {
+      margin-top: 3px;
+      font-size: 13px;
+      color: #c7d0ee;
+    }
+
+    .lead-latest a { color: var(--accent-text); text-decoration: none; }
+    .lead-latest a:hover { text-decoration: underline; }
+    .lead-chips { margin-top: 8px; }
+
+    @media (max-width: 640px) {
+      .lead-row { grid-template-columns: 48px minmax(0, 1fr); }
+      .lead-actions { grid-column: 2; }
+    }
+
+    .activity-log {
+      margin-top: 14px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: rgba(10, 16, 34, 0.8);
+      padding: 10px 14px;
+    }
+
+    .activity-log summary {
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .activity-log ol {
+      list-style: none;
+      margin: 10px 0 0;
+      padding: 0;
+      max-height: 220px;
+      overflow-y: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      color: #c7d0ee;
+    }
+
+    .activity-log li { padding: 3px 0; border-bottom: 1px dashed var(--border); }
+    .activity-log time { color: var(--muted); margin-right: 6px; }
+
+    .panel-details {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: rgba(10, 16, 34, 0.85);
+      padding: 12px 16px;
+    }
+
+    .panel-details > summary {
+      cursor: pointer;
+      font-weight: 800;
+      color: var(--accent-text);
+    }
+
+    .panel-details > .card {
+      margin-top: 12px;
+      border: 0;
+      box-shadow: none;
+      padding: 0;
+      background: transparent;
+    }
+
+    .panel-details > .card > h2 { display: none; }
+
+    .chip { background: var(--soft-blue); border-color: var(--border-strong); color: var(--accent-text); }
+    .chip:hover { background: var(--royal-tint); }
+    .chip-muted { background: var(--surface-2); border-color: var(--border); color: var(--muted); }
+    .match-pill { background: var(--royal-tint); color: var(--accent-text); }
+    .queue-item { background: var(--surface-2); border-color: var(--border-strong); }
+    .reddit-item { background: var(--surface-2); }
+    .empty-state { color: var(--muted); }
+
+    footer { margin-top: 10px; }
+    footer strong { color: var(--text); }
   </style>
 </head>
 <body>
-  <header>
-    <div class="header-inner">
-      <div class="version-pill">Version v2.0</div>
-      <h1>Video Editing Lead Hunter</h1>
-      <p>Find better clients faster. Pull small YouTube creators in any niche with their email, Instagram and WhatsApp, capture Instagram and LinkedIn profiles in one click, spot Reddit hiring posts, and run personalized email outreach from your own Gmail.</p>
-      <div class="trust-badge">No login · No server of ours · Official APIs · Your keys and leads stay in your browser</div>
+  <header class="app-topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="20" height="20"><rect x="3" y="13" width="3" height="8" rx="1" fill="#fff" opacity=".55"/><rect x="8.5" y="9" width="3" height="12" rx="1" fill="#fff" opacity=".75"/><rect x="14" y="5" width="3" height="16" rx="1" fill="#fff" opacity=".9"/><rect x="19.5" y="2" width="3" height="19" rx="1" fill="#fff"/></svg>
+      </span>
+      <div>
+        <div class="brand-title">Video Editing Lead Hunter <span class="version-pill">v2.1</span></div>
+        <div id="ytQuotaText" class="brand-sub">YouTube quota left today: 10,000 / 10,000 · resets midnight Pacific</div>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <span class="topbar-badge">Extension: <strong id="extensionStatus" class="extension-status-text">not detected</strong></span>
     </div>
   </header>
 
-  <nav class="top-nav" aria-label="Sections">
-    <div class="top-nav-inner">
-      <a href="#icpSection">ICP</a>
-      <a href="#mapsSection">Google Maps</a>
-      <a href="#youtubeFinderSection">YouTube Finder</a>
-      <a href="#redditSection">Reddit Hiring</a>
-      <a href="#manualEntrySection">Add Lead</a>
-      <a href="#dashboardSection">Dashboard</a>
-      <a href="#savedLeadsSection">Saved Leads</a>
-      <a href="#outreachSection">Email Outreach</a>
-      <a href="#settingsSection">Settings</a>
-      <a href="#backupRestoreSection">Backup</a>
-    </div>
+  <nav class="app-tabs" aria-label="Views">
+    <button class="app-tab active" type="button" data-view="find">Find Leads</button>
+    <button class="app-tab" type="button" data-view="leads">My Leads <span id="tabCountLeads" class="tab-count">0</span></button>
+    <button class="app-tab" type="button" data-view="outreach">Email Outreach</button>
+    <button class="app-tab" type="button" data-view="reddit">Reddit Hiring</button>
+    <button class="app-tab" type="button" data-view="icp">ICP &amp; Maps</button>
+    <button class="app-tab" type="button" data-view="settings">Settings</button>
+    <button class="app-tab" type="button" data-view="help">Help &amp; Backup</button>
   </nav>
-
-  <main>
-    <section id="howItWorks" class="card how-it-works">
-      <h2>How it works</h2>
-      <p class="help">Find leads, qualify them, then reach out. Use the parts you need.</p>
-
-      <div class="steps-grid">
-        <div class="step-card">
-          <span class="step-number">1</span>
-          <strong>Choose your ICP</strong>
-          <span>Select a service, client category, location, and budget level.</span>
-        </div>
-
-        <div class="step-card">
-          <span class="step-number">2</span>
-          <strong>Find leads</strong>
-          <span>Run the YouTube Finder, open Google Maps links, or capture Instagram and LinkedIn profiles with the browser extension.</span>
-        </div>
-
-        <div class="step-card">
-          <span class="step-number">3</span>
-          <strong>Save the best fits</strong>
-          <span>Each lead gets a match score. Save the good ones; repeats are skipped automatically.</span>
-        </div>
-
-        <div class="step-card">
-          <span class="step-number">4</span>
-          <strong>Prioritize Hot leads</strong>
-          <span>Use lead scoring and temperature badges to focus your time.</span>
-        </div>
-
-        <div class="step-card">
-          <span class="step-number">5</span>
-          <strong>Run email outreach</strong>
-          <span>Generate personalized emails, review them, and send them from your own Gmail with a daily limit and follow-ups.</span>
-        </div>
-
-        <div class="step-card">
-          <span class="step-number">6</span>
-          <strong>Track and export</strong>
-          <span>Sync sent and replied status, send leads to Google Sheets, or download CSV and JSON backups.</span>
-        </div>
-      </div>
-
-      <div class="privacy-note">
-        Your leads and API keys are stored only in your browser using localStorage. The app talks directly to the services you connect (YouTube, Reddit, Anthropic, and your own Google Apps Script). There is no server of ours in between. Export a JSON backup regularly.
-      </div>
-    </section>
-
-    <section class="release-grid">
-      <div id="aboutTool" class="card">
-        <h2>About Video Editing Lead Hunter</h2>
-        <p class="help">
-          Video Editing Lead Hunter is a browser-based lead finder and outreach tool for freelance video editors, designers and other service providers. It finds YouTube creators in your niche through the official YouTube Data API, captures Instagram and LinkedIn profiles you are viewing with a companion browser extension, scores every lead, and runs personalized email outreach from your own Gmail.
-        </p>
-
-        <div class="does-not-do-note">
-          This tool does not crawl Instagram, LinkedIn or Google Maps in bulk, buy or share email lists, require a login, or store your data on a server of ours. Emails are sent only after you review them, from your own Gmail account, with a daily limit and an opt-out line.
-        </div>
-      </div>
-
-      <div id="recommendedWorkflow" class="card">
-        <h2>Recommended workflow</h2>
-        <p class="help">Use this simple process to keep research focused and avoid wasting time on weak-fit prospects.</p>
-
-        <ol class="clean-list">
-          <li>Add your API keys and sender details in Settings.</li>
-          <li>Pick one niche and one country in the YouTube Finder.</li>
-          <li>Save leads with a high match score and a contact method.</li>
-          <li>Capture extra leads from Instagram and LinkedIn with the extension.</li>
-          <li>Build an outreach campaign, review every email, then queue it.</li>
-          <li>Start at 10 to 15 emails a day and ramp up to 50 over 2 to 3 weeks.</li>
-          <li>Sync status daily and export a JSON backup regularly.</li>
-        </ol>
-      </div>
-    </section>
-
-    <section class="grid grid-2">
-      <div id="icpSection" class="card section-anchor">
-        <h2>1. ICP Setup</h2>
-        <p class="help">Choose a focused service, client category, location, and budget level.</p>
-
-        <label for="serviceType">Service Type</label>
-        <select id="serviceType">
-          <option value="Instagram Reels editing">Instagram Reels editing</option>
-          <option value="YouTube video editing">YouTube video editing</option>
-          <option value="YouTube Shorts repurposing">YouTube Shorts repurposing</option>
-          <option value="Talking-head clip editing">Talking-head clip editing</option>
-          <option value="Real estate video editing">Real estate video editing</option>
-          <option value="Restaurant reels">Restaurant reels</option>
-          <option value="Podcast clips">Podcast clips</option>
-          <option value="Ad creatives">Ad creatives</option>
-        </select>
-
-        <label for="clientCategory">Client Category</label>
-        <select id="clientCategory">
-          <option value="Real estate agents">Real estate agents</option>
-          <option value="Restaurants">Restaurants</option>
-          <option value="Cafes">Cafes</option>
-          <option value="Gyms">Gyms</option>
-          <option value="Dental clinics">Dental clinics</option>
-          <option value="Skin clinics">Skin clinics</option>
-          <option value="Beauty salons">Beauty salons</option>
-          <option value="Wedding planners">Wedding planners</option>
-          <option value="Business coaches">Business coaches</option>
-          <option value="Podcasts">Podcasts</option>
-          <option value="Interior designers">Interior designers</option>
-          <option value="Hotels">Hotels</option>
-          <option value="Local ecommerce brands">Local ecommerce brands</option>
-        </select>
-
-        <div class="row row-2">
-          <div>
-            <label for="targetCity">Target City</label>
-            <input id="targetCity" type="text" placeholder="Example: Dallas, London, Toronto" />
+  <main class="app-main">
+    <section id="view-find" class="view" data-view="find">
+      <div id="youtubeFinderSection" class="find-layout">
+        <aside class="find-sidebar panel" aria-label="Search filters">
+          <div class="side-block">
+            <div class="side-label-row">
+              <span class="side-label">Niche</span>
+              <button id="ytClearNiches" class="link-button" type="button">Clear</button>
+            </div>
+            <input id="ytNicheFilter" class="side-input" type="search" placeholder="Filter 60+ niches..." aria-label="Filter niches" />
+            <div id="ytNicheChips" class="chip-grid"></div>
+            <button id="ytToggleNiches" class="link-button" type="button">Show all niches</button>
+            <input id="ytKeywords" class="side-input" type="text" placeholder="Your own keywords, comma separated: yoga studio, ..." aria-label="Your own keywords" />
+            <p class="side-help">Each niche you pick runs its own searches. Your own keywords are searched exactly as typed.</p>
           </div>
 
-          <div>
-            <label for="targetCountry">Target Country</label>
-            <input id="targetCountry" type="text" placeholder="Example: USA, UK, Canada" />
+          <div class="side-block">
+            <span class="side-label">Video type <em>optional</em></span>
+            <div id="ytVideoTypeChips" class="chip-grid">
+              <button class="chip-toggle" type="button" data-type="short">Short-form</button>
+              <button class="chip-toggle" type="button" data-type="medium">Mid-length</button>
+              <button class="chip-toggle" type="button" data-type="long">Long-form</button>
+              <button class="chip-toggle" type="button" data-type="podcast">Podcast</button>
+            </div>
+            <p class="side-help">Leave all off to include every length.</p>
           </div>
-        </div>
 
-        <label for="budgetLevel">Budget Level</label>
-        <select id="budgetLevel">
-          <option value="Low">Low</option>
-          <option value="Medium" selected>Medium</option>
-          <option value="Premium">Premium</option>
-        </select>
+          <div class="side-block">
+            <label class="side-label" for="ytCountry">Country</label>
+            <select id="ytCountry"></select>
+            <label class="side-label" for="ytCountryMatch">Country match</label>
+            <select id="ytCountryMatch">
+              <option value="normal">Normal: in this country or not stated</option>
+              <option value="strict">Strict: channel says it is in this country</option>
+            </select>
+          </div>
 
-        <div class="button-row">
-          <button id="saveIcpBtn">Save ICP</button>
-          <button id="clearIcpBtn" class="secondary">Clear ICP</button>
-        </div>
-
-        <div id="icpStatus" class="status-message"></div>
-
-        <div id="icpSummary" class="summary-card">
-          <h3>ICP Summary</h3>
-          <div class="summary-grid">
-            <div class="summary-item">
-              <strong>Service Type</strong>
-              <span id="summaryServiceType"></span>
+          <div class="side-block">
+            <span class="side-label">Subscribers</span>
+            <div class="range-row">
+              <input id="ytSubsMin" type="number" min="0" value="100" aria-label="Minimum subscribers" />
+              <span>to</span>
+              <input id="ytSubsMax" type="number" min="0" value="1000" aria-label="Maximum subscribers" />
             </div>
-            <div class="summary-item">
-              <strong>Client Category</strong>
-              <span id="summaryClientCategory"></span>
-            </div>
-            <div class="summary-item">
-              <strong>Target Location</strong>
-              <span id="summaryLocation"></span>
-            </div>
-            <div class="summary-item">
-              <strong>Budget Level</strong>
-              <span id="summaryBudget"></span>
-            </div>
-            <div class="summary-item summary-wide">
-              <strong>Why This Client Type May Need Video Editing</strong>
-              <span id="summaryWhy"></span>
-            </div>
-            <div class="summary-item summary-wide">
-              <strong>Best Offer To Pitch</strong>
-              <span id="summaryOffer"></span>
-            </div>
-            <div class="summary-item summary-wide">
-              <strong>Best Platform To Check First</strong>
-              <span id="summaryPlatform"></span>
+            <div class="preset-row" id="ytSubsPresets">
+              <button class="mini-chip" type="button" data-min="0" data-max="500">Under 500</button>
+              <button class="mini-chip" type="button" data-min="100" data-max="1000">100 to 1K</button>
+              <button class="mini-chip" type="button" data-min="1000" data-max="10000">1K to 10K</button>
+              <button class="mini-chip" type="button" data-min="10000" data-max="100000">10K to 100K</button>
             </div>
           </div>
-        </div>
-      </div>
 
-      <div id="mapsSection" class="card section-anchor">
-        <h2>2. Google Maps Search Links</h2>
-        <p class="help">Generate 20 manual research links. Open them, review businesses, then save leads below.</p>
-
-        <div class="button-row">
-          <button id="generateLinksBtn">Generate Research Links</button>
-        </div>
-
-        <div id="searchResults" class="search-results">
-          <div class="search-item">
-            <strong>No research links yet</strong>
-            <span>Save your ICP first, then generate research links.</span>
+          <div class="side-block two-col">
+            <div>
+              <label class="side-label" for="ytActiveDays">Posted in the last</label>
+              <select id="ytActiveDays">
+                <option value="7">7 days</option>
+                <option value="14">14 days</option>
+                <option value="30" selected>30 days</option>
+                <option value="90">90 days</option>
+              </select>
+            </div>
+            <div>
+              <label class="side-label" for="ytMaxLeads">How many leads</label>
+              <select id="ytMaxLeads">
+                <option value="25">25</option>
+                <option value="50" selected>50</option>
+                <option value="100">100</option>
+                <option value="200">200</option>
+              </select>
+            </div>
           </div>
+
+          <div class="side-block">
+            <label class="side-label" for="ytBudget">YouTube quota this run can use</label>
+            <select id="ytBudget">
+              <option value="300">Up to 300 units (3 searches)</option>
+              <option value="500">Up to 500 units (5 searches)</option>
+              <option value="1000" selected>Up to 1,000 units (10 searches)</option>
+              <option value="2500">Up to 2,500 units (25 searches)</option>
+              <option value="5000">Up to 5,000 units (50 searches)</option>
+            </select>
+          </div>
+
+          <div class="side-block">
+            <span class="side-label">Must have</span>
+            <div class="checkbox-stack">
+              <label><input id="ytRequireAny" type="checkbox" checked /> At least one contact</label>
+              <label><input id="ytRequireEmail" type="checkbox" /> Email</label>
+              <label><input id="ytRequireInstagram" type="checkbox" /> Instagram</label>
+              <label><input id="ytRequireWhatsapp" type="checkbox" /> WhatsApp / phone</label>
+              <label><input id="ytIncludeHidden" type="checkbox" /> Include hidden subscriber counts</label>
+            </div>
+          </div>
+
+          <div class="side-actions">
+            <button id="ytFindBtn" type="button">Find leads</button>
+            <button id="ytStopBtn" class="secondary" type="button" disabled>Stop</button>
+          </div>
+        </aside>
+
+        <div class="find-workspace">
+          <div class="stat-row">
+            <div class="stat-tile"><span>Leads</span><strong id="wsStatLeads">0</strong></div>
+            <div class="stat-tile"><span>With email</span><strong id="wsStatEmail">0</strong></div>
+            <div class="stat-tile"><span>With Instagram</span><strong id="wsStatInstagram">0</strong></div>
+            <div class="stat-tile"><span>With WhatsApp or phone</span><strong id="wsStatPhone">0</strong></div>
+          </div>
+
+          <div id="ytStatus" class="ws-status">Ready when you are.</div>
+
+          <div class="ws-toolbar">
+            <div class="ws-tabs" role="tablist" aria-label="Lead lists">
+              <button class="ws-tab active" type="button" data-tab="search" role="tab">This search <span id="wsCountSearch">0</span></button>
+              <button class="ws-tab" type="button" data-tab="saved" role="tab">Saved <span id="wsCountSaved">0</span></button>
+              <button class="ws-tab" type="button" data-tab="contacted" role="tab">Contacted <span id="wsCountContacted">0</span></button>
+            </div>
+            <input id="wsSearch" class="ws-search" type="search" placeholder="Filter by name, email, niche..." aria-label="Filter leads" />
+            <select id="wsSort" aria-label="Sort leads">
+              <option value="match">Best match first</option>
+              <option value="subsDesc">Most subscribers</option>
+              <option value="subsAsc">Fewest subscribers</option>
+              <option value="recent">Most recent upload</option>
+            </select>
+          </div>
+
+          <div class="ws-actions">
+            <button id="wsSaveAllBtn" type="button">Save all to My Leads</button>
+            <button id="wsSheetBtn" class="secondary" type="button">Send to Google Sheet</button>
+            <button id="wsCsvBtn" class="secondary" type="button">Download CSV</button>
+            <span class="ws-spacer"></span>
+            <button id="wsClearBtn" class="ghost-danger" type="button">Clear list</button>
+          </div>
+
+          <div id="wsList" class="ws-list"></div>
+
+          <details id="ytActivity" class="activity-log">
+            <summary>Activity log</summary>
+            <ol id="ytActivityList"></ol>
+          </details>
         </div>
       </div>
     </section>
 
-    <section id="youtubeFinderSection" class="card section-anchor" style="margin-top: 18px;">
-      <h2>3. YouTube Lead Finder <span class="new-pill">NEW</span></h2>
-      <p class="help">Find small YouTube creators in any niche through the official YouTube Data API. Contacts (email, Instagram, WhatsApp, website) are pulled from each channel's public description. Needs a free YouTube API key in <a href="#settingsSection">Settings</a>.</p>
+    <section id="view-leads" class="view" data-view="leads" hidden>
+    <section id="dashboardSection" class="card section-anchor">
+      <h2>Dashboard Stats</h2>
+      <p class="help">Quick view of lead volume, quality, pipeline status, and average score.</p>
 
-      <div class="row row-3">
-        <div>
-          <label for="ytNiche">Niche / ICP</label>
-          <select id="ytNiche"></select>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <span class="stat-label">Total Leads</span>
+          <span id="totalLeadsStat" class="stat-value">0</span>
         </div>
-        <div>
-          <label for="ytCountry">Country</label>
-          <select id="ytCountry"></select>
+
+        <div class="stat-card">
+          <span class="stat-label">Hot Leads</span>
+          <span id="hotLeadsStat" class="stat-value">0</span>
         </div>
-        <div>
-          <label for="ytVideoType">Video Type</label>
-          <select id="ytVideoType">
-            <option value="any">Any length</option>
-            <option value="short">Short-form (under 4 min, Shorts and Reels style)</option>
-            <option value="medium">Mid-length (4 to 20 min)</option>
-            <option value="long">Long-form (over 20 min, podcasts and deep dives)</option>
-          </select>
+
+        <div class="stat-card">
+          <span class="stat-label">Warm Leads</span>
+          <span id="warmLeadsStat" class="stat-value">0</span>
+        </div>
+
+        <div class="stat-card">
+          <span class="stat-label">Cold Leads</span>
+          <span id="coldLeadsStat" class="stat-value">0</span>
+        </div>
+
+        <div class="stat-card">
+          <span class="stat-label">Contacted Leads</span>
+          <span id="contactedLeadsStat" class="stat-value">0</span>
+        </div>
+
+        <div class="stat-card">
+          <span class="stat-label">Replied Leads</span>
+          <span id="repliedLeadsStat" class="stat-value">0</span>
+        </div>
+
+        <div class="stat-card">
+          <span class="stat-label">Won Leads</span>
+          <span id="wonLeadsStat" class="stat-value">0</span>
+        </div>
+
+        <div class="stat-card">
+          <span class="stat-label">Average Lead Score</span>
+          <span id="averageScoreStat" class="stat-value">0</span>
         </div>
       </div>
+    </section>
 
-      <label for="ytKeywords">Search Keywords</label>
-      <input id="ytKeywords" type="text" placeholder="Comma separated. Filled from the niche; edit or type your own." />
-      <div class="template-tokens">Each keyword is one search (about 100 of your 10,000 free daily quota units). Specific keywords find better leads than broad ones.</div>
-
-      <div class="row row-4">
-        <div>
-          <label for="ytSubsMin">Min Subscribers</label>
-          <input id="ytSubsMin" type="number" min="0" value="100" />
-        </div>
-        <div>
-          <label for="ytSubsMax">Max Subscribers</label>
-          <input id="ytSubsMax" type="number" min="0" value="1000" />
-        </div>
-        <div>
-          <label for="ytActiveDays">Active In Last</label>
-          <select id="ytActiveDays">
-            <option value="7">7 days</option>
-            <option value="14">14 days</option>
-            <option value="30" selected>30 days</option>
-            <option value="90">90 days</option>
-          </select>
-        </div>
-        <div>
-          <label for="ytMaxSearches">Keywords To Search</label>
-          <select id="ytMaxSearches">
-            <option value="1">1 (100 units)</option>
-            <option value="2">2 (200 units)</option>
-            <option value="3" selected>3 (300 units)</option>
-            <option value="5">5 (500 units)</option>
-            <option value="8">8 (800 units)</option>
-          </select>
-        </div>
-      </div>
-
-      <label>Only Keep Leads With</label>
-      <div class="checkbox-row">
-        <label><input id="ytRequireEmail" type="checkbox" /> Email</label>
-        <label><input id="ytRequireInstagram" type="checkbox" /> Instagram</label>
-        <label><input id="ytRequireWhatsapp" type="checkbox" /> WhatsApp / phone</label>
-        <label><input id="ytRequireAny" type="checkbox" checked /> At least one contact</label>
-        <label><input id="ytIncludeHidden" type="checkbox" /> Include channels that hide subscriber count</label>
-      </div>
+    <section id="savedLeadsSection" class="card section-anchor">
+      <h2>Saved Leads</h2>
+      <p class="help">Your leads are saved in this browser only. Export CSV before clearing browser data.</p>
 
       <div class="button-row">
-        <button id="ytFindBtn" type="button">Find Leads</button>
-        <button id="ytStopBtn" class="secondary" type="button" disabled>Stop</button>
+        <button id="exportCsvBtn">Export CSV Prospect List</button>
+        <button id="sendLeadsToSheetBtn" class="secondary" type="button">Send Leads to Google Sheets</button>
+        <button id="deleteAllBtn" class="danger">Delete All Leads</button>
       </div>
 
-      <div class="quota-meter">
-        <span id="ytQuotaText">YouTube quota used today: 0 / 10,000 units</span>
-        <div class="quota-bar"><span id="ytQuotaBar"></span></div>
-      </div>
-
-      <div id="ytStatus" class="status-message"></div>
-
-      <div id="ytResultsWrap" style="display: none;">
-        <div class="button-row">
-          <button id="ytSelectAllBtn" class="secondary small-button" type="button">Select All</button>
-          <button id="ytSaveSelectedBtn" class="small-button" type="button">Save Selected Leads</button>
-          <span id="ytResultCount" class="muted-small"></span>
-        </div>
-        <div class="table-wrap finder-results">
-          <table>
-            <thead>
-              <tr>
-                <th><input id="ytCheckAll" type="checkbox" aria-label="Select all results" /></th>
-                <th>Match</th>
-                <th>Channel</th>
-                <th>Subscribers</th>
-                <th>Videos</th>
-                <th>Latest Upload</th>
-                <th>Contacts</th>
-                <th>Action</th>
-              </tr>
-            </thead>
-            <tbody id="ytResultsBody"></tbody>
-          </table>
-        </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Business</th>
+              <th>Niche</th>
+              <th>City</th>
+              <th>Score</th>
+              <th>Temperature</th>
+              <th>Offer Angle</th>
+              <th>Content Quality</th>
+              <th>Posting Frequency</th>
+              <th>Has Video Content</th>
+              <th>Premium</th>
+              <th>Easy Contact</th>
+              <th>Decision Maker</th>
+              <th>Website</th>
+              <th>Maps</th>
+              <th>Contact</th>
+              <th>Email / Social</th>
+              <th>Phone</th>
+              <th>Status</th>
+              <th>Notes</th>
+              <th>Source &amp; Links</th>
+              <th>Added</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="leadTableBody">
+            <tr>
+              <td colspan="22" class="empty-state">No leads yet. Run the YouTube Finder, open a search link, or capture a profile with the extension.</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
     </section>
 
-    <section id="redditSection" class="card section-anchor" style="margin-top: 18px;">
-      <h2>4. Reddit Hiring Posts <span class="new-pill">NEW</span></h2>
-      <p class="help">See people asking to hire an editor right now. Reads the newest public posts from the subreddits you choose. No key needed.</p>
-
-      <div class="row row-2">
-        <div>
-          <label for="redditSubs">Subreddits</label>
-          <input id="redditSubs" type="text" value="forhire, hireaneditor, VideoEditingRequests, slavelabour, jobbit" />
-        </div>
-        <div>
-          <label for="redditKeywords">Must Mention One Of</label>
-          <input id="redditKeywords" type="text" value="video, editor, editing, reels, shorts, youtube, podcast, motion" />
-        </div>
-      </div>
-
-      <div class="checkbox-row">
-        <label><input id="redditHiringOnly" type="checkbox" checked /> Only posts tagged as hiring</label>
-      </div>
-
-      <div class="button-row">
-        <button id="redditFetchBtn" type="button">Find Hiring Posts</button>
-      </div>
-
-      <div id="redditStatus" class="status-message"></div>
-      <div id="redditResults" class="reddit-list"></div>
-    </section>
-    <section id="manualEntrySection" class="card section-anchor" style="margin-top: 18px;">
-      <h2>5. Manual Lead Entry</h2>
+      <details class="panel-details">
+        <summary>Add a lead manually</summary>
+    <section id="manualEntrySection" class="card section-anchor">
+      <h2>Add a lead manually</h2>
       <p class="help">Save leads manually after checking them on Google Maps, websites, or social media.</p>
 
       <div class="row row-3">
@@ -1536,103 +2073,12 @@ Users may use the hosted tool for personal lead research, but may not copy, modi
 
       <div id="leadStatusMessage" class="status-message"></div>
     </section>
-
-    <section id="dashboardSection" class="card section-anchor" style="margin-top: 18px;">
-      <h2>6. Dashboard Stats</h2>
-      <p class="help">Quick view of lead volume, quality, pipeline status, and average score.</p>
-
-      <div class="stats-grid">
-        <div class="stat-card">
-          <span class="stat-label">Total Leads</span>
-          <span id="totalLeadsStat" class="stat-value">0</span>
-        </div>
-
-        <div class="stat-card">
-          <span class="stat-label">Hot Leads</span>
-          <span id="hotLeadsStat" class="stat-value">0</span>
-        </div>
-
-        <div class="stat-card">
-          <span class="stat-label">Warm Leads</span>
-          <span id="warmLeadsStat" class="stat-value">0</span>
-        </div>
-
-        <div class="stat-card">
-          <span class="stat-label">Cold Leads</span>
-          <span id="coldLeadsStat" class="stat-value">0</span>
-        </div>
-
-        <div class="stat-card">
-          <span class="stat-label">Contacted Leads</span>
-          <span id="contactedLeadsStat" class="stat-value">0</span>
-        </div>
-
-        <div class="stat-card">
-          <span class="stat-label">Replied Leads</span>
-          <span id="repliedLeadsStat" class="stat-value">0</span>
-        </div>
-
-        <div class="stat-card">
-          <span class="stat-label">Won Leads</span>
-          <span id="wonLeadsStat" class="stat-value">0</span>
-        </div>
-
-        <div class="stat-card">
-          <span class="stat-label">Average Lead Score</span>
-          <span id="averageScoreStat" class="stat-value">0</span>
-        </div>
-      </div>
+      </details>
     </section>
 
-    <section id="savedLeadsSection" class="card section-anchor" style="margin-top: 18px;">
-      <h2>7. Saved Leads</h2>
-      <p class="help">Your leads are saved in this browser only. Export CSV before clearing browser data.</p>
-
-      <div class="button-row">
-        <button id="exportCsvBtn">Export CSV Prospect List</button>
-        <button id="sendLeadsToSheetBtn" class="secondary" type="button">Send Leads to Google Sheets</button>
-        <button id="deleteAllBtn" class="danger">Delete All Leads</button>
-      </div>
-
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Business</th>
-              <th>Niche</th>
-              <th>City</th>
-              <th>Score</th>
-              <th>Temperature</th>
-              <th>Offer Angle</th>
-              <th>Content Quality</th>
-              <th>Posting Frequency</th>
-              <th>Has Video Content</th>
-              <th>Premium</th>
-              <th>Easy Contact</th>
-              <th>Decision Maker</th>
-              <th>Website</th>
-              <th>Maps</th>
-              <th>Contact</th>
-              <th>Email / Social</th>
-              <th>Phone</th>
-              <th>Status</th>
-              <th>Notes</th>
-              <th>Source &amp; Links</th>
-              <th>Added</th>
-              <th>Action</th>
-            </tr>
-          </thead>
-          <tbody id="leadTableBody">
-            <tr>
-              <td colspan="22" class="empty-state">No leads yet. Run the YouTube Finder, open a search link, or capture a profile with the extension.</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <section id="outreachSection" class="card section-anchor" style="margin-top: 18px;">
-      <h2>8. Email Outreach Campaign <span class="new-pill">NEW</span></h2>
+    <section id="view-outreach" class="view" data-view="outreach" hidden>
+    <section id="outreachSection" class="card section-anchor">
+      <h2>Email Outreach Campaign</h2>
       <p class="help">Pick leads, generate a personalized first email plus two follow-ups for each, review them, then queue them in your own Gmail. The Gmail sender (Google Apps Script) sends them at a safe pace, stops at your daily limit, and stops following up once someone replies.</p>
 
       <h3 style="margin: 16px 0 4px;">A. Choose leads</h3>
@@ -1743,7 +2189,7 @@ Users may use the hosted tool for personal lead research, but may not copy, modi
       <div id="campQueueStatus" class="status-message"></div>
       <div id="campQueueList" class="queue-list"></div>
 
-      <label for="campDoNotContact" style="margin-top: 18px;">Do Not Contact (one email or @domain.com per line)</label>
+      <label for="campDoNotContact">Do Not Contact (one email or @domain.com per line)</label>
       <textarea id="campDoNotContact" placeholder="someone@example.com&#10;@bigcompany.com"></textarea>
       <div class="button-row">
         <button id="campSaveDncBtn" class="secondary small-button" type="button">Save Do Not Contact List</button>
@@ -1754,9 +2200,154 @@ Users may use the hosted tool for personal lead research, but may not copy, modi
         Every email is signed with your real name and postal address and ends with an opt-out line. Anyone who replies "stop", "unsubscribe" or "not interested" is moved to Do Not Contact automatically. Start a new inbox at 10 to 15 emails a day and raise the limit by about 5 a day up to 50. Plain text, no attachments, and ideally no links in the first email.
       </div>
     </section>
+    </section>
 
-    <section id="settingsSection" class="card section-anchor" style="margin-top: 18px;">
-      <h2>9. Settings &amp; Connections <span class="new-pill">NEW</span></h2>
+    <section id="view-reddit" class="view" data-view="reddit" hidden>
+    <section id="redditSection" class="card section-anchor">
+      <h2>Reddit Hiring Posts</h2>
+      <p class="help">See people asking to hire an editor right now. Reads the newest public posts from the subreddits you choose. No key needed.</p>
+
+      <div class="row row-2">
+        <div>
+          <label for="redditSubs">Subreddits</label>
+          <input id="redditSubs" type="text" value="forhire, hireaneditor, VideoEditingRequests, slavelabour, jobbit" />
+        </div>
+        <div>
+          <label for="redditKeywords">Must Mention One Of</label>
+          <input id="redditKeywords" type="text" value="video, editor, editing, reels, shorts, youtube, podcast, motion" />
+        </div>
+      </div>
+
+      <div class="checkbox-row">
+        <label><input id="redditHiringOnly" type="checkbox" checked /> Only posts tagged as hiring</label>
+      </div>
+
+      <div class="button-row">
+        <button id="redditFetchBtn" type="button">Find Hiring Posts</button>
+      </div>
+
+      <div id="redditStatus" class="status-message"></div>
+      <div id="redditResults" class="reddit-list"></div>
+    </section>
+    </section>
+
+    <section id="view-icp" class="view" data-view="icp" hidden>
+    <section class="grid grid-2">
+      <div id="icpSection" class="card section-anchor">
+        <h2>ICP Setup</h2>
+        <p class="help">Choose a focused service, client category, location, and budget level.</p>
+
+        <label for="serviceType">Service Type</label>
+        <select id="serviceType">
+          <option value="Instagram Reels editing">Instagram Reels editing</option>
+          <option value="YouTube video editing">YouTube video editing</option>
+          <option value="YouTube Shorts repurposing">YouTube Shorts repurposing</option>
+          <option value="Talking-head clip editing">Talking-head clip editing</option>
+          <option value="Real estate video editing">Real estate video editing</option>
+          <option value="Restaurant reels">Restaurant reels</option>
+          <option value="Podcast clips">Podcast clips</option>
+          <option value="Ad creatives">Ad creatives</option>
+        </select>
+
+        <label for="clientCategory">Client Category</label>
+        <select id="clientCategory">
+          <option value="Real estate agents">Real estate agents</option>
+          <option value="Restaurants">Restaurants</option>
+          <option value="Cafes">Cafes</option>
+          <option value="Gyms">Gyms</option>
+          <option value="Dental clinics">Dental clinics</option>
+          <option value="Skin clinics">Skin clinics</option>
+          <option value="Beauty salons">Beauty salons</option>
+          <option value="Wedding planners">Wedding planners</option>
+          <option value="Business coaches">Business coaches</option>
+          <option value="Podcasts">Podcasts</option>
+          <option value="Interior designers">Interior designers</option>
+          <option value="Hotels">Hotels</option>
+          <option value="Local ecommerce brands">Local ecommerce brands</option>
+        </select>
+
+        <div class="row row-2">
+          <div>
+            <label for="targetCity">Target City</label>
+            <input id="targetCity" type="text" placeholder="Example: Dallas, London, Toronto" />
+          </div>
+
+          <div>
+            <label for="targetCountry">Target Country</label>
+            <input id="targetCountry" type="text" placeholder="Example: USA, UK, Canada" />
+          </div>
+        </div>
+
+        <label for="budgetLevel">Budget Level</label>
+        <select id="budgetLevel">
+          <option value="Low">Low</option>
+          <option value="Medium" selected>Medium</option>
+          <option value="Premium">Premium</option>
+        </select>
+
+        <div class="button-row">
+          <button id="saveIcpBtn">Save ICP</button>
+          <button id="clearIcpBtn" class="secondary">Clear ICP</button>
+        </div>
+
+        <div id="icpStatus" class="status-message"></div>
+
+        <div id="icpSummary" class="summary-card">
+          <h3>ICP Summary</h3>
+          <div class="summary-grid">
+            <div class="summary-item">
+              <strong>Service Type</strong>
+              <span id="summaryServiceType"></span>
+            </div>
+            <div class="summary-item">
+              <strong>Client Category</strong>
+              <span id="summaryClientCategory"></span>
+            </div>
+            <div class="summary-item">
+              <strong>Target Location</strong>
+              <span id="summaryLocation"></span>
+            </div>
+            <div class="summary-item">
+              <strong>Budget Level</strong>
+              <span id="summaryBudget"></span>
+            </div>
+            <div class="summary-item summary-wide">
+              <strong>Why This Client Type May Need Video Editing</strong>
+              <span id="summaryWhy"></span>
+            </div>
+            <div class="summary-item summary-wide">
+              <strong>Best Offer To Pitch</strong>
+              <span id="summaryOffer"></span>
+            </div>
+            <div class="summary-item summary-wide">
+              <strong>Best Platform To Check First</strong>
+              <span id="summaryPlatform"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="mapsSection" class="card section-anchor">
+        <h2>Google Maps Search Links</h2>
+        <p class="help">Generate 20 manual research links. Open them, review businesses, then save leads below.</p>
+
+        <div class="button-row">
+          <button id="generateLinksBtn">Generate Research Links</button>
+        </div>
+
+        <div id="searchResults" class="search-results">
+          <div class="search-item">
+            <strong>No research links yet</strong>
+            <span>Save your ICP first, then generate research links.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+    </section>
+
+    <section id="view-settings" class="view" data-view="settings" hidden>
+    <section id="settingsSection" class="card section-anchor">
+      <h2>Settings &amp; Connections</h2>
       <p class="help">Keys are saved only in this browser. They are never included in JSON backups or sent anywhere except the service they belong to.</p>
 
       <h3 style="margin: 14px 0 4px;">You (used in every message)</h3>
@@ -1841,7 +2432,7 @@ Users may use the hosted tool for personal lead research, but may not copy, modi
       </details>
 
       <h3 style="margin: 20px 0 4px;">Browser Extension (Instagram, LinkedIn and Google capture)</h3>
-      <p class="help" style="margin-bottom: 0;">The companion extension in the <code>extension/</code> folder adds an "Add to Lead Hunter" button to Instagram profiles, LinkedIn profiles and company pages, and Google results. Captured leads appear here automatically when this page is open. Status: <strong id="extensionStatus">not detected</strong></p>
+      <p class="help" style="margin-bottom: 0;">The companion extension in the <code>extension/</code> folder adds an "Add to Lead Hunter" button to Instagram profiles, LinkedIn profiles and company pages, and Google results. Captured leads appear here automatically when this page is open. Status: <strong class="extension-status-text">not detected</strong></p>
       <details class="setup-guide">
         <summary>How to install the extension (Chrome, Edge or Brave)</summary>
         <ol>
@@ -1860,8 +2451,86 @@ Users may use the hosted tool for personal lead research, but may not copy, modi
       </div>
       <div id="settingsStatus" class="status-message"></div>
     </section>
-    <section id="backupRestoreSection" class="card backup-section section-anchor" style="margin-top: 18px;">
-      <h2>10. Backup &amp; Restore</h2>
+    </section>
+
+    <section id="view-help" class="view" data-view="help" hidden>
+    <section id="howItWorks" class="card how-it-works">
+      <h2>How it works</h2>
+      <p class="help">Find leads, qualify them, then reach out. Use the parts you need.</p>
+
+      <div class="steps-grid">
+        <div class="step-card">
+          <span class="step-number">1</span>
+          <strong>Choose your ICP</strong>
+          <span>Select a service, client category, location, and budget level.</span>
+        </div>
+
+        <div class="step-card">
+          <span class="step-number">2</span>
+          <strong>Find leads</strong>
+          <span>Run the YouTube Finder, open Google Maps links, or capture Instagram and LinkedIn profiles with the browser extension.</span>
+        </div>
+
+        <div class="step-card">
+          <span class="step-number">3</span>
+          <strong>Save the best fits</strong>
+          <span>Each lead gets a match score. Save the good ones; repeats are skipped automatically.</span>
+        </div>
+
+        <div class="step-card">
+          <span class="step-number">4</span>
+          <strong>Prioritize Hot leads</strong>
+          <span>Use lead scoring and temperature badges to focus your time.</span>
+        </div>
+
+        <div class="step-card">
+          <span class="step-number">5</span>
+          <strong>Run email outreach</strong>
+          <span>Generate personalized emails, review them, and send them from your own Gmail with a daily limit and follow-ups.</span>
+        </div>
+
+        <div class="step-card">
+          <span class="step-number">6</span>
+          <strong>Track and export</strong>
+          <span>Sync sent and replied status, send leads to Google Sheets, or download CSV and JSON backups.</span>
+        </div>
+      </div>
+
+      <div class="privacy-note">
+        Your leads and API keys are stored only in your browser using localStorage. The app talks directly to the services you connect (YouTube, Reddit, Anthropic, and your own Google Apps Script). There is no server of ours in between. Export a JSON backup regularly.
+      </div>
+    </section>
+
+    <section class="release-grid">
+      <div id="aboutTool" class="card">
+        <h2>About Video Editing Lead Hunter</h2>
+        <p class="help">
+          Video Editing Lead Hunter is a browser-based lead finder and outreach tool for freelance video editors, designers and other service providers. It finds YouTube creators in your niche through the official YouTube Data API, captures Instagram and LinkedIn profiles you are viewing with a companion browser extension, scores every lead, and runs personalized email outreach from your own Gmail.
+        </p>
+
+        <div class="does-not-do-note">
+          This tool does not crawl Instagram, LinkedIn or Google Maps in bulk, buy or share email lists, require a login, or store your data on a server of ours. Emails are sent only after you review them, from your own Gmail account, with a daily limit and an opt-out line.
+        </div>
+      </div>
+
+      <div id="recommendedWorkflow" class="card">
+        <h2>Recommended workflow</h2>
+        <p class="help">Use this simple process to keep research focused and avoid wasting time on weak-fit prospects.</p>
+
+        <ol class="clean-list">
+          <li>Add your API keys and sender details in Settings.</li>
+          <li>In Find Leads, pick one or more niche chips and a country.</li>
+          <li>Save leads with a high match score and a contact method.</li>
+          <li>Capture extra leads from Instagram and LinkedIn with the extension.</li>
+          <li>Build an outreach campaign, review every email, then queue it.</li>
+          <li>Start at 10 to 15 emails a day and ramp up to 50 over 2 to 3 weeks.</li>
+          <li>Sync status daily and export a JSON backup regularly.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="backupRestoreSection" class="card backup-section section-anchor">
+      <h2>Backup &amp; Restore</h2>
       <p class="help">Back up all saved app data, restore a previous backup, or clear this app's saved browser data.</p>
 
       <div class="button-row">
@@ -1886,7 +2555,7 @@ Users may use the hosted tool for personal lead research, but may not copy, modi
         Importing a backup can replace your current saved ICP and leads. Clearing app data cannot be undone.
       </div>
     </section>
-
+    </section>
   </main>
 
 
@@ -2048,7 +2717,7 @@ Users may use the hosted tool for personal lead research, but may not copy, modi
   <p><strong>© 2026 Dabasmita Karmakar. All rights reserved.</strong></p>
   <p>This tool is free to use, but the source code, design, workflow, and written content may not be copied, redistributed, resold, rebranded, or republished without permission.</p>
 
-  <p>Version v2.0</p>
+  <p>Version v2.1</p>
 </footer>
 
   <script>
@@ -2141,7 +2810,7 @@ Users may use the hosted tool for personal lead research, but may not copy, modi
 
     let leads = [];
 
-    const APP_VERSION = "v2.0";
+    const APP_VERSION = "v2.1";
 
     const serviceOfferMap = {
       "Instagram Reels editing": "Pitch a monthly package of 8 to 12 polished Instagram Reels designed to build trust and bring in more local inquiries.",
@@ -3395,6 +4064,7 @@ ${softAsk}`;
     loadLeads();
     clearLeadForm();
   </script>
+  <script src="js/app-shell.js"></script>
   <script src="js/settings.js"></script>
   <script src="js/youtube-finder.js"></script>
   <script src="js/reddit-hiring.js"></script>

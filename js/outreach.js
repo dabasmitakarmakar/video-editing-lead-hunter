@@ -543,7 +543,7 @@ async function generateCampaignDrafts() {
   }
   if (!settings.myName) {
     setText("campGenerateStatus", "Add your name (and ideally your service and postal address) in Settings first.");
-    document.getElementById("settingsSection").scrollIntoView({ behavior: "smooth" });
+    goToSection("settingsSection");
     return;
   }
 
