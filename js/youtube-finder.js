@@ -281,7 +281,7 @@ async function ytFetch(endpoint, params, units) {
     const reason = data.error && data.error.errors && data.error.errors[0] && data.error.errors[0].reason;
     const message = (data.error && data.error.message) || `HTTP ${response.status}`;
     if (reason === "quotaExceeded" || reason === "dailyLimitExceeded") throw new Error("Your YouTube API quota for today is used up. It resets at midnight Pacific time.");
-    if (reason === "keyInvalid" || /API key not valid/i.test(message)) throw new Error("Your YouTube API key is not valid. Check it in Settings.");
+    if (reason === "keyInvalid" || /API key not valid/i.test(message)) throw new Error("Your YouTube key is not valid. Open Setup, step 2, paste it again and click Save and test.");
     if (/referer|referrer/i.test(message)) throw new Error("Your API key's website restriction blocks this page. Add this page's address to the key in Google Cloud.");
     if (reason === "accessNotConfigured" || /has not been used|is disabled/i.test(message)) throw new Error("YouTube Data API v3 is not enabled for your key's project. Enable it in Google Cloud, APIs & Services, Library.");
     throw new Error(`YouTube API error: ${message}`);
@@ -304,12 +304,6 @@ function parseIsoDuration(duration) {
 /* ---------------- Search run ---------------- */
 
 async function runYoutubeFinder() {
-  const settings = getSettings();
-  if (!settings.youtubeKey) {
-    setStatus("Add your free YouTube API key in Settings first.");
-    goToSection("settingsSection");
-    return;
-  }
 
   const options = readFinderOptions();
   if (!VIDEO_TYPES.includes(options.videoType)) {
@@ -317,6 +311,16 @@ async function runYoutubeFinder() {
     document.getElementById("ytVideoTypeChips").classList.add("needs-pick");
     document.getElementById("ytVideoTypeHelp").classList.add("needs-pick");
     document.getElementById("ytVideoTypeChips").scrollIntoView({ block: "center", behavior: "smooth" });
+    return;
+  }
+  const settings = getSettings();
+  if (!settings.youtubeKey) {
+    setStatus("One-time step: connect YouTube with a free key (about 3 minutes). Your filters are saved.");
+    saveFinderPrefs();
+    sessionStorage.setItem("velh_return_find", "1");
+    goToSection("setupYoutube");
+    const keyStatus = document.getElementById("youtubeKeyStatus");
+    if (keyStatus) keyStatus.textContent = "To search YouTube you need a free key. Follow steps 1 to 4 here; afterwards a button takes you straight back to your search.";
     return;
   }
   const plan = buildSearchPlan(options.maxSearches);
@@ -516,10 +520,13 @@ function scoreChannel(result, keyword) {
 }
 
 function passesContactFilter(result, options) {
-  if (options.requireEmail && !result.email) return false;
-  if (options.requireInstagram && !result.instagram) return false;
-  if (options.requireWhatsapp && !result.phone) return false;
-  if (options.requireAny && !(result.email || result.instagram || result.phone || result.website || result.linkedin)) return false;
+  // Ticked contact types are "any of these": a lead with an email OR Instagram passes when both are ticked.
+  const wanted = [];
+  if (options.requireEmail) wanted.push(Boolean(result.email));
+  if (options.requireInstagram) wanted.push(Boolean(result.instagram));
+  if (options.requireWhatsapp) wanted.push(Boolean(result.phone));
+  if (wanted.length && !wanted.some(Boolean)) return false;
+  if (!wanted.length && options.requireAny && !(result.email || result.instagram || result.phone || result.website || result.linkedin)) return false;
   return true;
 }
 

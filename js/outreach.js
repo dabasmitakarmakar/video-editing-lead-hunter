@@ -266,6 +266,7 @@ function renderCampaignLeads() {
     }).join("");
   }
   setText("campLeadCount", `${campaignSelection.size} selected of ${candidates.length} leads with email`);
+  renderTemplatePreview();
 }
 
 function selectTopCandidates() {
@@ -310,6 +311,7 @@ function applyTemplateSet(key) {
   document.getElementById("campFollow1").value = set.follow1;
   document.getElementById("campFollow2").value = set.follow2;
   saveTemplate();
+  renderTemplatePreview();
 }
 
 function saveTemplate() {
@@ -525,7 +527,7 @@ async function personalizeWithAi(lead, settings) {
 
 function describeAiError(error) {
   const status = error && error.status;
-  if (status === 401) return "the Anthropic key was rejected (check it in Settings)";
+  if (status === 401) return "the Anthropic key was rejected (check it in Setup)";
   if (status === 429) return "rate limited by Anthropic, try fewer leads at once";
   if (status === 400 && /credit|billing/i.test(error.message || "")) return "your Anthropic account needs credit";
   return (error && error.message) || "unknown error";
@@ -542,14 +544,14 @@ async function generateCampaignDrafts() {
     return;
   }
   if (!settings.myName) {
-    setText("campGenerateStatus", "Add your name (and ideally your service and postal address) in Settings first.");
-    goToSection("settingsSection");
+    setText("campGenerateStatus", "Add your name, what you offer and your city in Setup first (step 1). It's a one-time step.");
+    goToSection("setupDetails");
     return;
   }
 
   const useAi = document.getElementById("campUseAi").checked;
   if (useAi && !settings.anthropicKey) {
-    setText("campGenerateStatus", "Add your Anthropic API key in Settings, or untick AI personalization.");
+    setText("campGenerateStatus", "Add your Anthropic API key in Setup (step 5), or untick the AI option.");
     return;
   }
 
@@ -679,7 +681,8 @@ function renderQueue() {
           <textarea class="queue-follow2" ${editable ? "" : "readonly"}>${escapeHtml(item.follow2)}</textarea>
         </details>
         <div class="button-row">
-          <a class="chip" href="${escapeHtml(gmailUrl)}" target="_blank" rel="noopener noreferrer">Open in Gmail compose</a>
+          <a class="chip queue-open-gmail" href="${escapeHtml(gmailUrl)}" target="_blank" rel="noopener noreferrer">Open in Gmail</a>
+          ${editable ? '<button class="secondary small-button queue-mark-sent" type="button">Mark as sent</button>' : ""}
           ${editable ? '<button class="danger small-button queue-remove" type="button">Remove</button>' : ""}
         </div>
       </div>`;
@@ -700,17 +703,62 @@ function updateQueueItemFromInput(event) {
   saveQueue();
 }
 
+function markDraftSentByHand(id) {
+  const item = outreachQueue.find(function(entry) { return entry.id === id; });
+  if (!item || item.state !== "draft") return;
+  item.state = "sent";
+  item.note = "sent by you from Gmail (follow-ups are up to you)";
+  item.sentAt = new Date().toISOString();
+  const lead = leads.find(function(entry) { return entry.id === item.leadId; });
+  if (lead && ["New", "Checked", "Queued"].includes(lead.status)) {
+    lead.status = "Contacted";
+    saveLeads();
+    renderLeads();
+  }
+  saveQueue();
+  renderQueue();
+  renderCampaignLeads();
+}
+
+/* ---------------- Live preview ---------------- */
+
+const PREVIEW_SAMPLE_LEAD = {
+  name: "Sarah Talks Business",
+  contact: "Sarah",
+  niche: "Podcasts",
+  source: "YouTube",
+  latestVideoTitle: "Episode 12: Building a podcast brand",
+  latestVideoSeconds: 2900
+};
+
+function renderTemplatePreview() {
+  const settings = getSettings();
+  const selected = leads.find(function(lead) { return campaignSelection.has(lead.id); });
+  const lead = selected ? getScoredLead(selected) : PREVIEW_SAMPLE_LEAD;
+  const tokens = buildTokens(lead, null, settings, document.getElementById("campIncludePortfolio").checked);
+  setText("campPreviewFor", selected
+    ? `for ${cleanLeadName(selected.name)}, the first selected lead`
+    : "for a sample lead. Select leads in step A to preview a real one.");
+  setText("campPreviewSubject", `Subject: ${fillTemplate(document.getElementById("campSubject").value, tokens)}`);
+  const missing = !settings.myName ? "\n\n(Add your name in Setup so it appears here instead of [your name].)" : "";
+  setText("campPreviewBody", `${fillTemplate(document.getElementById("campBody").value, tokens)}\n\n${buildFooter(settings)}${missing}`);
+}
+
 /* ---------------- Gmail sender actions ---------------- */
 
 async function queueApprovedEmails() {
   const settings = getSettings();
   const approved = outreachQueue.filter(function(item) { return item.state === "draft" && item.approved; });
   if (!approved.length) {
-    setText("campQueueStatus", "No approved drafts to queue.");
+    setText("campQueueStatus", "No approved emails waiting. Write emails in step B first.");
+    return;
+  }
+  if (!settings.scriptUrl) {
+    setText("campQueueStatus", "Automatic sending isn't connected yet. Either connect it once in Setup (step 3, free), or use Open in Gmail on each email below.");
     return;
   }
   if (!settings.address) {
-    if (!confirm("You have not added a postal address in Settings. US anti-spam law requires one in commercial emails. Queue anyway?")) {
+    if (!confirm("You have not added your city and country in Setup. US anti-spam law requires a postal address in sales emails. Send anyway?")) {
       return;
     }
   }
@@ -871,7 +919,11 @@ document.getElementById("campClearSelBtn").addEventListener("click", function() 
 });
 ["campSubject", "campBody", "campFollow1", "campFollow2", "campFollowDays"].forEach(function(id) {
   document.getElementById(id).addEventListener("change", saveTemplate);
+  document.getElementById(id).addEventListener("input", renderTemplatePreview);
 });
+document.getElementById("campIncludePortfolio").addEventListener("change", renderTemplatePreview);
+document.getElementById("campTemplateSet").addEventListener("change", renderTemplatePreview);
+document.addEventListener("velh:settings-changed", renderTemplatePreview);
 document.getElementById("campResetTemplateBtn").addEventListener("click", function() {
   applyTemplateSet(document.getElementById("campTemplateSet").value);
 });
@@ -879,6 +931,10 @@ document.getElementById("campGenerateBtn").addEventListener("click", generateCam
 document.getElementById("campQueueList").addEventListener("input", updateQueueItemFromInput);
 document.getElementById("campQueueList").addEventListener("change", updateQueueItemFromInput);
 document.getElementById("campQueueList").addEventListener("click", function(event) {
+  if (event.target.classList.contains("queue-mark-sent")) {
+    markDraftSentByHand(event.target.closest(".queue-item").dataset.id);
+    return;
+  }
   if (!event.target.classList.contains("queue-remove")) return;
   const card = event.target.closest(".queue-item");
   outreachQueue = outreachQueue.filter(function(item) { return item.id !== card.dataset.id; });
@@ -901,3 +957,4 @@ populateTemplateSets();
 refreshNicheFilter();
 renderCampaignLeads();
 renderQueue();
+renderTemplatePreview();

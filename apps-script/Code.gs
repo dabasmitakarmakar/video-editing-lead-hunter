@@ -15,7 +15,7 @@
  */
 
 // ===================== YOUR SETTINGS =====================
-const SECRET = 'CHANGE-ME-to-a-long-random-phrase';  // must match "Shared Secret" in the app
+const SECRET = 'CHANGE-ME-to-a-long-random-phrase';  // "Copy my script" in the app fills this in for you
 const SENDER_NAME = '';            // name recipients see, e.g. 'Alex Rivera'. Empty = your Google account name
 const DAILY_START = 15;            // emails per day on the first sending day
 const DAILY_STEP = 5;              // added each day after that

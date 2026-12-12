@@ -9,6 +9,7 @@ const EXTENSION_SOURCE = "velh-extension";
 const PAGE_SOURCE = "velh-page";
 function setExtensionStatus(text) {
   document.querySelectorAll(".extension-status-text").forEach(function(element) { element.textContent = text; });
+  document.dispatchEvent(new Event("velh:extension-status"));
 }
 
 const ALLOWED_CAPTURE_SOURCES = ["Instagram", "LinkedIn", "Google", "YouTube", "Website"];

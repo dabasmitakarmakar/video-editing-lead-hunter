@@ -1713,6 +1713,51 @@ Users may use the hosted tool for personal lead research, but may not copy, modi
     .about-credit { margin: 4px 0 0; color: var(--muted); font-size: 13px; }
     .empty-logo { width: 96px; height: 96px; filter: drop-shadow(0 10px 24px rgba(47, 91, 255, 0.35)); }
     .reddit-source { margin-left: 6px; font-size: 11px; color: var(--muted); }
+    /* ---------- Guided setup and outreach clarity ---------- */
+    .free-banner { margin: 6px 0 16px; padding: 14px 16px; border-radius: 12px; background: rgba(61, 220, 132, 0.1); border: 1px solid rgba(61, 220, 132, 0.4); color: #d6ffe6; }
+    .setup-checklist { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 8px; margin-bottom: 18px; }
+    button.check-row { display: flex; align-items: center; gap: 10px; text-align: left; padding: 12px; border-radius: 12px; background: var(--surface-2); border: 1px solid var(--border); color: var(--text); font-weight: 600; box-shadow: none; }
+    button.check-row em { margin-left: auto; font-style: normal; font-size: 12px; font-weight: 500; color: var(--muted); }
+    button.check-row.done { border-color: rgba(61, 220, 132, 0.5); }
+    button.check-row.done em { color: var(--success); }
+    .check-dot { flex: none; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; border: 2px solid var(--border-strong); font-size: 13px; color: #04120a; }
+    .check-row.done .check-dot { background: var(--success); border-color: var(--success); }
+    .setup-card { margin: 0 0 16px; padding: 18px; border-radius: 14px; background: var(--surface-2); border: 1px solid var(--border); }
+    .setup-head { display: flex; gap: 14px; align-items: flex-start; margin-bottom: 8px; }
+    .setup-head h3 { margin: 4px 0 6px; }
+    .setup-num { flex: none; width: 36px; height: 36px; border-radius: 10px; display: inline-grid; place-items: center; background: var(--primary); color: #fff; font-weight: 800; }
+    em.req, em.opt { font-style: normal; font-size: 12px; font-weight: 600; margin-left: 6px; }
+    em.req { color: #ff9b9e; }
+    em.opt { color: var(--muted); }
+    .free-pill { display: inline-block; margin-left: 6px; padding: 2px 8px; border-radius: 999px; font-size: 12px; background: rgba(61, 220, 132, 0.15); color: var(--success); vertical-align: middle; }
+    ol.wizard { list-style: none; counter-reset: wiz; margin: 8px 0 0; padding: 0; }
+    ol.wizard > li { counter-increment: wiz; display: grid; grid-template-columns: 32px minmax(0, 1fr) auto; gap: 12px; align-items: start; padding: 12px 0; border-top: 1px solid var(--border); }
+    ol.wizard > li::before { content: counter(wiz); width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--surface-4); color: var(--accent-text); font-weight: 800; font-size: 14px; }
+    ol.wizard p { margin: 4px 0 0; color: var(--muted); font-size: 14px; }
+    ol.wizard strong { color: var(--text); }
+    a.wizard-link, button.wizard-link { display: inline-flex; align-items: center; justify-content: center; white-space: nowrap; padding: 10px 14px; border-radius: 10px; background: var(--primary); color: #fff; font-weight: 700; font-size: 14px; text-decoration: none; border: 0; }
+    a.wizard-link:hover, button.wizard-link:hover { background: var(--primary-dark); }
+    @media (max-width: 640px) { ol.wizard > li { grid-template-columns: 28px minmax(0, 1fr); } ol.wizard .wizard-link { grid-column: 2; justify-self: start; } }
+    .key-row { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+    .key-row input { flex: 1 1 240px; margin: 0; }
+    .saved-note { margin: 6px 0 0; font-size: 13px; color: var(--success); min-height: 1em; }
+    kbd { padding: 1px 6px; border-radius: 5px; border: 1px solid var(--border-strong); background: var(--surface-3); font-size: 12px; }
+    .script-box { width: 100%; min-height: 160px; margin-top: 8px; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12px; }
+    details.setup-ai > summary { display: flex; align-items: center; gap: 12px; cursor: pointer; font-weight: 700; font-size: 17px; }
+    details.setup-ai[open] > summary { margin-bottom: 10px; }
+    .how-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin: 8px 0 6px; }
+    .how-strip div { display: flex; gap: 10px; align-items: center; padding: 12px; border-radius: 12px; background: var(--surface-2); border: 1px solid var(--border); font-size: 14px; }
+    .how-strip b { flex: none; width: 28px; height: 28px; border-radius: 8px; display: grid; place-items: center; background: var(--primary); color: #fff; }
+    .auto-note { margin: 6px 0 12px; padding: 12px 14px; border-radius: 12px; background: var(--royal-tint); border: 1px solid var(--royal-line); font-size: 14px; line-height: 1.7; }
+    .auto-note code { white-space: nowrap; }
+    .preview-card { margin: 12px 0; padding: 14px 16px; border-radius: 12px; background: #050a1a; border: 1px dashed var(--border-strong); }
+    .preview-head { margin-bottom: 8px; }
+    .preview-subject { font-weight: 700; margin-bottom: 8px; }
+    .preview-body { margin: 0; white-space: pre-wrap; font-family: inherit; font-size: 14px; line-height: 1.6; color: var(--text); }
+    .send-ways { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; margin: 8px 0 12px; }
+    .send-ways div { padding: 12px 14px; border-radius: 12px; background: var(--surface-2); border: 1px solid var(--border); font-size: 14px; }
+    .send-ways strong { display: block; margin-bottom: 4px; }
+    .send-ways span { color: var(--muted); }
   </style>
 </head>
 <body>
@@ -1736,7 +1781,7 @@ Users may use the hosted tool for personal lead research, but may not copy, modi
     <button class="app-tab" type="button" data-view="outreach">Email Outreach</button>
     <button class="app-tab" type="button" data-view="reddit">Reddit Hiring</button>
     <button class="app-tab" type="button" data-view="icp">ICP &amp; Maps</button>
-    <button class="app-tab" type="button" data-view="settings">Settings</button>
+    <button class="app-tab" type="button" data-view="settings">Setup</button>
     <button class="app-tab" type="button" data-view="help">Help &amp; Backup</button>
   </nav>
   <main class="app-main">
@@ -1854,24 +1899,28 @@ Users may use the hosted tool for personal lead research, but may not copy, modi
           </div>
 
           <div class="side-block">
-            <label class="side-label" for="ytBudget">YouTube quota this run can use</label>
+            <label class="side-label" for="ytBudget">How many searches this run</label>
             <select id="ytBudget">
-              <option value="300">Up to 300 units (3 searches)</option>
-              <option value="500">Up to 500 units (5 searches)</option>
-              <option value="1000" selected>Up to 1,000 units (10 searches)</option>
-              <option value="2500">Up to 2,500 units (25 searches)</option>
-              <option value="5000">Up to 5,000 units (50 searches)</option>
+              <option value="300">3 searches (quick test)</option>
+              <option value="500">5 searches</option>
+              <option value="1000" selected>10 searches</option>
+              <option value="2500">25 searches</option>
+              <option value="5000">50 searches</option>
             </select>
+            <p class="side-help">More searches find more leads. You get about 90 free searches a day.</p>
           </div>
 
           <div class="side-block">
             <span class="side-label">Must have</span>
             <div class="checkbox-stack">
-              <label><input id="ytRequireAny" type="checkbox" checked /> At least one contact</label>
+              <label><input id="ytRequireAny" type="checkbox" checked /> Any way to contact them</label>
               <label><input id="ytRequireEmail" type="checkbox" /> Email</label>
               <label><input id="ytRequireInstagram" type="checkbox" /> Instagram</label>
               <label><input id="ytRequireWhatsapp" type="checkbox" /> WhatsApp / phone</label>
-              <label><input id="ytIncludeHidden" type="checkbox" /> Include hidden subscriber counts</label>
+            </div>
+            <p class="side-help">If you tick more than one, a lead needs just one of them. Tick only Email if you plan to email everyone.</p>
+            <div class="checkbox-stack">
+              <label><input id="ytIncludeHidden" type="checkbox" /> Also include channels that hide their subscriber count</label>
             </div>
           </div>
 
@@ -2114,8 +2163,12 @@ Users may use the hosted tool for personal lead research, but may not copy, modi
 
     <section id="view-outreach" class="view" data-view="outreach" hidden>
     <section id="outreachSection" class="card section-anchor">
-      <h2>Email Outreach Campaign</h2>
-      <p class="help">Pick leads, generate a personalized first email plus two follow-ups for each, review them, then queue them in your own Gmail. The Gmail sender (Google Apps Script) sends them at a safe pace, stops at your daily limit, and stops following up once someone replies.</p>
+      <h2>Email Outreach</h2>
+      <div class="how-strip">
+        <div><b>A</b><span>Pick the leads to email</span></div>
+        <div><b>B</b><span>Pick a template. Each lead's details are filled in for you</span></div>
+        <div><b>C</b><span>Check the emails, then send them, either automatically or with one click each</span></div>
+      </div>
 
       <h3 style="margin: 16px 0 4px;">A. Choose leads</h3>
       <div class="row row-4">
@@ -2171,18 +2224,25 @@ Users may use the hosted tool for personal lead research, but may not copy, modi
         </table>
       </div>
 
-      <h3 style="margin: 20px 0 4px;">B. Write the sequence</h3>
+      <h3 style="margin: 20px 0 4px;">B. Pick a template</h3>
+      <div class="auto-note">
+        <strong>You don't type anything for each lead.</strong> The words in curly brackets are swapped automatically for every lead:
+        <code>{{firstName}}</code> their first name (or "there"), <code>{{leadName}}</code> their channel or business name,
+        <code>{{latestVideo}}</code> their latest video, <code>{{personalLine}}</code> a sentence about their content,
+        <code>{{offerIdea}}</code> a free sample that fits their videos, and <code>{{myName}}</code>, <code>{{myService}}</code>, <code>{{portfolioLine}}</code>, <code>{{signature}}</code> from your Setup.
+        The template is a starting point: change any words you like, and the preview below shows the real email.
+      </div>
       <div class="row row-2">
         <div>
-          <label for="campTemplateSet">Template</label>
+          <label for="campTemplateSet">Template for</label>
           <select id="campTemplateSet"></select>
         </div>
         <div>
-          <label for="campFollowDays">Follow-up Timing</label>
+          <label for="campFollowDays">Follow-up emails (if they don't reply)</label>
           <select id="campFollowDays">
-            <option value="3,7">Day 3 and day 7</option>
-            <option value="4,10" selected>Day 4 and day 10</option>
-            <option value="5,14">Day 5 and day 14</option>
+            <option value="3,7">2 follow-ups: 3 days and 7 days after the first email</option>
+            <option value="4,10" selected>2 follow-ups: 4 days and 10 days after the first email</option>
+            <option value="5,14">2 follow-ups: 5 days and 14 days after the first email</option>
             <option value="0,0">No follow-ups</option>
           </select>
         </div>
@@ -2201,24 +2261,30 @@ Users may use the hosted tool for personal lead research, but may not copy, modi
           <textarea id="campFollow2" style="min-height: 140px;"></textarea>
         </div>
       </div>
-      <div class="template-tokens">
-        Tokens: <code>{{firstName}}</code><code>{{leadName}}</code><code>{{niche}}</code><code>{{latestVideo}}</code><code>{{observation}}</code><code>{{offerIdea}}</code><code>{{personalLine}}</code><code>{{myName}}</code><code>{{myService}}</code><code>{{portfolioLine}}</code><code>{{signature}}</code>
+      <div class="preview-card">
+        <div class="preview-head"><strong>Preview</strong> <span id="campPreviewFor" class="muted-small"></span></div>
+        <div id="campPreviewSubject" class="preview-subject"></div>
+        <pre id="campPreviewBody" class="preview-body"></pre>
       </div>
       <div class="checkbox-row">
-        <label><input id="campUseAi" type="checkbox" /> Personalize the opening line and subject with AI (needs an Anthropic key in Settings)</label>
+        <label><input id="campUseAi" type="checkbox" /> Also rewrite the opening line with AI (optional, needs an Anthropic API key in Setup)</label>
         <label><input id="campIncludePortfolio" type="checkbox" /> Put my portfolio link in the first email</label>
       </div>
       <div class="button-row">
-        <button id="campGenerateBtn" type="button">Generate Emails for Selected Leads</button>
+        <button id="campGenerateBtn" type="button">Write emails for the selected leads</button>
         <button id="campResetTemplateBtn" class="secondary" type="button">Reset Template</button>
       </div>
       <div id="campGenerateStatus" class="status-message"></div>
 
-      <h3 style="margin: 20px 0 4px;">C. Review and send</h3>
-      <p class="help">Read and edit each email before you queue it. Untick anything that does not read right.</p>
+      <h3 style="margin: 20px 0 4px;">C. Check and send</h3>
+      <p class="help">Read each email and change anything you like. Untick <strong>Approve</strong> on any you don't want to send. Then send them one of two ways:</p>
+      <div class="send-ways">
+        <div><strong>One click each (no setup)</strong><span>Click <b>Open in Gmail</b> on an email, press Send in Gmail, then click <b>Mark as sent</b> here.</span></div>
+        <div><strong>Automatically</strong><span>Connect automatic sending in Setup once, then click <b>Send approved emails automatically</b>. It sends at a safe pace with follow-ups.</span></div>
+      </div>
       <div class="button-row">
-        <button id="campQueueBtn" type="button">Queue Approved Emails in Gmail Sender</button>
-        <button id="campSyncBtn" class="secondary" type="button">Sync Sent / Replied Status</button>
+        <button id="campQueueBtn" type="button">Send approved emails automatically</button>
+        <button id="campSyncBtn" class="secondary" type="button">Check who replied</button>
         <button id="campExportCsvBtn" class="secondary" type="button">Export Queue CSV</button>
         <button id="campClearQueueBtn" class="danger" type="button">Clear Unsent Drafts</button>
       </div>
@@ -2399,109 +2465,180 @@ Users may use the hosted tool for personal lead research, but may not copy, modi
 
     <section id="view-settings" class="view" data-view="settings" hidden>
     <section id="settingsSection" class="card section-anchor">
-      <h2>Settings &amp; Connections</h2>
-      <p class="help">Keys are saved only in this browser. They are never included in JSON backups or sent anywhere except the service they belong to.</p>
-
-      <h3 style="margin: 14px 0 4px;">You (used in every message)</h3>
-      <div class="row row-3">
-        <div>
-          <label for="setMyName">Your Name</label>
-          <input id="setMyName" type="text" placeholder="Example: Alex Rivera" />
-        </div>
-        <div>
-          <label for="setMyService">Your Service</label>
-          <input id="setMyService" type="text" placeholder="Example: YouTube and Shorts editing" />
-        </div>
-        <div>
-          <label for="setPortfolio">Portfolio URL</label>
-          <input id="setPortfolio" type="url" placeholder="https://your-portfolio.com" />
-        </div>
-      </div>
-      <div class="row row-2">
-        <div>
-          <label for="setSignature">Signature Line</label>
-          <input id="setSignature" type="text" placeholder="Example: Alex Rivera · Rivera Edits" />
-        </div>
-        <div>
-          <label for="setAddress">Postal Address (required by US anti-spam law)</label>
-          <input id="setAddress" type="text" placeholder="City, street or PO box, country" />
-        </div>
+      <h2>Setup</h2>
+      <div class="free-banner">
+        <strong>Everything here is free.</strong> No Claude subscription, no credit card. You only need a Google account. Set things up once; the tool remembers them in this browser and fills them into every search and email automatically.
       </div>
 
-      <h3 style="margin: 20px 0 4px;">YouTube Data API</h3>
-      <label for="setYoutubeKey">YouTube API Key</label>
-      <input id="setYoutubeKey" type="password" autocomplete="off" placeholder="AIza..." />
-      <details class="setup-guide">
-        <summary>How to get a free YouTube API key (about 5 minutes, no card)</summary>
-        <ol>
-          <li>Open console.cloud.google.com and create a project (any name).</li>
-          <li>Go to APIs &amp; Services, Library, search "YouTube Data API v3" and click Enable.</li>
-          <li>Go to APIs &amp; Services, Credentials, Create credentials, API key.</li>
-          <li>Click the new key, set Application restrictions to "Websites" and add the address where you open this tool. Under API restrictions choose YouTube Data API v3.</li>
-          <li>Paste the key here and click Save Settings. You get 10,000 free units a day; each keyword search uses about 100.</li>
+      <div id="setupChecklist" class="setup-checklist" aria-label="Setup progress"></div>
+
+      <!-- 1. Your details -->
+      <div id="setupDetails" class="setup-card">
+        <div class="setup-head"><span class="setup-num">1</span><div><h3>Your details</h3><p class="help">Typed once, then added to every email automatically. You never type them per lead.</p></div></div>
+        <div class="row row-2">
+          <div>
+            <label for="setMyName">Your name <em class="req">needed for emails</em></label>
+            <input id="setMyName" type="text" placeholder="Example: Alex Rivera" />
+          </div>
+          <div>
+            <label for="setMyService">What you offer <em class="req">needed for emails</em></label>
+            <input id="setMyService" type="text" placeholder="Example: video editing and content strategy" />
+          </div>
+        </div>
+        <div class="row row-2">
+          <div>
+            <label for="setPortfolio">Portfolio link <em class="opt">optional</em></label>
+            <input id="setPortfolio" type="url" placeholder="A Google Drive folder, YouTube playlist or website" />
+          </div>
+          <div>
+            <label for="setAddress">Your city and country <em class="req">needed for emails</em></label>
+            <input id="setAddress" type="text" placeholder="Example: Dhaka, Bangladesh" />
+          </div>
+        </div>
+        <details class="setup-guide">
+          <summary>Why does it ask for my city and country? Can I change my signature?</summary>
+          <p>Anti-spam law in the US (and many other countries) says a sales email must include a real postal address. A city and country is the minimum; a business or PO box address is better. It goes in the small print at the bottom of each email, next to the "reply stop" line.</p>
+          <label for="setSignature">Signature <em class="opt">optional</em></label>
+          <input id="setSignature" type="text" placeholder="Leave empty to use your name" />
+        </details>
+        <p id="detailsSaved" class="saved-note" aria-live="polite"></p>
+      </div>
+
+      <!-- 2. YouTube key -->
+      <div id="setupYoutube" class="setup-card">
+        <div class="setup-head"><span class="setup-num">2</span><div><h3>Connect YouTube <span class="free-pill">free</span></h3><p class="help">Needed for Find Leads. Google gives every account a free key for searching YouTube: about 90 searches a day, no card, about 3 minutes. Open each link in a new tab, do the step, then come back here.</p></div></div>
+        <ol class="wizard">
+          <li>
+            <div><strong>Create a free Google Cloud project</strong>
+            <p>Sign in with any Google account. Type any project name, like <em>Lead Hunter</em>, and click <strong>Create</strong>. If it asks you to accept the terms, accept them. It doesn't ask for a card.</p></div>
+            <a class="wizard-link" href="https://console.cloud.google.com/projectcreate" target="_blank" rel="noopener noreferrer">Open step 1</a>
+          </li>
+          <li>
+            <div><strong>Turn on YouTube for that project</strong>
+            <p>Check your new project's name is shown at the top of the page, then click the blue <strong>Enable</strong> button. Wait until the page changes.</p></div>
+            <a class="wizard-link" href="https://console.cloud.google.com/apis/library/youtube.googleapis.com" target="_blank" rel="noopener noreferrer">Open step 2</a>
+          </li>
+          <li>
+            <div><strong>Create your key and copy it</strong>
+            <p>Click <strong>+ Create credentials</strong> at the top, then <strong>API key</strong>. If it asks for a name, any name is fine. A long key starting with <code>AIza</code> appears: click the copy icon next to it.</p></div>
+            <a class="wizard-link" href="https://console.cloud.google.com/apis/credentials" target="_blank" rel="noopener noreferrer">Open step 3</a>
+          </li>
+          <li>
+            <div><strong>Paste the key here</strong>
+            <div class="key-row">
+              <input id="setYoutubeKey" type="password" autocomplete="off" placeholder="Paste your key (starts with AIza)" aria-label="YouTube API key" />
+              <button id="testYoutubeBtn" type="button">Save and test</button>
+            </div>
+            <p id="youtubeKeyStatus" class="status-message" aria-live="polite"></p>
+            <button id="backToFindBtn" class="secondary" type="button" hidden>Back to Find Leads</button></div>
+          </li>
         </ol>
-      </details>
-
-      <h3 style="margin: 20px 0 4px;">AI Personalization (optional)</h3>
-      <div class="row row-2">
-        <div>
-          <label for="setAnthropicKey">Anthropic API Key</label>
-          <input id="setAnthropicKey" type="password" autocomplete="off" placeholder="sk-ant-..." />
-        </div>
-        <div>
-          <label for="setAiModel">Model</label>
-          <select id="setAiModel">
-            <option value="claude-opus-5-5">Claude Opus 5.5 (best writing)</option>
-            <option value="claude-sonnet-5-5">Claude Sonnet 5.5 (faster, cheaper)</option>
-            <option value="claude-haiku-5-5">Claude Haiku 5.5 (cheapest)</option>
-          </select>
-        </div>
+        <details class="setup-guide">
+          <summary>Optional: protect your key</summary>
+          <p>Your key only works for YouTube searches, and it's only stored in this browser. To stop anyone else using it, open step 3 again, click the key's name, choose <strong>Websites</strong> under Application restrictions and add <code id="toolAddress">this tool's address</code>, choose <strong>YouTube Data API v3</strong> under API restrictions, and save.</p>
+        </details>
       </div>
-      <div class="settings-note">Get a key at console.anthropic.com under API Keys, and set a monthly spend limit there. The key is used straight from your browser, so only use this on your own computer and never on a shared or public copy of the tool.</div>
 
-      <h3 style="margin: 20px 0 4px;">Gmail Sender (Google Apps Script)</h3>
-      <div class="row row-2">
-        <div>
-          <label for="setScriptUrl">Apps Script Web App URL</label>
-          <input id="setScriptUrl" type="url" placeholder="https://script.google.com/macros/s/.../exec" />
-        </div>
-        <div>
-          <label for="setScriptToken">Shared Secret</label>
-          <input id="setScriptToken" type="password" autocomplete="off" placeholder="Same value as SECRET in the script" />
-        </div>
+      <!-- 3. Gmail sender -->
+      <div id="setupGmail" class="setup-card">
+        <div class="setup-head"><span class="setup-num">3</span><div><h3>Automatic sending from your Gmail <span class="free-pill">free</span> <em class="opt">optional</em></h3>
+          <p class="help"><strong>You can skip this.</strong> Without it, every email the tool writes has an <strong>Open in Gmail</strong> button: one click opens it ready to send, and you press Send. With it, the tool sends for you from your own Gmail at a safe pace, sends follow-ups, and stops when someone replies. It's a small script that runs free in your own Google account. About 5 minutes.</p></div></div>
+        <ol class="wizard">
+          <li>
+            <div><strong>Open a new Google Sheet</strong>
+            <p>Use the Gmail account you want to send from (check the picture at the top right of the sheet).</p></div>
+            <a class="wizard-link" href="https://sheets.new" target="_blank" rel="noopener noreferrer">Open step 1</a>
+          </li>
+          <li>
+            <div><strong>Open the script editor</strong>
+            <p>In the sheet's menu, click <strong>Extensions</strong>, then <strong>Apps Script</strong>. A code editor opens in a new tab.</p></div>
+          </li>
+          <li>
+            <div><strong>Copy your script and paste it in</strong>
+            <p>Click the button. In the code editor, select everything (<kbd>Ctrl</kbd>+<kbd>A</kbd>, or <kbd>Cmd</kbd>+<kbd>A</kbd> on a Mac), paste (<kbd>Ctrl</kbd>+<kbd>V</kbd>), then click the save icon. Your script already contains your private password, so there's nothing to edit.</p>
+            <p id="copyScriptStatus" class="status-message" aria-live="polite"></p></div>
+            <button id="copyScriptBtn" class="wizard-link" type="button">Copy my script</button>
+          </li>
+          <li>
+            <div><strong>Run "setup" once and allow it</strong>
+            <p>At the top of the editor, pick <strong>setup</strong> in the menu next to <strong>Run</strong>, then click <strong>Run</strong>. Google asks for permission: click <strong>Review permissions</strong>, pick your account, then <strong>Advanced</strong> → <strong>Go to … (unsafe)</strong> → <strong>Allow</strong>. The warning appears because the script is yours and private, not a published app.</p></div>
+          </li>
+          <li>
+            <div><strong>Publish it as a web app</strong>
+            <p>Click <strong>Deploy</strong> → <strong>New deployment</strong>. Click the gear next to "Select type" and choose <strong>Web app</strong>. Set <strong>Execute as: Me</strong> and <strong>Who has access: Anyone</strong>, then click <strong>Deploy</strong>. Copy the <strong>Web app URL</strong> it shows.</p></div>
+          </li>
+          <li>
+            <div><strong>Paste the web app URL here</strong>
+            <div class="key-row">
+              <input id="setScriptUrl" type="url" placeholder="https://script.google.com/macros/s/.../exec" aria-label="Web app URL" />
+              <button id="testScriptBtn" type="button">Connect</button>
+            </div>
+            <p id="settingsStatus" class="status-message" aria-live="polite"></p></div>
+          </li>
+        </ol>
+        <details class="setup-guide">
+          <summary>Advanced: password and sending limits</summary>
+          <p>The password below is created for you and is already inside the script you copied. Only change it if you also change <code>SECRET</code> at the top of the script. Sending limits are at the top of the script: it starts at 15 emails a day, adds 5 a day, and stops at 50. It sends on weekdays from 9am to 5pm in your Google Sheet's time zone.</p>
+          <label for="setScriptToken">Script password</label>
+          <input id="setScriptToken" type="text" autocomplete="off" />
+        </details>
       </div>
-      <details class="setup-guide">
-        <summary>How to set up the Gmail sender (about 10 minutes)</summary>
-        <ol>
-          <li>Create a new Google Sheet in the Gmail account you will send from. Open Extensions, Apps Script.</li>
-          <li>Delete the sample code and paste everything from <code>apps-script/Code.gs</code> in this repository.</li>
-          <li>At the top of the script, change <code>SECRET</code> to a long random phrase. Paste the same phrase in Shared Secret here.</li>
-          <li>Set your sending limits at the top of the script (defaults: start at 15 a day, add 5 a day, stop at 50).</li>
-          <li>Run the <code>setup</code> function once and accept the permissions. It creates the sheets and the sending schedule.</li>
-          <li>Click Deploy, New deployment, type Web app. Execute as: Me. Who has access: Anyone. Deploy and copy the URL into Apps Script Web App URL here.</li>
-          <li>Click Save Settings, then Test Connection.</li>
-        </ol>
-      </details>
 
-      <h3 style="margin: 20px 0 4px;">Browser Extension (Instagram, LinkedIn and Google capture)</h3>
-      <p class="help" style="margin-bottom: 0;">The companion extension in the <code>extension/</code> folder adds an "Add to Lead Hunter" button to Instagram profiles, LinkedIn profiles and company pages, and Google results. Captured leads appear here automatically when this page is open. Status: <strong class="extension-status-text">not detected</strong></p>
-      <details class="setup-guide">
-        <summary>How to install the extension (Chrome, Edge or Brave)</summary>
-        <ol>
-          <li>Download this repository (Code, Download ZIP) and unzip it.</li>
-          <li>Open chrome://extensions (or edge://extensions), turn on Developer mode.</li>
-          <li>Click Load unpacked and choose the <code>extension</code> folder.</li>
-          <li>If you open this tool from your own computer (a file:// address), click Details on the extension and turn on "Allow access to file URLs".</li>
-          <li>Visit an Instagram or LinkedIn profile and click the blue "Add to Lead Hunter" button. Then come back here.</li>
+      <!-- 4. Extension -->
+      <div id="setupExtension" class="setup-card">
+        <div class="setup-head"><span class="setup-num">4</span><div><h3>Save leads from Instagram and LinkedIn <span class="free-pill">free</span> <em class="opt">optional</em></h3>
+          <p class="help">A small browser add-on that puts an <strong>Add to Lead Hunter</strong> button on Instagram profiles, LinkedIn profiles and Google results. One click saves that person here. It only reads the page you're looking at, when you click. Works in Chrome, Edge and Brave on a computer. Status: <strong class="extension-status-text">not detected</strong></p></div></div>
+        <ol class="wizard">
+          <li>
+            <div><strong>Download the add-on and unzip it</strong>
+            <p>On Windows: right-click the downloaded file → <strong>Extract All</strong>. On a Mac: double-click it. You get a folder called <strong>lead-hunter-extension</strong>. Keep it somewhere safe, like Documents: the browser loads it from there.</p></div>
+            <a class="wizard-link" href="downloads/lead-hunter-extension.zip" download>Download add-on</a>
+          </li>
+          <li>
+            <div><strong>Open your browser's extensions page</strong>
+            <p>Browsers don't allow a link to this page, so copy the address, paste it into the address bar and press Enter. Edge: <code>edge://extensions</code>. Brave: <code>brave://extensions</code>.</p></div>
+            <button class="wizard-link copy-text" type="button" data-copy="chrome://extensions">Copy chrome://extensions</button>
+          </li>
+          <li>
+            <div><strong>Turn on Developer mode</strong>
+            <p>It's a switch at the top right of the extensions page (bottom left in Edge).</p></div>
+          </li>
+          <li>
+            <div><strong>Click "Load unpacked" and choose the folder</strong>
+            <p>Pick the <strong>lead-hunter-extension</strong> folder you unzipped (the one that contains <code>manifest.json</code>). A detective icon appears in the extensions list.</p></div>
+          </li>
+          <li>
+            <div><strong>Try it</strong>
+            <p>Keep this tab open. Open any Instagram or LinkedIn profile in another tab and click the blue <strong>Add to Lead Hunter</strong> button at the bottom right. Come back here: the person is in <strong>My Leads</strong>, and the top of this page says <strong>Extension: connected</strong>.</p></div>
+          </li>
         </ol>
+      </div>
+
+      <!-- 5. AI -->
+      <details id="setupAi" class="setup-card setup-ai">
+        <summary><span class="setup-num">5</span> AI writing <em class="opt">optional, not needed</em></summary>
+        <p class="help">You don't need this. Without AI, every email is already personal: it uses the creator's name, channel, latest video, a note that fits their content and a matching free-sample offer. AI only rewrites the opening line to sound more natural. It needs an Anthropic API key, which is pay-as-you-go and separate from any Claude subscription. Get one at console.anthropic.com and set a spend limit there. Only use it on your own computer.</p>
+        <div class="row row-2">
+          <div>
+            <label for="setAnthropicKey">Anthropic API key</label>
+            <input id="setAnthropicKey" type="password" autocomplete="off" placeholder="sk-ant-..." />
+          </div>
+          <div>
+            <label for="setAiModel">Model</label>
+            <select id="setAiModel">
+              <option value="claude-opus-5-5">Claude Opus 5.5 (best writing)</option>
+              <option value="claude-sonnet-5-5">Claude Sonnet 5.5 (faster, cheaper)</option>
+              <option value="claude-haiku-5-5">Claude Haiku 5.5 (cheapest)</option>
+            </select>
+          </div>
+        </div>
       </details>
 
       <div class="button-row">
-        <button id="saveSettingsBtn" type="button">Save Settings</button>
-        <button id="testScriptBtn" class="secondary" type="button">Test Gmail Sender Connection</button>
-        <button id="clearKeysBtn" class="danger" type="button">Remove Saved Keys</button>
+        <button id="saveSettingsBtn" type="button">Save everything</button>
+        <button id="clearKeysBtn" class="danger" type="button">Remove saved keys</button>
       </div>
-      <div id="settingsStatus" class="status-message"></div>
+      <p class="help">Changes are also saved automatically as you type. Keys stay in this browser only and are never included in backups.</p>
     </section>
     </section>
 
@@ -2576,7 +2713,7 @@ Users may use the hosted tool for personal lead research, but may not copy, modi
         <p class="help">Use this simple process to keep research focused and avoid wasting time on weak-fit prospects.</p>
 
         <ol class="clean-list">
-          <li>Add your API keys and sender details in Settings.</li>
+          <li>Open Setup: add your details and connect YouTube (free). Automatic sending, the add-on and AI are optional.</li>
           <li>In Find Leads, pick one or more niche chips and a country.</li>
           <li>Save leads with a high match score and a contact method.</li>
           <li>Capture extra leads from Instagram and LinkedIn with the extension.</li>

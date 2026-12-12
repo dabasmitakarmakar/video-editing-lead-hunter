@@ -25,18 +25,18 @@ First created on June 28, 2026 by **@dabasmitaedits**.
 
 ## Setup
 
-Everything is free except optional AI personalization, which uses your own Anthropic API key.
+Everything is free. There's no Claude subscription and no credit card; you only need a Google account. The **Setup** tab walks through each step with direct links and a progress checklist.
 
-1. **Open the tool.** Host `index.html` and the `js/` folder (GitHub Pages works), or open `index.html` from your computer.
-2. **Settings, You.** Add your name, service, portfolio, signature and postal address. Every email includes the postal address, which US anti-spam law requires.
-3. **Settings, YouTube Data API.** Create a free key in Google Cloud (enable "YouTube Data API v3", then create an API key). You get 10,000 units a day. One keyword search costs about 100 units, so you can run about 90 searches a day.
-4. **Settings, Gmail sender.** Create a Google Sheet, open Extensions > Apps Script and paste `apps-script/Code.gs`. Set `SECRET`, run `setup` once, then deploy as a Web app (Execute as: Me, Who has access: Anyone). Paste the URL and secret into Settings, then click Test.
-5. **Optional: AI.** Paste an Anthropic API key (console.anthropic.com) and pick a model. Set a spend limit in the Anthropic console. The key is used directly from your browser, so only do this on your own computer.
-6. **Optional: Extension.** Open chrome://extensions, turn on Developer mode, click Load unpacked and choose the `extension` folder. If you open the tool from a file:// address, turn on "Allow access to file URLs" for the extension. If you host the tool somewhere other than GitHub Pages or localhost, add that address to the bridge `matches` list in `extension/manifest.json`.
+1. **Open the tool** in Chrome, Edge or Brave (GitHub Pages works, or open `index.html` from your computer).
+2. **Your details.** Your name, what you offer and your city and country. They're typed once and added to every email automatically.
+3. **Connect YouTube (needed for Find Leads, free).** Three links take you straight to the right Google Cloud pages: create a project, turn on YouTube, create a key. Paste the key and click **Save and test**; the tool explains any problem in plain words. If you pressed Find leads before setting this up, a button takes you back to your search.
+4. **Automatic sending (optional, free).** Without it, every email has an **Open in Gmail** button and a **Mark as sent** button. To have the tool send for you, open a new Google Sheet, go to Extensions > Apps Script, and click **Copy my script**: the script is copied with your private password already inside. Paste it, run `setup`, deploy it as a web app (Execute as: Me, Who has access: Anyone), and paste the URL back.
+5. **Instagram and LinkedIn add-on (optional, free).** Download `downloads/lead-hunter-extension.zip` from the Setup tab, unzip it, open `chrome://extensions`, turn on Developer mode, click Load unpacked and choose the `lead-hunter-extension` folder. If you host the tool somewhere other than GitHub Pages or localhost, add that address to the bridge `matches` list in `extension/manifest.json`. After changing anything in `extension/`, rebuild the zip.
+6. **AI writing (optional, not needed).** Emails are already personalized without AI. An Anthropic API key (pay-as-you-go, separate from any Claude subscription) only rewrites the opening line.
 
 ## Recommended workflow
 
-1. In Find Leads, pick one or more niche chips and a country. Tick "Email" if you only want leads you can email.
+1. In Find Leads, pick one or more niche chips, a video type and a country. Tick "Email" if you only want leads you can email (ticking several contact types means a lead needs any one of them).
 2. Save leads with a high match score. Capture extra leads from Instagram and LinkedIn with the extension.
 3. In Email Outreach, choose a template, select the top leads, and generate drafts.
 4. Read and edit every draft, untick anything that doesn't read right, then queue them.
@@ -69,6 +69,7 @@ Everything is free except optional AI personalization, which uses your own Anthr
 - `js/outreach.js`: campaigns, templates, AI personalization, review queue
 - `apps-script/Code.gs`: Gmail sender and Google Sheets export
 - `extension/`: Chrome, Edge and Brave capture extension (Manifest V3)
+- `downloads/lead-hunter-extension.zip`: the same extension, zipped for the one-click download in Setup
 
 ## Ownership and Rights
 

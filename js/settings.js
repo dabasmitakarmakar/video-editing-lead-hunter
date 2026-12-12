@@ -20,7 +20,9 @@ const DEFAULT_SETTINGS = {
   anthropicKey: "",
   aiModel: "claude-opus-5-5",
   scriptUrl: "",
-  scriptToken: ""
+  scriptToken: "",
+  youtubeOk: false,
+  scriptOk: false
 };
 
 const SETTINGS_FIELDS = {
@@ -45,15 +47,25 @@ function getSettings() {
   }
 }
 
-function saveSettingsFromForm() {
-  const settings = {};
+function storeSettings(settings) {
+  localStorage.setItem(SETTINGS_STORAGE_KEY, JSON.stringify(settings));
+  document.dispatchEvent(new Event("velh:settings-changed"));
+}
+
+function saveSettingsFromForm(options) {
+  const previous = getSettings();
+  const settings = { ...previous };
   Object.keys(SETTINGS_FIELDS).forEach(function(key) {
     const element = document.getElementById(SETTINGS_FIELDS[key]);
-    settings[key] = element ? element.value.trim() : "";
+    if (element) settings[key] = element.value.trim();
   });
-  localStorage.setItem(SETTINGS_STORAGE_KEY, JSON.stringify(settings));
-  setText("settingsStatus", "Settings saved in this browser.");
-  document.dispatchEvent(new Event("velh:settings-changed"));
+  // A changed key or URL has to be tested again.
+  if (settings.youtubeKey !== previous.youtubeKey) settings.youtubeOk = false;
+  if (settings.scriptUrl !== previous.scriptUrl || settings.scriptToken !== previous.scriptToken) settings.scriptOk = false;
+  storeSettings(settings);
+  if (!(options && options.quiet)) setText("detailsSaved", "Saved.");
+  renderSetupChecklist();
+  return settings;
 }
 
 function fillSettingsForm() {
@@ -74,10 +86,13 @@ function clearSavedKeys() {
   settings.youtubeKey = "";
   settings.anthropicKey = "";
   settings.scriptUrl = "";
-  settings.scriptToken = "";
-  localStorage.setItem(SETTINGS_STORAGE_KEY, JSON.stringify(settings));
+  settings.scriptToken = makeSecret();
+  settings.youtubeOk = false;
+  settings.scriptOk = false;
+  storeSettings(settings);
   fillSettingsForm();
-  setText("settingsStatus", "Saved keys removed.");
+  renderSetupChecklist();
+  setText("detailsSaved", "Saved keys removed.");
 }
 
 function setText(id, text) {
@@ -343,7 +358,7 @@ function formatNumber(value) {
 async function callGmailSender(action, payload) {
   const settings = getSettings();
   if (!settings.scriptUrl || !settings.scriptToken) {
-    throw new Error("Add your Apps Script Web App URL and Shared Secret in Settings first.");
+    throw new Error("Automatic sending is not connected yet. Connect it in Setup (step 3), or use Open in Gmail on each email.");
   }
   if (!/^https:\/\/script\.google(usercontent)?\.com\//.test(settings.scriptUrl)) {
     throw new Error("The Apps Script URL should start with https://script.google.com/");
@@ -370,13 +385,165 @@ async function callGmailSender(action, payload) {
 }
 
 async function testGmailSender() {
-  setText("settingsStatus", "Testing connection...");
+  saveSettingsFromForm({ quiet: true });
+  if (!getSettings().scriptUrl) {
+    setText("settingsStatus", "Paste the Web app URL from step 5 first.");
+    return;
+  }
+  setText("settingsStatus", "Connecting...");
   try {
     const data = await callGmailSender("ping");
-    setText("settingsStatus", `Connected to ${data.account || "your Gmail"}. Today's limit: ${data.dailyLimit}, sent today: ${data.sentToday}, waiting in queue: ${data.queued}.`);
+    const settings = getSettings();
+    settings.scriptOk = true;
+    storeSettings(settings);
+    setText("settingsStatus", `Connected to ${data.account || "your Gmail"}. It can send ${data.dailyLimit} emails today (sent so far: ${data.sentToday}, waiting: ${data.queued}).`);
   } catch (error) {
-    setText("settingsStatus", `Connection failed: ${error.message}`);
+    const settings = getSettings();
+    settings.scriptOk = false;
+    storeSettings(settings);
+    let hint = error.message;
+    if (/password|token|secret|unauthori/i.test(hint)) hint = "the script's password doesn't match. Click \"Copy my script\" again, paste it over everything in the code editor, save, then deploy again (Deploy → Manage deployments → edit → New version).";
+    else if (/JSON|Failed to fetch|NetworkError|Load failed/i.test(hint)) hint = "Google didn't answer like a web app. Check step 5: type Web app, Execute as Me, Who has access Anyone. Then copy the URL that ends in /exec.";
+    setText("settingsStatus", `Not connected yet: ${hint}`);
   }
+  renderSetupChecklist();
+}
+
+/* ---------------- Guided setup ---------------- */
+
+function makeSecret() {
+  const bytes = new Uint8Array(18);
+  crypto.getRandomValues(bytes);
+  return "lh-" + Array.from(bytes, function(b) { return b.toString(16).padStart(2, "0"); }).join("");
+}
+
+function ensureScriptSecret() {
+  const settings = getSettings();
+  if (!settings.scriptToken) {
+    settings.scriptToken = makeSecret();
+    storeSettings(settings);
+  }
+  return getSettings().scriptToken;
+}
+
+async function copyText(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+    return true;
+  } catch (error) {
+    return false;
+  }
+}
+
+const SCRIPT_SOURCE_FALLBACK_URL = "https://github.com/dabasmitakarmakar/video-editing-lead-hunter/blob/main/apps-script/Code.gs";
+
+async function copyGmailScript() {
+  const secret = ensureScriptSecret();
+  fillSettingsForm();
+  setText("copyScriptStatus", "Getting your script...");
+  let source = "";
+  try {
+    const response = await fetch("apps-script/Code.gs", { cache: "no-store" });
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    source = await response.text();
+  } catch (error) {
+    source = "";
+  }
+  const secretLine = /const SECRET = '[^']*';/;
+  if (!source || !secretLine.test(source)) {
+    const status = document.getElementById("copyScriptStatus");
+    status.innerHTML = `Couldn't load the script from here (this happens when the tool is opened as a file). Open <a href="${SCRIPT_SOURCE_FALLBACK_URL}" target="_blank" rel="noopener noreferrer">the script on GitHub</a>, copy it all, paste it in, then replace <code>CHANGE-ME-to-a-long-random-phrase</code> with this password: <code>${escapeHtml(secret)}</code>`;
+    return;
+  }
+  source = source.replace(secretLine, `const SECRET = '${secret}';`);
+  if (await copyText(source)) {
+    setText("copyScriptStatus", "Copied, with your private password already inside. Now paste it into the code editor and save.");
+  } else {
+    setText("copyScriptStatus", "Your browser blocked copying. Select all the text in the box below, copy it, and paste it into the code editor.");
+    const box = document.createElement("textarea");
+    box.className = "script-box";
+    box.readOnly = true;
+    box.value = source;
+    document.getElementById("copyScriptStatus").after(box);
+    box.focus();
+    box.select();
+  }
+}
+
+function describeYoutubeKeyError(data, status) {
+  const error = (data && data.error) || {};
+  const reason = (error.errors && error.errors[0] && error.errors[0].reason) || "";
+  const details = JSON.stringify(error.details || "");
+  const message = String(error.message || "");
+  if (/keyInvalid/.test(reason) || /API key not valid|API_KEY_INVALID/i.test(message + details)) {
+    return "Google says this key isn't valid. Copy it again from step 3 (it starts with AIza) and paste the whole thing.";
+  }
+  if (/accessNotConfigured|SERVICE_DISABLED/i.test(reason + details) || /has not been used|is disabled/i.test(message)) {
+    return "YouTube isn't turned on for this key's project yet. Do step 2 (click Enable), make sure the same project is selected at the top, wait a minute, then test again.";
+  }
+  if (/referer|referrer|ipRefererBlocked|API_KEY_HTTP_REFERRER_BLOCKED/i.test(reason + message + details)) {
+    return "The key is limited to other websites. Open step 3, click the key's name, and under Application restrictions add this tool's address, or choose None.";
+  }
+  if (/quotaExceeded|dailyLimitExceeded/i.test(reason)) {
+    return "This key works, but today's free searches are used up. They reset at midnight Pacific time.";
+  }
+  return `Google answered: ${message || "HTTP " + status}`;
+}
+
+async function testYoutubeKey() {
+  const settings = saveSettingsFromForm({ quiet: true });
+  if (!settings.youtubeKey) {
+    setText("youtubeKeyStatus", "Paste your key first. It's a long text starting with AIza.");
+    return;
+  }
+  if (!/^AIza[0-9A-Za-z_\-]{20,}$/.test(settings.youtubeKey)) {
+    setText("youtubeKeyStatus", "That doesn't look like a YouTube key. It should start with AIza and have no spaces. Copy it again from step 3.");
+    return;
+  }
+  setText("youtubeKeyStatus", "Testing your key...");
+  let ok = false;
+  try {
+    const query = new URLSearchParams({ part: "id", id: "UC_x5XG1OV2P6uZZ5FSM9Ttw", key: settings.youtubeKey });
+    const response = await fetch(`https://www.googleapis.com/youtube/v3/channels?${query.toString()}`);
+    if (typeof addQuotaUsed === "function") addQuotaUsed(1);
+    const data = await response.json().catch(function() { return {}; });
+    if (response.ok) {
+      ok = true;
+      setText("youtubeKeyStatus", "It works! YouTube is connected. You can search now.");
+    } else {
+      setText("youtubeKeyStatus", describeYoutubeKeyError(data, response.status));
+    }
+  } catch (error) {
+    setText("youtubeKeyStatus", "Couldn't reach YouTube. Check your internet connection and try again.");
+  }
+  const updated = getSettings();
+  updated.youtubeOk = ok;
+  storeSettings(updated);
+  const back = document.getElementById("backToFindBtn");
+  if (back) back.hidden = !(ok && sessionStorage.getItem("velh_return_find"));
+  renderSetupChecklist();
+}
+
+function renderSetupChecklist() {
+  const box = document.getElementById("setupChecklist");
+  if (!box) return;
+  const settings = getSettings();
+  const extensionText = (document.querySelector(".extension-status-text") || {}).textContent || "";
+  const rows = [
+    { target: "setupDetails", label: "Your details", done: Boolean(settings.myName && settings.myService && settings.address), need: "Needed for emails" },
+    { target: "setupYoutube", label: "YouTube connected", done: Boolean(settings.youtubeKey && settings.youtubeOk), need: settings.youtubeKey ? "Key saved, click Save and test" : "Needed for Find Leads" },
+    { target: "setupGmail", label: "Automatic sending", done: Boolean(settings.scriptUrl && settings.scriptOk), need: "Optional" },
+    { target: "setupExtension", label: "Instagram and LinkedIn add-on", done: /connected/i.test(extensionText), need: "Optional" },
+    { target: "setupAi", label: "AI writing", done: Boolean(settings.anthropicKey), need: "Optional, not needed" }
+  ];
+  box.innerHTML = rows.map(function(row) {
+    return `<button type="button" class="check-row ${row.done ? "done" : ""}" data-target="${row.target}"><span class="check-dot" aria-hidden="true">${row.done ? "✓" : ""}</span><span>${escapeHtml(row.label)}</span><em>${row.done ? "Done" : escapeHtml(row.need)}</em></button>`;
+  }).join("");
+}
+
+function fillToolAddress() {
+  const element = document.getElementById("toolAddress");
+  if (element && /^https?:/.test(location.protocol)) element.textContent = location.origin + location.pathname;
 }
 
 async function sendLeadsToSheet() {
@@ -422,10 +589,50 @@ renderLeads = function() {
   document.dispatchEvent(new Event("velh:leads-changed"));
 };
 
-document.getElementById("saveSettingsBtn").addEventListener("click", saveSettingsFromForm);
+document.getElementById("saveSettingsBtn").addEventListener("click", function() {
+  saveSettingsFromForm();
+  setText("detailsSaved", "Everything is saved in this browser.");
+});
 document.getElementById("testScriptBtn").addEventListener("click", testGmailSender);
+document.getElementById("testYoutubeBtn").addEventListener("click", testYoutubeKey);
+document.getElementById("copyScriptBtn").addEventListener("click", copyGmailScript);
+document.getElementById("backToFindBtn").addEventListener("click", function() {
+  sessionStorage.removeItem("velh_return_find");
+  document.getElementById("backToFindBtn").hidden = true;
+  showView("find");
+  document.getElementById("ytFindBtn").click();
+});
+document.getElementById("setupChecklist").addEventListener("click", function(event) {
+  const row = event.target.closest("[data-target]");
+  if (!row) return;
+  const target = document.getElementById(row.dataset.target);
+  if (target.tagName === "DETAILS") target.open = true;
+  target.scrollIntoView({ behavior: "smooth", block: "start" });
+});
+document.getElementById("view-settings").addEventListener("click", async function(event) {
+  const button = event.target.closest(".copy-text");
+  if (!button) return;
+  const done = await copyText(button.dataset.copy);
+  const original = button.dataset.label || button.textContent;
+  button.dataset.label = original;
+  button.textContent = done ? "Copied" : button.dataset.copy;
+  setTimeout(function() { button.textContent = original; }, 2000);
+});
+let settingsAutosaveTimer = null;
+Object.values(SETTINGS_FIELDS).forEach(function(id) {
+  const element = document.getElementById(id);
+  if (!element) return;
+  element.addEventListener("input", function() {
+    clearTimeout(settingsAutosaveTimer);
+    settingsAutosaveTimer = setTimeout(function() { saveSettingsFromForm(); }, 500);
+  });
+});
+document.addEventListener("velh:extension-status", renderSetupChecklist);
 document.getElementById("clearKeysBtn").addEventListener("click", clearSavedKeys);
 document.getElementById("sendLeadsToSheetBtn").addEventListener("click", sendLeadsToSheet);
 
+ensureScriptSecret();
 fillSettingsForm();
+fillToolAddress();
+renderSetupChecklist();
 renderLeads();
