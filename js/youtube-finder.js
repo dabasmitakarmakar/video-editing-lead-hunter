@@ -86,6 +86,7 @@ const COUNTRY_OPTIONS = [
   { code: "NZ", name: "New Zealand", lang: "en" },
   { code: "IE", name: "Ireland", lang: "en" },
   { code: "IN", name: "India", lang: "en" },
+  { code: "BD", name: "Bangladesh", lang: "bn" },
   { code: "AE", name: "United Arab Emirates", lang: "en" },
   { code: "SA", name: "Saudi Arabia", lang: "ar" },
   { code: "SG", name: "Singapore", lang: "en" },
