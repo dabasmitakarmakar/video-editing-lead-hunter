@@ -499,6 +499,30 @@ function describeYoutubeKeyError(data, status) {
   return `Google answered: ${message || "HTTP " + status}`;
 }
 
+function showYoutubeErrorDetails(data, status, key) {
+  const box = document.getElementById("youtubeKeyStatus");
+  if (!box) return;
+  const error = (data && data.error) || {};
+  const first = (error.errors && error.errors[0]) || {};
+  const info = (error.details || []).find(function(item) { return item && item.reason; }) || {};
+  const lines = [
+    "HTTP " + status + " · " + (error.status || "-"),
+    "Reason: " + (info.reason || first.reason || "-"),
+    "Service: " + ((info.metadata && (info.metadata.service || info.metadata.serviceTitle)) || "-"),
+    "Project: " + ((info.metadata && (info.metadata.consumer || info.metadata.containerInfo)) || "-"),
+    "Key used: " + key.slice(0, 4) + "…" + key.slice(-4) + " (" + key.length + " characters)",
+    "Message: " + (error.message || "-")
+  ];
+  const details = document.createElement("details");
+  details.className = "key-error-details";
+  const summary = document.createElement("summary");
+  summary.textContent = "Show Google's full answer (safe to screenshot)";
+  const pre = document.createElement("pre");
+  pre.textContent = lines.join("\n");
+  details.append(summary, pre);
+  box.append(details);
+}
+
 async function testYoutubeKey() {
   const settings = saveSettingsFromForm({ quiet: true });
   if (!settings.youtubeKey) {
@@ -521,6 +545,7 @@ async function testYoutubeKey() {
       setText("youtubeKeyStatus", "It works! YouTube is connected. You can search now.");
     } else {
       setText("youtubeKeyStatus", describeYoutubeKeyError(data, response.status));
+      showYoutubeErrorDetails(data, response.status, settings.youtubeKey);
     }
   } catch (error) {
     setText("youtubeKeyStatus", "Couldn't reach YouTube. Check your internet connection and try again.");
