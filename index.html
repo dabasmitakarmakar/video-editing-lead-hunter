@@ -1758,6 +1758,68 @@ Users may use the hosted tool for personal lead research, but may not copy, modi
     .send-ways div { padding: 12px 14px; border-radius: 12px; background: var(--surface-2); border: 1px solid var(--border); font-size: 14px; }
     .send-ways strong { display: block; margin-bottom: 4px; }
     .send-ways span { color: var(--muted); }
+    /* ---------- User guide (Help tab) ---------- */
+    .ug { margin-bottom: 22px; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; background: var(--card); text-align: left; }
+    .ug p { margin: 0 0 10px; max-width: 75ch; color: var(--text); line-height: 1.6; }
+    .ug a { color: var(--accent-text); }
+    .ug strong { color: #fff; }
+    .ug code { background: var(--surface-3); border: 1px solid var(--border); border-radius: 6px; padding: 1px 6px; font-size: 13px; }
+    .ug ul, .ug ol { margin: 6px 0 12px; padding-left: 22px; }
+    .ug li { margin: 6px 0; max-width: 75ch; line-height: 1.55; }
+    .ug-hero { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 28px; align-items: center; padding: clamp(20px, 4vw, 40px); background: radial-gradient(ellipse at 80% 20%, rgba(47, 91, 255, 0.35), transparent 60%), linear-gradient(180deg, #060b1d, var(--card)); }
+    .ug-hero h2 { margin: 0; font-size: clamp(28px, 4vw, 44px); line-height: 1.08; font-weight: 800; color: #fff; }
+    .ug-lead { margin-top: 14px !important; font-size: 17px; color: #c9d3f5 !important; }
+    .ug-credit { color: var(--muted) !important; font-size: 14px; }
+    .ug-credit b { color: var(--accent-text); }
+    .ug-pitch { margin-top: 16px; padding: 16px 18px; border-radius: 14px; background: var(--royal-tint); border: 1px solid var(--royal-line); }
+    .ug-pitch h3 { margin: 0 0 6px; font-size: 15px; color: var(--accent-text); }
+    .ug-pitch p { margin: 0; }
+    .ug-art { display: grid; justify-items: center; gap: 14px; }
+    .ug-art img { width: min(220px, 60%); height: auto; filter: drop-shadow(0 20px 36px rgba(47, 91, 255, 0.45)); }
+    .ug-flow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; width: 100%; }
+    .ug-flow div { padding: 10px; border-radius: 12px; background: var(--surface-2); border: 1px solid var(--border); text-align: center; }
+    .ug-flow b { display: block; color: #fff; font-size: 16px; }
+    .ug-flow span { font-size: 12px; color: var(--muted); }
+    .ug-nav { display: flex; gap: 6px; overflow-x: auto; padding: 10px clamp(12px, 3vw, 28px); border-block: 1px solid var(--border); background: #050a1a; }
+    .ug-nav a { flex: none; padding: 8px 12px; border-radius: 999px; color: var(--muted) !important; text-decoration: none; font-size: 14px; font-weight: 600; }
+    .ug-nav a:hover, .ug-nav a:focus-visible { color: #fff !important; background: var(--surface-3); }
+    .ug-block { padding: clamp(20px, 3.5vw, 36px) clamp(16px, 3.5vw, 36px); scroll-margin-top: 80px; }
+    .ug-alt { background: #070c1f; border-block: 1px solid var(--border); }
+    .ug-h { margin: 0 0 10px; font-size: clamp(22px, 2.8vw, 30px); font-weight: 800; color: #fff; line-height: 1.15; }
+    .ug h4 { margin: 6px 0 8px; font-size: 19px; color: #fff; }
+    .ug-need { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin-top: 14px; }
+    .ug-need div { padding: 14px; border-radius: 12px; background: var(--surface-2); border: 1px solid var(--border); }
+    .ug-need b { display: block; color: #fff; margin-bottom: 4px; }
+    .ug-need span { color: var(--muted); font-size: 14px; }
+    .ug-tag { display: inline-block; margin-left: 6px; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; background: var(--surface-4); color: var(--accent-text); vertical-align: middle; }
+    .ug-tag.ug-opt { color: #ffc46b; }
+    .ug-step { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 16px; padding: 20px 0; border-top: 1px solid var(--border); }
+    .ug-step:first-of-type { border-top: 0; }
+    .ug-num { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: var(--primary); color: #fff; font-size: 19px; font-weight: 800; box-shadow: 0 8px 20px rgba(47, 91, 255, 0.4); }
+    .ug-where { color: var(--muted) !important; font-size: 14px; }
+    .ug-note { margin-top: 10px !important; padding: 12px 14px; border-radius: 10px; background: #0f1833; border-left: 3px solid #ffc46b; font-size: 15px; }
+    .ug-bars { display: grid; gap: 8px; margin: 8px 0 12px; max-width: 540px; }
+    .ug-bar { display: grid; grid-template-columns: 100px minmax(0, 1fr); gap: 10px; align-items: center; font-size: 14px; }
+    .ug-bar i { display: block; height: 22px; padding: 2px 8px; border-radius: 6px; background: linear-gradient(90deg, #1e44d8, #7d9bff); color: #fff; font-style: normal; font-size: 12px; white-space: nowrap; }
+    .ug-routine { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; margin: 12px 0 18px; }
+    .ug-routine div { padding: 14px; border-radius: 12px; background: var(--surface-2); border: 1px solid var(--border); }
+    .ug-routine b { display: block; font-size: 26px; color: var(--accent-text); }
+    .ug-routine span { font-size: 15px; }
+    .ug details { margin: 8px 0; padding: 12px 14px; border-radius: 12px; background: var(--surface-2); border: 1px solid var(--border); max-width: 900px; }
+    .ug summary { cursor: pointer; font-weight: 600; color: #fff; }
+    .ug details p { margin: 10px 0 0; }
+    .setup-card { scroll-margin-top: 80px; }
+    .about-wrap { margin-bottom: 22px; }
+    @media (max-width: 820px) { .ug-hero { grid-template-columns: 1fr; } .ug-art { order: -1; } .ug-art img { width: 150px; } }
+    @media (max-width: 520px) { .ug-step { grid-template-columns: 1fr; gap: 8px; } .ug-flow { grid-template-columns: 1fr; } }
+    @media (max-width: 760px) {
+      header.app-topbar { flex-wrap: wrap; padding: 12px 14px; }
+      header.app-topbar .brand { min-width: 0; }
+      .topbar-right { flex-wrap: wrap !important; justify-content: flex-start; }
+      .topbar-right .topbar-badge { white-space: normal !important; }
+      .app-tabs { max-width: 100vw; padding: 8px 10px; }
+      .app-tab { flex: none; }
+    }
   </style>
 </head>
 <body>
@@ -2643,54 +2705,241 @@ Users may use the hosted tool for personal lead research, but may not copy, modi
     </section>
 
     <section id="view-help" class="view" data-view="help" hidden>
-    <section id="howItWorks" class="card how-it-works">
-      <h2>How it works</h2>
-      <p class="help">Find leads, qualify them, then reach out. Use the parts you need.</p>
-
-      <div class="steps-grid">
-        <div class="step-card">
-          <span class="step-number">1</span>
-          <strong>Choose your ICP</strong>
-          <span>Select a service, client category, location, and budget level.</span>
+    <section id="userGuide" class="ug" aria-labelledby="ugTitle">
+      <header class="ug-hero">
+        <div>
+          <h2 id="ugTitle">How to use Video Editing Lead Hunter</h2>
+          <p class="ug-lead">A free tool for freelance video editors. It finds small YouTube creators and people hiring on Reddit, saves their public contacts, and helps you send personal emails from your own Gmail. This guide takes you from zero to your first outreach.</p>
+          <p class="ug-credit">Version 2.0 · First created on June 28, 2026 by <b>@dabasmitaedits</b></p>
+          <div class="ug-pitch">
+            <h3>The 20-second explanation</h3>
+            <p>"Pick the kind of creators you want to edit for, like podcasters or coaches. The tool finds small YouTube channels in that niche and pulls out their email or Instagram. It also finds people on Reddit asking to hire an editor right now. You save the good ones, it writes a short personal email to each, you check them, and it sends them from your Gmail at a safe pace, with follow-ups."</p>
+          </div>
         </div>
-
-        <div class="step-card">
-          <span class="step-number">2</span>
-          <strong>Find leads</strong>
-          <span>Run the YouTube Finder, open Google Maps links, or capture Instagram and LinkedIn profiles with the browser extension.</span>
+        <div class="ug-art">
+          <img src="assets/logo.svg" alt="The Lead Hunter detective" width="220" height="220" />
+          <div class="ug-flow">
+            <div><b>Find</b><span>YouTube, Reddit, Instagram, LinkedIn</span></div>
+            <div><b>Qualify</b><span>Match score, contacts, save</span></div>
+            <div><b>Reach out</b><span>Personal emails and follow-ups</span></div>
+          </div>
         </div>
+      </header>
 
-        <div class="step-card">
-          <span class="step-number">3</span>
-          <strong>Save the best fits</strong>
-          <span>Each lead gets a match score. Save the good ones; repeats are skipped automatically.</span>
-        </div>
+      <nav class="ug-nav" aria-label="Guide sections">
+        <a href="#guide-need">What you need</a>
+        <a href="#guide-setup">Setup</a>
+        <a href="#guide-find">Find leads</a>
+        <a href="#guide-reddit">Reddit</a>
+        <a href="#guide-capture">Instagram and LinkedIn</a>
+        <a href="#guide-gmail">Gmail sender</a>
+        <a href="#guide-outreach">Send emails</a>
+        <a href="#guide-daily">Daily routine</a>
+        <a href="#guide-problems">Problems</a>
+      </nav>
 
-        <div class="step-card">
-          <span class="step-number">4</span>
-          <strong>Prioritize Hot leads</strong>
-          <span>Use lead scoring and temperature badges to focus your time.</span>
-        </div>
-
-        <div class="step-card">
-          <span class="step-number">5</span>
-          <strong>Run email outreach</strong>
-          <span>Generate personalized emails, review them, and send them from your own Gmail with a daily limit and follow-ups.</span>
-        </div>
-
-        <div class="step-card">
-          <span class="step-number">6</span>
-          <strong>Track and export</strong>
-          <span>Sync sent and replied status, send leads to Google Sheets, or download CSV and JSON backups.</span>
+      <div id="guide-need" class="ug-block">
+        <h3 class="ug-h">What you need before you start</h3>
+        <p>Everything is free. Your leads and keys stay in your own browser; there is no account to create and no server in between.</p>
+        <div class="ug-need">
+          <div><b>Chrome, Edge or Brave <span class="ug-tag">required</span></b><span>Use the same browser every time, because your leads are saved in that browser.</span></div>
+          <div><b>A Google account <span class="ug-tag">required</span></b><span>For a free YouTube API key. Takes about 3 minutes, no card.</span></div>
+          <div><b>A Gmail account to send from <span class="ug-tag ug-opt">for email</span></b><span>Ideally a separate inbox for outreach, so your main email stays safe.</span></div>
+          <div><b>A portfolio link <span class="ug-tag ug-opt">recommended</span></b><span>A Drive folder, YouTube playlist or website with your best edits.</span></div>
+          <div><b>An Anthropic API key <span class="ug-tag ug-opt">optional</span></b><span>Only if you want AI to rewrite the opening line of each email. Paid per use, not needed.</span></div>
         </div>
       </div>
 
-      <div class="privacy-note">
-        Your leads and API keys are stored only in your browser using localStorage. The app talks directly to the services you connect (YouTube, Reddit, Anthropic, and your own Google Apps Script). There is no server of ours in between. Export a JSON backup regularly.
+      <div id="guide-setup" class="ug-block ug-alt">
+        <h3 class="ug-h">Setup, once (about 10 minutes)</h3>
+
+        <div class="ug-step"><div class="ug-num">1</div><div>
+          <h4>Open the tool</h4>
+          <p>Open the tool's web address in Chrome, Edge or Brave and bookmark it. For this project it is <a href="https://dabasmitakarmakar.github.io/video-editing-lead-hunter/" target="_blank" rel="noopener noreferrer">dabasmitakarmakar.github.io/video-editing-lead-hunter</a>.</p>
+          <p>Across the top you'll see the tabs: <strong>Find Leads, My Leads, Email Outreach, Reddit Hiring, ICP &amp; Maps, Setup, Help &amp; Backup</strong>. Everything is free: no Claude subscription and no credit card. The <strong>Setup</strong> tab has a checklist showing what's done and what's optional.</p>
+        </div></div>
+
+        <div class="ug-step"><div class="ug-num">2</div><div>
+          <h4>Fill in your details</h4>
+          <p class="ug-where">Go to <a href="#setupDetails">Setup, step 1. Your details</a></p>
+          <ul>
+            <li><strong>Your name</strong> and <strong>What you offer</strong>, for example "video editing and content strategy".</li>
+            <li><strong>Your city and country</strong>. It goes in the small print of every email, because anti-spam law in the US requires a postal address.</li>
+            <li><strong>Portfolio link</strong> is optional.</li>
+          </ul>
+          <p>It saves by itself as you type. You type these once; every email fills them in automatically.</p>
+        </div></div>
+
+        <div class="ug-step"><div class="ug-num">3</div><div>
+          <h4>Get your free YouTube API key</h4>
+          <p class="ug-where">Go to <a href="#setupYoutube">Setup, step 2. Connect YouTube</a>. Each step has a blue button that opens the exact page.</p>
+          <ol>
+            <li><strong>Open step 1:</strong> type any project name, like Lead Hunter, and click <strong>Create</strong>.</li>
+            <li><strong>Open step 2:</strong> check your project's name at the top, then click the blue <strong>Enable</strong> button.</li>
+            <li><strong>Open step 3:</strong> click <strong>+ Create credentials → API key</strong> and copy the key (it starts with <code>AIza</code>).</li>
+            <li>Paste it into the box and click <strong>Save and test</strong>. You'll see "It works!" or a plain explanation of what to fix.</li>
+          </ol>
+          <p>If you pressed Find leads before doing this, the tool brings you here, then a <strong>Back to Find Leads</strong> button runs your search.</p>
+          <p class="ug-note">You get 10,000 free units a day, which resets at midnight Pacific time. One keyword search costs about 100 units, so you can run about 90 searches a day. The top bar shows how much is left.</p>
+        </div></div>
+      </div>
+
+      <div id="guide-find" class="ug-block">
+        <h3 class="ug-h">Find YouTube creators who need an editor</h3>
+        <p class="ug-where">Tab: <a href="#find">Find Leads</a>. Results are on the left, filters on the right.</p>
+
+        <div class="ug-step"><div class="ug-num">4</div><div>
+          <h4>Choose who you're hunting for</h4>
+          <ul>
+            <li><strong>Niche.</strong> Click one or more chips: coaches, real estate, fitness, podcasts, course creators, finance, gaming and more. Click <strong>Show all 62 niches</strong> for the full list, or type in the filter box. You can also type your own keywords, comma separated, such as <code>yoga studio, Dhaka real estate</code>.</li>
+            <li><strong>Video type (required).</strong> Pick one. The search only returns videos of that length:</li>
+          </ul>
+          <div class="ug-bars" aria-label="Video type lengths">
+            <div class="ug-bar"><span>Short-form</span><i style="width:22%">under 4 min</i></div>
+            <div class="ug-bar"><span>Mid-length</span><i style="width:55%">4 to 20 min</i></div>
+            <div class="ug-bar"><span>Long-form</span><i style="width:100%">over 20 min</i></div>
+          </div>
+          <ul>
+            <li><strong>Country.</strong> Pick the country, such as United States or Bangladesh. Leave <strong>Country match</strong> on <strong>Normal</strong>: many channels never state a country, and <strong>Strict</strong> would hide them.</li>
+            <li><strong>Subscribers.</strong> 100 to 1,000 is the sweet spot: big enough to care, small enough to need help. Use the presets or type your own range.</li>
+            <li><strong>Posted in the last</strong> 7, 14, 30 or 90 days, so you only get creators who are still active.</li>
+            <li><strong>How many leads</strong> to stop at, and <strong>How many searches this run</strong>. More searches find more leads; you get about 90 a day.</li>
+            <li><strong>Must have.</strong> Tick <strong>Email</strong> if you only want people you can email. If you tick several, a lead needs just one of them.</li>
+          </ul>
+        </div></div>
+
+        <div class="ug-step"><div class="ug-num">5</div><div>
+          <h4>Press Find leads and save the best ones</h4>
+          <p>Leads appear under <strong>Fresh finds</strong> as they're found. Each one shows a match score out of 100, subscribers, the latest video, and contact chips (email, Instagram, WhatsApp, website) you can click.</p>
+          <ul>
+            <li>Click <strong>Save</strong> on the good ones, or <strong>Save all to My Leads</strong>.</li>
+            <li><strong>Send to Google Sheet</strong> or <strong>Download CSV</strong> if you work in a spreadsheet.</li>
+            <li>The <strong>Saved</strong> and <strong>Contacted</strong> tabs keep track of everyone. Leads you already saved are skipped in future searches.</li>
+            <li><strong>Case notes</strong> at the bottom explains what each search did.</li>
+          </ul>
+          <p class="ug-note">Contacts come only from what creators publish in their channel description. The tool doesn't get around YouTube's hidden-email CAPTCHA, so some good channels will have no email. Try Instagram for those.</p>
+        </div></div>
+
+        <div class="ug-step"><div class="ug-num">6</div><div>
+          <h4>Local clients: ICP &amp; Maps</h4>
+          <p class="ug-where">Tab: <a href="#icp">ICP &amp; Maps</a></p>
+          <p>To find local businesses (restaurants, gyms, clinics, real estate agents), choose a Service Type, Client Category, City and Country, click <strong>Save ICP</strong>, then <strong>Generate Research Links</strong>. Each link opens a Google Maps search. When you find a good business, add it in <strong>My Leads → Add a lead manually</strong>.</p>
+        </div></div>
+      </div>
+
+      <div id="guide-reddit" class="ug-block ug-alt">
+        <h3 class="ug-h">Catch people hiring right now on Reddit</h3>
+        <div class="ug-step"><div class="ug-num">7</div><div>
+          <p class="ug-where">Tab: <a href="#reddit">Reddit Hiring</a></p>
+          <ol>
+            <li>The subreddits and search phrases are already filled in (r/forhire, r/hireaneditor, r/VideoEditingRequests, r/NewTubers and more). Add or remove any.</li>
+            <li>Choose <strong>Posted Within</strong>: last 24 hours, 7 days or 30 days. Fresh posts get the most replies, so check the last 24 hours often.</li>
+            <li>Keep both boxes ticked: <strong>Only posts from people hiring</strong> hides editors advertising themselves, and <strong>Also search all of Reddit</strong> looks beyond the listed subreddits.</li>
+            <li>Click <strong>Find Hiring Posts</strong>. For each post you can <strong>Open post</strong>, <strong>Message</strong> the person on Reddit, or <strong>Save as lead</strong>.</li>
+          </ol>
+          <p class="ug-note">Reply on Reddit the way the post asks: a comment or a DM with your portfolio link and one line about their project. Reddit sometimes blocks a request; if a subreddit fails, the tool names it and gives you a link to open it yourself.</p>
+        </div></div>
+      </div>
+
+      <div id="guide-capture" class="ug-block">
+        <h3 class="ug-h">Capture Instagram and LinkedIn profiles</h3>
+        <div class="ug-step"><div class="ug-num">8</div><div>
+          <p>The companion browser add-on puts an <strong>Add to Lead Hunter</strong> button on Instagram profiles, LinkedIn people and company pages, and Google results. It only reads the profile you are looking at, when you click the button.</p>
+          <p class="ug-where">Go to <a href="#setupExtension">Setup, step 4</a></p>
+          <ol>
+            <li>Click <strong>Download add-on</strong> and unzip it (Windows: right-click → Extract All; Mac: double-click). Keep the <strong>lead-hunter-extension</strong> folder somewhere safe.</li>
+            <li>Click <strong>Copy chrome://extensions</strong>, paste it into the address bar and press Enter (Edge: <code>edge://extensions</code>). Turn on <strong>Developer mode</strong>.</li>
+            <li>Click <strong>Load unpacked</strong> and choose the <strong>lead-hunter-extension</strong> folder.</li>
+            <li>Visit an Instagram or LinkedIn profile and click the blue <strong>Add to Lead Hunter</strong> button.</li>
+            <li>Go back to the tool. The lead appears in <strong>My Leads</strong>, and the top bar says <strong>Extension: connected</strong>.</li>
+          </ol>
+        </div></div>
+      </div>
+
+      <div id="guide-gmail" class="ug-block ug-alt">
+        <h3 class="ug-h">Automatic sending from Gmail (optional, free, about 5 minutes)</h3>
+        <p><strong>You can skip this.</strong> Without it, every email has an <strong>Open in Gmail</strong> button: click it, press Send, then click <strong>Mark as sent</strong>. With it, a small script in your own Google account sends your approved emails slowly and safely, with follow-ups.</p>
+        <div class="ug-step"><div class="ug-num">9</div><div>
+          <p class="ug-where">Go to <a href="#setupGmail">Setup, step 3</a></p>
+          <ol>
+            <li>Click <strong>Open step 1</strong> to open a new Google Sheet, in the Gmail account you'll send from.</li>
+            <li>In the sheet, click <strong>Extensions → Apps Script</strong>.</li>
+            <li>Click <strong>Copy my script</strong> in the tool. In the code editor, select everything, paste, and click save. Your private password is already inside.</li>
+            <li>Pick <strong>setup</strong> next to Run and click <strong>Run</strong>. Allow it: <strong>Review permissions</strong> → your account → <strong>Advanced</strong> → <strong>Go to … (unsafe)</strong> → <strong>Allow</strong>. The warning appears because it's your own private script.</li>
+            <li>Click <strong>Deploy → New deployment</strong>, gear → <strong>Web app</strong>, Execute as <strong>Me</strong>, Who has access <strong>Anyone</strong>, <strong>Deploy</strong>. Copy the Web app URL.</li>
+            <li>Paste the URL into the tool and click <strong>Connect</strong>.</li>
+          </ol>
+          <p class="ug-note">How it sends: on weekdays from 9am to 5pm in your Google Sheet's time zone, a few emails at a time with random gaps. Follow-ups go out at least 2 days apart with a "Re:" subject. If someone replies, their follow-ups stop. Anyone who replies "stop" or "unsubscribe" goes on the Do Not Contact list, and bounced addresses are marked.</p>
+        </div></div>
+      </div>
+
+      <div id="guide-outreach" class="ug-block">
+        <h3 class="ug-h">Write and send your outreach</h3>
+        <p class="ug-where">Tab: <a href="#outreach">Email Outreach</a></p>
+
+        <div class="ug-step"><div class="ug-num">10</div><div>
+          <h4>A. Choose leads</h4>
+          <p>Filter by Niche, Minimum Temperature (Any, Warm or Hot, Hot only) and Source, then click <strong>Select Top N by Score</strong>, or tick leads one by one. Only leads with an email can be emailed.</p>
+        </div></div>
+
+        <div class="ug-step"><div class="ug-num">11</div><div>
+          <h4>B. Pick a template</h4>
+          <ul>
+            <li>Pick a <strong>Template for</strong> your kind of client (YouTube creators, podcasts, coaches, real estate, SaaS, local businesses) and how many <strong>follow-up emails</strong> to send if they don't reply.</li>
+            <li><strong>You don't type anything per lead.</strong> Words in curly brackets, such as <code>{{firstName}}</code> or <code>{{latestVideo}}</code>, are swapped automatically for each lead's name, channel, latest video and a matching free-sample offer. Your name and service come from Setup.</li>
+            <li>The <strong>Preview</strong> shows the real email for the first selected lead. Change any words you like.</li>
+            <li>Optional: AI can rewrite the opening line (needs an Anthropic API key; not needed).</li>
+            <li>Click <strong>Write emails for the selected leads</strong>.</li>
+          </ul>
+        </div></div>
+
+        <div class="ug-step"><div class="ug-num">12</div><div>
+          <h4>C. Check and send</h4>
+          <ol>
+            <li>Read every email. Edit anything, and untick <strong>Approve</strong> on any that don't read right.</li>
+            <li><strong>No setup:</strong> click <strong>Open in Gmail</strong> on an email, press Send in Gmail, then <strong>Mark as sent</strong>.</li>
+            <li><strong>Automatic:</strong> click <strong>Send approved emails automatically</strong>. Your script sends them over the next hours and days within your daily limit, with follow-ups.</li>
+            <li>Once a day, click <strong>Check who replied</strong>. Your leads update to Contacted or Replied.</li>
+          </ol>
+          <p class="ug-note">Reply to warm leads yourself, quickly and personally. That conversation is where clients are won.</p>
+        </div></div>
+      </div>
+
+      <div id="guide-daily" class="ug-block ug-alt">
+        <h3 class="ug-h">A simple daily routine</h3>
+        <div class="ug-routine">
+          <div><b>5 min</b><span>Reddit Hiring, last 24 hours. Reply to fresh posts first.</span></div>
+          <div><b>10 min</b><span>One Find Leads search in one niche. Save the leads with a high score and an email.</span></div>
+          <div><b>10 min</b><span>Write, check and send that day's emails.</span></div>
+          <div><b>5 min</b><span>Check who replied and answer every reply.</span></div>
+          <div><b>Weekly</b><span><a href="#backupRestoreSection">Export JSON Backup</a> below, so you never lose your leads.</span></div>
+        </div>
+
+        <h4>Rules that keep you safe</h4>
+        <ul>
+          <li><strong>Warm up a new inbox.</strong> Start at 10 to 15 emails a day and raise the limit slowly. Going straight to 50 gets you flagged as spam.</li>
+          <li><strong>Keep emails short and plain.</strong> No attachments, and ideally just one link.</li>
+          <li><strong>Always identify yourself and allow an opt-out.</strong> The tool adds your name, address and a "reply stop" line, and won't queue an email without them.</li>
+          <li><strong>Follow the rules where your recipients live,</strong> such as CAN-SPAM in the US and GDPR in the UK and EU.</li>
+          <li><strong>Use the same browser.</strong> Your leads live in that browser only. Clearing browser data deletes them, so back up first.</li>
+        </ul>
+      </div>
+
+      <div id="guide-problems" class="ug-block">
+        <h3 class="ug-h">If something doesn't work</h3>
+        <details><summary>Find leads takes me to Setup</summary><p>You haven't connected YouTube yet. Follow Setup step 2, click Save and test, then click Back to Find Leads. Your filters are kept.</p></details>
+        <details><summary>"Your YouTube API quota for today is used up"</summary><p>The 10,000 free units are spent. They reset at midnight Pacific time. Choose fewer searches under "How many searches this run" so one run doesn't use everything.</p></details>
+        <details><summary>Find leads does nothing and the video type chips turn red</summary><p>Pick a video type first: short-form, mid-length or long-form. It's required because the search is filtered by video length.</p></details>
+        <details><summary>Very few leads come back</summary><p>Widen the subscriber range, choose 90 days, untick "Email", pick more niches, choose more searches, or switch Country match to Normal. Small channels often don't list an email, so some searches return few results.</p></details>
+        <details><summary>The top bar says "Extension: not detected"</summary><p>Make sure the add-on is loaded and turned on, and that you opened the tool in the same browser. If you opened the tool from a file on your computer, click Details on the add-on and turn on "Allow access to file URLs".</p></details>
+        <details><summary>Reddit says it could not read some subreddits</summary><p>Reddit sometimes blocks requests from web pages. Use the links the tool shows to open those subreddits directly, or try again later.</p></details>
+        <details><summary>Connect fails for automatic sending</summary><p>Click Copy my script again and paste it over everything in the code editor, then save. Check the deployment is a Web app with Who has access set to Anyone, and paste the URL that ends in /exec. After changing the script, deploy a new version (Deploy → Manage deployments → edit → New version).</p></details>
+        <details><summary>Emails are queued but not sending</summary><p>The sender only sends on weekdays from 9am to 5pm (your Google Sheet's time zone) and within the daily limit. Check the Queue sheet in your Google Sheet, then click Check who replied in the tool.</p></details>
       </div>
     </section>
 
-    <section class="release-grid">
+
+    <section class="about-wrap">
       <div id="aboutTool" class="card">
         <div class="about-brand">
           <img src="assets/logo.svg" alt="Detective logo" width="72" height="72" />
@@ -2708,20 +2957,6 @@ Users may use the hosted tool for personal lead research, but may not copy, modi
         </div>
       </div>
 
-      <div id="recommendedWorkflow" class="card">
-        <h2>Recommended workflow</h2>
-        <p class="help">Use this simple process to keep research focused and avoid wasting time on weak-fit prospects.</p>
-
-        <ol class="clean-list">
-          <li>Open Setup: add your details and connect YouTube (free). Automatic sending, the add-on and AI are optional.</li>
-          <li>In Find Leads, pick one or more niche chips and a country.</li>
-          <li>Save leads with a high match score and a contact method.</li>
-          <li>Capture extra leads from Instagram and LinkedIn with the extension.</li>
-          <li>Build an outreach campaign, review every email, then queue it.</li>
-          <li>Start at 10 to 15 emails a day and ramp up to 50 over 2 to 3 weeks.</li>
-          <li>Sync status daily and export a JSON backup regularly.</li>
-        </ol>
-      </div>
     </section>
 
     <section id="backupRestoreSection" class="card backup-section section-anchor">
